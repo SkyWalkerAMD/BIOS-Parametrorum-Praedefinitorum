@@ -8,8 +8,12 @@ import struct
 import sys
 from pathlib import Path
 
-from board_inventory import BOARDS, ROOT
-from inspect_capsule import APTIO_SIGNED, guid
+if __package__:
+    from .board_inventory import BOARDS, ROOT
+    from .inspect_capsule import APTIO_SIGNED, guid
+else:
+    from board_inventory import BOARDS, ROOT
+    from inspect_capsule import APTIO_SIGNED, guid
 
 
 REPORT = ROOT / "docs" / "CAPSULE_SIGNATURES.json"
@@ -95,16 +99,22 @@ def read_layout(data, rom_start, layout_start):
 
 def measure(board, cap_path=None):
     meta = json.loads((ROOT / "boards" / board / "board.yaml").read_text(encoding="utf-8"))
-    if meta["board_slug"] != board or meta["model"] != BOARDS[board][0]:
-        raise ValueError(f"board identity mismatch for {board}")
-    baseline = meta["baseline"]
     if cap_path is None:
-        cap_path = (ROOT / baseline["cap_path"]).resolve()
+        cap_path = (ROOT / meta["baseline"]["cap_path"]).resolve()
         if cap_path.parent != (ROOT / "bios_raw" / board).resolve():
             raise ValueError(f"baseline CAP path belongs to a different board: {board}")
     if cap_path.stat().st_size not in (4096 + 32 * 2**20, 4096 + 64 * 2**20):
         raise ValueError(f"unexpected baseline CAP size for {board}")
-    raw = cap_path.read_bytes()
+    return measure_pinned_bytes(board, cap_path.read_bytes(), meta)
+
+
+def measure_pinned_bytes(board, raw, meta):
+    """Replay both signatures on the same in-memory bytes used by other readers."""
+    if meta["board_slug"] != board or meta["model"] != BOARDS[board][0]:
+        raise ValueError(f"board identity mismatch for {board}")
+    baseline = meta["baseline"]
+    if len(raw) not in (4096 + 32 * 2**20, 4096 + 64 * 2**20):
+        raise ValueError(f"unexpected baseline CAP size for {board}")
     cap_sha = hashlib.sha256(raw).hexdigest()
     if cap_sha != baseline["cap_sha256"].lower():
         raise ValueError(f"original CAP SHA-256 mismatch for {board}")

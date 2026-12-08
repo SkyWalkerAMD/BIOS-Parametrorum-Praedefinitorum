@@ -4,6 +4,21 @@
 
 从四个模块的 Forms 包与同包英文字符串逐条核对了 **515 个不同问题、1,076 个选项和 420 个显式默认声明**。下表的类别可重叠，例如同一个调校模式可同时涉及 CPU 和内存。每行的问题号、变量 GUID、原始字节、选项条件和帮助 token 均可回查。实际菜单可见性、保存重启后的值、测得电压和训练结果为 `UNVERIFIED_ON_HW`。[完整映射](maps/verified.json)
 
+## 本版 Wave 2 配方
+
+固定 2003 原件长 67,112,960 字节，EFI `HeaderSize` 为 4,096 字节。两项原厂嵌入公钥签名通过。主卷压缩容器、出厂 NVRAM 及三份标准默认记录的存储表示有原厂胶囊签名证据。复位 FIT 未提供可核算的 IBB 范围。 [板档与边界](board.yaml) · [逐板原件和回放结果](../../docs/WAVE2_RESULTS.json)
+
+| 原厂 Setup 项（本版 QuestionId） | 标准默认 | 审查选项 | 预期效果 |
+| --- | --- | --- | --- |
+| `Wait For 'F1' If Error`（`0x0681`） | Enabled（1） | Disabled（0） | 部分 POST 报错时可直接继续，值守人员可能错过 F1 确认。 |
+| `Restore AC Power Loss`（`0x2B3F`） | Power Off（1） | Power On（0） | 交流供电恢复时主机可能自行开机。 |
+
+两项选择均由本版原始 HII 题目、选项和对应英文字符串复核。OC 模板九类均关闭，其中 7 类附有可追溯的标准默认值。本板没有改版输出或改版回读，实物状态为 `UNVERIFIED_ON_HW`。[两项功能配方](profiles/poc-safe-func.yaml) · [九类 OC 模板](profiles/oc-template.yaml)
+
+板内 1–8 槽可从原厂表单复核，USB 配置引用受恒真的隐藏条件控制。本项目的配方用于离线审查。实机恢复设置时，使用同板、同版、匹配 CPU/DIMM 的原厂设置备份。[系列 BIOS 手册第 90 页](https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790-ACE/E23759_Intel_W790_Series_BIOS_Manual_EM_V3_WEB.pdf#page=90)
+
+原厂常规更新使用 EZ Flash。USB BIOS FlashBack 是后续部署研究的目标通道，本版原厂短名为 `PWW790SG.CAP`。CrashFree 在恢复代码能读到匹配原件时自动恢复，完成后自动复位。第 80 页未列 `ASUS.CAP` 别名。定制文件接收与实物恢复均待验。[型号手册第 80 页](https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790E-SAGE_SE/E22125_Pro_WS_W790E_SAGE_SE_UM_V2_WEB.pdf#page=80) · [更新与恢复通道](../../docs/FLASH_CHANNELS.json)
+
 ## 参数支持矩阵
 
 | 类别 | 静态映射数 | 本版可核对的字段和限制 |

@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-trx50-sage-wifi",
+  "bios_version": "1405",
+  "cap_sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
+  "profile": "oc-template",
+  "mode": "review-only",
+  "settings": [],
+  "categories": [
+    {
+      "id": "cpu_ratio_power",
+      "topics": ["cpu.ratio", "cpu.bclk", "cpu.turbo_pbo", "cpu.power_limits", "cpu.control_mode"],
+      "unit": "PBO 是模式枚举。ASUS PBO 的 PPT 以 W、TDC 和 EDC 以 A 标注。AMD Overclocking 对应项以 mW 和 mA 标注。",
+      "baseline": {
+        "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+        "module_offset": 206232,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "确认 CPU 型号、实际 CCD/CCX 数及 STP 或 SHP 表单。CBS 的 PPT 在 STP 标 W、在 SHP 标 mW。逐 CCX 倍频和 BCLK 回调输入的完整刻度待核实。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "vcore",
+      "topics": ["cpu.voltage_mode_value", "cpu.vf_curve_co"],
+      "unit": "Curve Shaper 基线为模式枚举。Curve Optimizer 幅度以计数表示，AMD Overclocking 的 VDDCR_CPU0/1 电压项明示 mV。",
+      "baseline": {
+        "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+        "module_offset": 248232,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "核对 CPU 分支、供电轨及 Curve Shaper 的频率和温度分区。CO 计数到 mV 的换算和实测电压待定。该版未定位 Intel CPU SVID 负载线。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "vrm_llc_vccin",
+      "topics": ["vrm.llc", "vrm.switch_current_phase"],
+      "unit": "TjMax Control 是模式枚举。DIGI + VRM 的两路 LLC 使用档位，Segment2 Current Threshold 输入以 A 标注。",
+      "baseline": {
+        "module_sha256": "00d1a0f4b131461c54c724a13f5ffc53d30de2de6404b64c98c2abb46ee45361",
+        "module_offset": 94170,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 Rail0/Rail1 与装机处理器的对应关系。各 LLC 档的实际阻抗和供电保护阈值待实测。该 AMD 平台缺少已核实的 Intel VCCIN/FIVR 控件。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_frequency",
+      "topics": ["memory.frequency", "memory.profile", "memory.gear_uclk_fclk"],
+      "unit": "时序设置入口使用模式枚举。AMD Overclocking 的 Memory Target Speed 标为 MT/s，ASUS 内存频率选项按界面原文标 MHz。",
+      "baseline": {
+        "module_sha256": "0c6a9cba06a6caa8e1c91218f5e568d0b67ad43d4fa06732bb57d150deb3d14c",
+        "module_offset": 55215,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "核对实际 DIMM、SPD、插槽布置和处理器分支。Ai Overclock Tuner 的 DOCP 和 EXPO 项分别受配置能力限制。训练后的传输速率待实测。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_voltage",
+      "topics": ["memory.dimm_voltage", "memory.imc_soc_voltage"],
+      "unit": "PMIC VDD 控件基线为模式枚举。CBS 单列的 SWA/SWB VDD Core、SWC VDDIO、SWD VPP 数值项以 mV 标注。",
+      "baseline": {
+        "module_sha256": "00d1a0f4b131461c54c724a13f5ffc53d30de2de6404b64c98c2abb46ee45361",
+        "module_offset": 80698,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "确认 DIMM 的 PMIC 能力、同步或逐 PMIC 模式和实际插槽布线。ASUS 表单的八组 PMIC 槽位与本板四条 DIMM 插槽的对应关系待实测。单独核对 SoC 电压菜单及其单位。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_primary_timings",
+      "topics": ["timing.tcl", "timing.trcd_trp", "timing.tras", "timing.trc"],
+      "unit": "CBS SPD Timing 的 Tras 帮助明示内存时钟周期。其他数值项保留各自的 IFR 编码和步进。",
+      "baseline": null,
+      "prerequisites": [
+        "先核对 SPD、装机 DIMM、STP/SHP、Active Memory Timing Settings 与每项 Ctrl。AOD STP 的 Trcd 为共用项，SHP 分开读写。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_secondary_timings",
+      "topics": ["timing.secondary_tertiary", "timing.trc", "timing.trfc", "timing.trefi"],
+      "unit": "入口基线为模式枚举。固定 DRAM Refresh Rate 选项以微秒标注，ASUS 自由输入的 Refresh Interval 单位未知。",
+      "baseline": {
+        "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+        "module_offset": 201372,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "确认处理器选择的表单、DIMM 训练状态和独立的时序 Ctrl。CBS 与 AOD 对 tRFC1、tRFC2、tRFCsb 分别声明默认值，训练后的刷新时序仍需读回。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "ring_mesh_fclk",
+      "topics": ["uncore.fabric", "memory.gear_uclk_fclk"],
+      "unit": "APBDIS 为模式枚举，DfPstate 为状态索引。Infinity Fabric 频点以 MHz 标注，CBS 与 AOD 采用各自的编码。",
+      "baseline": {
+        "module_sha256": "00d1a0f4b131461c54c724a13f5ffc53d30de2de6404b64c98c2abb46ee45361",
+        "module_offset": 94334,
+        "value_encoded": 15
+      },
+      "prerequisites": [
+        "确认 SMU 分支、FCLK 菜单和 UCLK/MEMCLK 分频关系。AOD、CBS 与 Ai Tweaker 的频率枚举各自解析，实际 Fabric 频率需硬件读回。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "workstation_functions",
+      "topics": ["function.ac_loss_f1", "function.boot", "function.core_idle", "function.fan", "function.pcie_link", "function.pcie_resources", "function.serial_bmc", "function.virtualization"],
+      "unit": "SMT、引导、电源和虚拟化采用各自的命名选项。PCIe 代际和风扇控制依具体设备及菜单解释。",
+      "baseline": {
+        "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+        "module_offset": 201097,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "核对 SMT 对应的 CPU 分支、PCIe 插槽布线和设备、连接的风扇及选配 IPMI 卡是否在机。按本板可见的菜单逐项确认。"
+      ],
+      "enabled": false
+    }
+  ],
+  "notes": [
+    "八个被引用的 baseline 均为非 A 版 1405 的标准类默认声明。每个 module_offset 均以对应解包模块的首字节为原点。所列编码的含义由同题英文选项确定。",
+    "Precision Boost Overdrive 表单中，STP 的同名问项默认为 Auto（255）。倍率、功耗和电流取决于装机 CPU 及所选入口。",
+    "Curve Shaper 表单中，SHP 的 Min Frequency - Low Temperature 默认为 Auto（255），表示此频率和温度分区的曲线模式。",
+    "SMU Common Options 中，SHP 的 TjMax Control 默认为 Auto（0），表明热限控制模式。DIGI + VRM 的 CPU Rail0 Load-line Calibration 和 CPU Rail1 Load-line Calibration 也各自把 Auto（0）标作标准默认值。",
+    "CBS STP 的 Accept 表单中，Active Memory Timing Settings 默认为 Auto（255）。训练结果才能给出装机 DIMM 的实际速率。",
+    "CBS SHP 的 DDR PMIC Configuration 中，PMIC SWA/SWB VDD Core Ctrl 默认为 Auto（0）。实际 VDD 电压需另行测量。",
+    "主时序的基线留空。Tcl、Trcd/Trp、Tras 和 Trc 的数值依赖入口与各自的 Ctrl。本次按无条件标准默认值筛选，未得到合格的主时序样本。独立 1T/2T Command Rate 问项也待确认。",
+    "AOD STP 的 DDR Timing Configuration 中，Active Memory Timing Settings 默认为 Auto（255），共同控制 SPD 与 Non-SPD 时序入口。",
+    "SMU Common Options 中，SHP 的 APBDIS 默认为 Auto（15）。这个选项决定模式，实际 Fabric 频率需读回。",
+    "AOD STP 的 CPU Core Count Control 中，SMT Control 默认为 Auto（1）。CBS 的同名控制单独解码。",
+    "所有类别均为停用状态。原厂静态问项可在 boards/asus-pro-ws-trx50-sage-wifi/maps/verified.json 复核。装机型号、运行时分支、菜单生效顺序和恢复行为仍待实板验证。"
+  ]
+}

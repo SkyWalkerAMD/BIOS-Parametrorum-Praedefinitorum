@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-wrx90e-sage-se",
+  "bios_version": "1405",
+  "cap_sha256": "79bc86dfae16f33be8184dd09325d3372c4209e217ae04c30bc1204f0cc9f5db",
+  "profile": "poc-safe-func",
+  "mode": "review-only",
+  "settings": [
+    {
+      "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8",
+      "module_offset": 451716,
+      "value_encoded": 0
+    },
+    {
+      "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8",
+      "module_offset": 365045,
+      "value_encoded": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "workstation_functions",
+      "enabled": true,
+      "topics": [
+        "function.ac_loss_f1"
+      ],
+      "unit": "两个 ASUS Setup OneOf 各用一个字节表示菜单选项。",
+      "baseline": {
+        "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8",
+        "module_offset": 451716,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "在本型号原厂 BIOS 1405 的 Boot Configuration 和 APM Configuration 中核对可见选项、当前值，以及现场对 POST 告警和来电自启的要求。"
+      ]
+    }
+  ],
+  "notes": [
+    "Boot Configuration / Wait For 'F1' If Error 的标准默认项是 Enabled（1）。选择 Disabled（0）后，原本等待 F1 的 POST 错误可能放行，值守人员可能错过告警。",
+    "APM Configuration / Restore AC Power Loss 的标准默认项是 Power Off（1）。选择 Power On（0）后，交流供电恢复时主机可能无人值守启动。",
+    "CBS 的 STP 和 SHP 分支另有 Ac Power Loss Options / Ac Loss Control，其 Always Off 为 0、Always On 为 1。两个选项在本配置中均未选取，CBS 与 ASUS Setup 在实机上的仲裁顺序未知。",
+    "两个选项仅供审阅。原厂设置菜单的实际行为、重启持久性和本板恢复均为 UNVERIFIED_ON_HW。"
+  ]
+}

@@ -7,6 +7,21 @@
 | 官方 ZIP，与厂商公布的 ZIP 摘要一致 | `eb3409b96a2113417497dd52b3fa17cdf9c6265b03755b16b66d0306066873ae` |
 | 原始 CAP，与 ZIP 内同名成员逐字节一致 | `c11780ee2af92c46358371f42f8ba4cf0542cd0ad135743c9eac7af4be5e1e43` |
 
+## 本版 Wave 2 配方
+
+固定 3301 原件长 33,558,528 字节，EFI `HeaderSize` 为 4,096 字节。两项原厂嵌入公钥签名通过。原厂载荷签名覆盖主卷压缩容器、出厂 NVRAM 和三份标准默认记录的存储表示。复位 FIT 未列 ACM、KM 或 BPM，板端 IBB 范围仍未知。 [板档与边界](board.yaml) · [逐板原件和回放结果](../../docs/WAVE2_RESULTS.json)
+
+| 原厂 Setup 项（本版 QuestionId） | 标准默认 | 审查选项 | 预期效果 |
+| --- | --- | --- | --- |
+| `Wait For 'F1' If Error`（`0x141D`） | Enabled（1） | Disabled（0） | 部分 POST 报错时可直接继续，值守人员可能错过 F1 确认。 |
+| `Restore AC Power Loss`（`0x2CC7`） | Power Off（1） | Power On（0） | 交流供电恢复时主机可能自行开机。 |
+
+两项选择均由本版原始 HII 题目、选项和对应英文字符串复核。OC 模板九类均关闭，其中 9 类附有可追溯的标准默认值。本板没有改版输出或改版回读，实物状态为 `UNVERIFIED_ON_HW`。[两项功能配方](profiles/poc-safe-func.yaml) · [九类 OC 模板](profiles/oc-template.yaml)
+
+本版原厂配置表单有 1–8 个板内槽及 USB 配置入口。本项目的配方用于离线审查。实机恢复设置时，使用同板、同版、匹配 CPU/DIMM 的原厂设置备份。[系列 BIOS 手册第 88 页](https://dlcdnets.asus.com/pub/ASUS/mb/13MANUAL/PRIME_PROART_TUF_GAMING_INTEL_700_Series_BIOS_EM_WEB_EN.pdf#page=88)
+
+原厂常规更新使用 EZ Flash。USB BIOS FlashBack 是后续部署研究的目标通道，本版原厂短名为 `PAZ790CW.CAP`。CrashFree 需板上恢复代码能识别匹配的 USB 原件，随后转入 EZ Flash。定制文件接收与实物恢复均待验。[型号手册第 74 页](https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ProArt_Z790-CREATOR_WIFI/E20704_ProArt_Z790-CREATOR_WIFI_UM_WEB.pdf#page=74) · [更新与恢复通道](../../docs/FLASH_CHANNELS.json)
+
 ## 参数支持矩阵
 
 50 个 Setup 表单共收录 **962 个独立问题**，含 216 个 String 回调。部分问题同时归入两个主题，全部问题共有 971 条主题归属。每条映射保留模块偏移、表单、VarStore、问题号、选项及条件。菜单是否实际显示和设置是否生效均待实板验证。[完整映射](maps/verified.json) · [表单路线和来源行号](board.yaml)

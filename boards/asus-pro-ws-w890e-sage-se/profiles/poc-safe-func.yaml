@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-w890e-sage-se",
+  "bios_version": "0603",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "profile": "poc-safe-func",
+  "mode": "review-only",
+  "settings": [
+    {
+      "module_sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+      "module_offset": 545734,
+      "value_encoded": 0
+    },
+    {
+      "module_sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+      "module_offset": 467054,
+      "value_encoded": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "workstation_functions",
+      "topics": ["function.ac_loss_f1"],
+      "unit": "ASUS Setup 枚举，每个编码对应其所在题目的选项。",
+      "baseline": {
+        "module_sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+        "module_offset": 545734,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "核对完整板名 Pro WS W890E-SAGE SE、0603 的 CAP 散列及两个菜单中的当前值。本型号的 FlashBack 文件名是 A5709.CAP。",
+        "确认现场能够发现 POST 错误，并允许设备在人员不在场时随交流供电恢复而开机。"
+      ],
+      "enabled": true
+    }
+  ],
+  "notes": [
+    "Boot Configuration / Wait For 'F1' If Error 的原厂标准默认是 Enabled（1）。选择 Disabled（0）后，遇到原先会等待 F1 的 POST 错误时，系统可能继续启动。",
+    "APM Configuration / Restore AC Power Loss 的原厂标准默认是 Power Off（1）。选择 Power On（0）后，交流供电恢复可能触发设备自动开机。",
+    "两项选择依据这份 0603 的原厂表单和英文选项。实际 POST 行为、交流供电恢复及设置持久性仍待实板验证。"
+  ]
+}

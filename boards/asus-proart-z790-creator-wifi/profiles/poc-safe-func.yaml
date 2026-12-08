@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-proart-z790-creator-wifi",
+  "bios_version": "3301",
+  "cap_sha256": "c11780ee2af92c46358371f42f8ba4cf0542cd0ad135743c9eac7af4be5e1e43",
+  "profile": "poc-safe-func",
+  "mode": "review-only",
+  "settings": [
+    {
+      "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+      "module_offset": 806119,
+      "value_encoded": 0
+    },
+    {
+      "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+      "module_offset": 754380,
+      "value_encoded": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "workstation_functions",
+      "unit": "两个 OneOf 菜单选项，各自使用本问题的枚举编码。",
+      "baseline": {
+        "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+        "module_offset": 806119,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "核对 ProArt Z790-CREATOR WIFI 与官方 BIOS 3301，在原厂 Setup 中确认 Boot Configuration 和 APM Configuration 的实际可见性及当前值。",
+        "无人值守场景需允许 POST 错误提示继续，以及交流电恢复后设备自行启动。"
+      ],
+      "enabled": true,
+      "topics": [
+        "function.ac_loss_f1"
+      ]
+    }
+  ],
+  "notes": [
+    "Boot Configuration > Wait For 'F1' If Error 选择 Disabled（编码 0）。原厂 IFR 标准默认值为 Enabled（编码 1）。发生通常要求按 F1 的 POST 错误时，系统可能继续启动，操作员可能错过提示。",
+    "APM Configuration > Restore AC Power Loss 选择 Power On（编码 0）。原厂 IFR 标准默认值为 Power Off（编码 1）。交流电中断后恢复供电，主机可能在无人操作时启动。",
+    "本配置供核对原厂菜单。两项的实板可见性、重启持久性、实际 POST 和断电恢复结果均待验证。"
+  ]
+}

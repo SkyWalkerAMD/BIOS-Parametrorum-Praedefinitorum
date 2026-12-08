@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-rog-maximus-z790-hero",
+  "bios_version": "3301",
+  "cap_sha256": "c93788ae4d460be219ba8d2c3fd13b39ac997252c3d2fb7ffbc3b96b656f6f96",
+  "profile": "poc-safe-func",
+  "mode": "review-only",
+  "settings": [
+    {
+      "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+      "module_offset": 822289,
+      "value_encoded": 0
+    },
+    {
+      "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+      "module_offset": 770345,
+      "value_encoded": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "workstation_functions",
+      "unit": "两项都是 Setup 菜单枚举，每个选项的含义由各自的英文标签决定。",
+      "baseline": {
+        "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+        "module_offset": 822289,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "在 ROG MAXIMUS Z790 HERO 3301 的原厂 Setup 核对两个菜单的可见性和当前值。",
+        "确认可接受 POST 报错后继续启动，以及交流电恢复时机器可能无人值守开机。"
+      ],
+      "enabled": true,
+      "topics": ["function.ac_loss_f1"]
+    }
+  ],
+  "notes": [
+    "Boot Configuration → Wait For 'F1' If Error 选择 Disabled（编码 0）。标准默认值为 Enabled（编码 1）。POST 遇到原本要求按 F1 确认的错误时可能直接继续，值守人员可能错过提示。",
+    "APM Configuration → Restore AC Power Loss 选择 Power On（编码 0）。标准默认值为 Power Off（编码 1）。停电后交流供电恢复时，机器可能自行开机。",
+    "两个位置均相对于本版解压后的 Setup PE 起点。实际 POST、断电来电及配置持久性均待实机核验。"
+  ]
+}

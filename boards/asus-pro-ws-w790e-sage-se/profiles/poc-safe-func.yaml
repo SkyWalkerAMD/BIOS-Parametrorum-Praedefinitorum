@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-w790e-sage-se",
+  "bios_version": "2003",
+  "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+  "profile": "poc-safe-func",
+  "mode": "review-only",
+  "settings": [
+    {
+      "module_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+      "module_offset": 516307,
+      "value_encoded": 0
+    },
+    {
+      "module_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+      "module_offset": 466290,
+      "value_encoded": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "workstation_functions",
+      "topics": ["function.ac_loss_f1"],
+      "unit": "两个 OneOf 枚举各自使用本题选项码。",
+      "baseline": {
+        "module_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+        "module_offset": 516307,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "在 Pro WS W790E-SAGE SE 的 BIOS 2003 中核对 Boot Configuration 和 APM Configuration 的菜单及当前值。",
+        "确认现场允许无人值守时越过部分 POST 错误，并允许断电恢复后自动开机。"
+      ],
+      "enabled": true
+    }
+  ],
+  "notes": [
+    "Boot Configuration / Wait For 'F1' If Error 的标准默认项是 Enabled（1）。选择 Disabled（0）后，可继续处理的 POST 错误可能直接进入后续启动流程，值守人员将失去按 F1 前的处理机会。",
+    "APM Configuration / Restore AC Power Loss 的标准默认项是 Power Off（1）。选择 Power On（0）后，交流供电恢复即可触发开机，现场可能无人。",
+    "两项选择均由 BIOS 2003 的原厂 Setup 表单和同包英文选项解码。实板断电恢复和 POST 错误启动试验均为 UNVERIFIED_ON_HW。"
+  ]
+}

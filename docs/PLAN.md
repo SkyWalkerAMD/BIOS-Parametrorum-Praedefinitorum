@@ -1,6 +1,19 @@
 # BIOS 参数配方开发与验收计划
 
-第一轮开发采用 **A＋C**。先把原厂 IFR 与工厂默认记录编成可回放的单板配方（A），再通过同机原厂 Setup 和 ASUS User Profile（C）验证少量已审查设置。需要“首次上电即用新默认值”的产品时，把经过实板验证的字段交给有该板构建及签发权限的 OEM 集成方。当前能执行的是固定原件提取、映射回放和只读规划。未来的镜像、跨版迁移引擎与物理验收分别有进入条件。[从干净源码复现](../README.md) · [原件身份](BASELINES.md) · [公开发布政策](REPO_RELEASE_POLICY.md)
+原厂默认值研究采用 **A＋C**。路线 A 审查固件内的 IFR 和工厂默认记录，路线 C 使用原厂 Setup 的 ASUS User Profile。Wave 2 已交付按板、版本和 CAP 摘要绑定的只读配方，以及原件、表单和本地文件复核工具。需要“首次上电即用新默认值”时，仍需能为该板构建和签发成品的 OEM 集成方。项目后续拟研究 USB BIOS FlashBack 部署。原厂能进入 Setup 时，常规更新使用型号手册所述的 EZ Flash。[复现步骤与命令](../README.md) · [逐板结果](WAVE2_RESULTS.json) · [原件身份](BASELINES.md)
+
+## Wave 2 已覆盖的工作
+
+| 工作 | 本轮可复核的结果 | 尚待取得的证据 |
+| --- | --- | --- |
+| 原件与菜单 | 九份原 CAP 各有两项嵌入公钥验签。九份 `poc-safe-func` 在原始 HII 包直接复核 18 项选择。九份 `oc-template` 共 81 个关闭的类别，其中 64 项附有可复核的原厂标准默认示例，余下 17 项保留空值。 | 每项在本板 Setup 中可见、已保存与生效的值，以及上电后的行为。[逐板指纹和选项](WAVE2_RESULTS.json) · [原始 IFR 解析](../src/bios_patcher/raw_ifr.py) |
+| 路线 A · 默认值与压缩 | 只读核验原件的 FV/FFS 结构及压缩边界。九个物理引导压缩节的独立解码各自与 UEFIExtract 输出逐字节匹配。带非固件标记的合成夹具支持修改指定默认值、重新读取并比较差异。 | 九板实际改版 CAP 数为 0，修改后签名、实际差异和输出摘要均为 `null`。实板选择了哪一份标准或制造默认记录仍未知。[压缩复核](../src/bios_patcher/compression.py) · [合成夹具回读](../tests/test_fixture_defaults.py) · [原件核验](../src/bios_patcher/roundtrip.py) |
+| 路线 C · 现场设置 | 在九版原厂表单找到板内 1–8 槽的加载和保存选择器。两款 Z790 有直接的 USB 配置入口，两款 W790 的该引用受恒真隐藏条件控制，两款 W890 和三款 AMD 的本版配置表单未列该引用。 | 专用文件的完整布局和校验未确证，离线导入后端返回 `UNSUPPORTED_PROFILE_FORMAT`。实际恢复、换件、清 CMOS 后的槽保留和配置覆盖范围待测。[原厂配置保存与加载](https://www.asus.com/support/faq/1053878/) · [配方与能力检查](../src/bios_patcher/profiles.py) |
+| 熟悉设置的本机演练 | 有 HERO 3301 原厂环境时，可先记录原值和 CPU/DIMM 配置，在 Setup 核对一项非超频设置，再用同机同版本保存的配置恢复，分别记录重启及恢复后的读数。两项工作站配方分别会跳过部分 POST 的 F1 确认、在交流供电恢复后自动开机。 | 该方案无需更换 BIOS。本轮硬件演练为 0，首刷定制镜像候选为 0。[HERO 系列手册第 96 页](https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21287_ROG_Z790_Series_BIOS_Manual_EM_WEB.pdf#page=96) · [HERO 本板记录](../boards/asus-rog-maximus-z790-hero/README.md) |
+
+非 E 的 **W890-SAGE 0603** 在已验证 BPM 声明的三个 IBB 区间之外识别到主卷物理容器和出厂 NVRAM 卷。三份 `StdDefaults` 的存放位置跨不同覆盖状态，其中一个直接副本完整落在 IBB 内，另一个直接副本在外，压缩副本只能按其容器归属。三份存储表示都在原厂胶囊签名覆盖内。其余五块 Intel 的卷级 IBB、三块 AMD 的板端 PSB 与防回退均待设备证据。这些发现没有给任何一块板提供改版授权。[W890 非 E 板档](../boards/asus-pro-ws-w890-sage/board.yaml) · [九板边界和胶囊验证](WAVE2_RESULTS.json)
+
+Phase C 以安全源码、测试、配方和发布卫生检查为验收范围。私有原件、解包树、本地差异报告、A/B 暂存文件和缓存不进入源码交付。真正的 OEM 改版、独立改版回读和目标机接收另行验收。[复现与独立复核命令](../README.md) · [权利和发布条件](REPO_RELEASE_POLICY.md)
 
 ## 按九类参数开单
 
@@ -47,7 +60,7 @@ Forms Processor 响应“按某个默认类重置单题”时，优先取可用�
 
 当前 DSL v1 以 `board_slug + bios_version + cap_sha256` 锁定原件，以 `module_sha256 + module_offset` 定位本版问题，再核对合法编码。支持已确认存储内的 Numeric、CheckBox 与 OneOf。对已选枚举返回符合该值的每个选项及其条件，范围/步进、重复坐标和同声明内的已知重叠会触发检查。数值请求遇到回调 String 或缺少可证明位宽的位域会被拒绝。含回调标记的合法数值声明仍须审核。规划结果 `HOLD_FOR_REVIEW` 只签出定位和候选原码。[v1 规划器](../scripts/plan_profile.py) · [数据结构](../schemas/profile.schema.json)
 
-跨版本引擎是后续开发项。本批每板只有一份签收的正式版。G04 已做同版回放及 13 个受控定位与选项条件夹具对照，真实跨版命中率、错误匹配率和执行时间尚无测量值。
+Wave 2 的离线重定位器可在有依据的两份映射上检查唯一匹配、存储类型与选项，分析显式前置冲突和已知的 sTR5 重叠控制。G04 的同版回放和 13 个受控用例保留作第一轮记录。本批每板只有一份可复核的正式版，跨版行为仅在元数据夹具测过，真实跨版命中率、错误匹配率和执行时间仍为空。[重定位与前置条件分析](../src/bios_patcher/relocate.py) · [回归用例](../tests/test_relocate.py)
 
 1. **锁定两版**。对同一精确板型和分支固定旧、新 ZIP/CAP、审核图及工具摘要。在新原件完整提取索引中重新枚举候选。旧 token、QuestionId、VarStoreId、偏移和行号全部重新获取。
 2. **确认 HII 包归属与菜单**。保存 FFS/section 祖先、FormSet GUID、表单包和英文字符串包的边界与摘要，验证同一声明列表或静态注册调用。AMD 的代码绑定同时核对表单和字符串长度前缀、FormSet 引用、同一调用及整个双包摘要。沿已证菜单根和 Ref 追到目标。九板内部完全同名 Prompt 重复组共 2,326 组。相同 token 或语言用于召回候选。
@@ -63,8 +76,8 @@ Forms Processor 响应“按某个默认类重置单题”时，优先取可用�
 | --- | --- | --- |
 | Intel Z790 · HERO / Creator 3301 | 两板的 ASUS Ring Down Bin 是 Auto=0、Disabled=1、Enabled=2，Intel CpuSetup 的同名题是 Disabled=0、Enabled=1。HERO 的 Intel Default Settings 在英文 IFR 473 行另带问题条件，Extreme 选项在 477 行再受一个条件。VCCIN_AUX 的输入轨、限流与 PCH 开关各自归档。 | 从原厂工作点确认菜单、父项和选项可见性，固定核心、内存与负载，对照 Ring 请求值、实际时钟与被选择的轨。保护设定保留。[HERO 条件性选项](../boards/asus-rog-maximus-z790-hero/maps/verified.json#L73) · [ASUS Ring 入口](../boards/asus-rog-maximus-z790-hero/maps/verified.json#L9630) |
 | Intel W790 · W790E / ACE 2003 | IntelSetup 的 Mesh 最小/最大倍率分别声明 0–127。SVID 模式改变后 VccIn 的两个字段使用不同步进。ACE 的 tCL 在 IFR 9785 行是回调 String，在 9791 行是受恒真 SuppressIf 的 1 字节 Numeric。 | 逐个 Xeon SKU 记录实际 Mesh、外部输入和 FIVRA 轨，保持同一负载，保留正负号、单位和 UI 保存行为。VID 和独立测量单独登记。[ACE Mesh](../boards/asus-pro-ws-w790-ace/maps/verified.json#L25454) · [ACE tCL 编辑器](../boards/asus-pro-ws-w790-ace/maps/verified.json#L48621) |
-| Intel W890 · W890E / W890 0603 | 两个 Compute Die 以及南北 IOD 各有 Mesh 频率入口。Die1 与模式还受本板能力门控，南北 IOD 的专属 Mesh 电压入口缺证。W890E 同 GUID 下常规 Setup 为 459 字节 Buffer，FSP Setup 为 891 字节 EFI 变量。 | 以实际可访问的 Die 拓扑建档，逐 Die 回读。确认不同级别的输入、PLL 和 Mesh 请求各自的传感器。W890E 的 5 条 FSP 补录保持独立。[W890E Die0](../boards/asus-pro-ws-w890e-sage-se/maps/verified.json#L8878) · [FSP 与存储声明](PARAMETER_MATRIX.md#w890e-的五个-fsp-补录) |
-| AMD sTR5 · WRX90E、TRX50、TRX50 A | 各板有 ASUS OCMR、CBS 的 AmdSetupSTP/SHP 和 AOD 的 AodSetupStp/Shp。FCLK 的 Auto / 2000 MHz 在 ASUS 为 0/2000，在 CBS STP 为 255/48，在 AOD 两支为 65535/2000。CBS SHP 该枚举缺证。非 A 与 A 的 ASUS PPT 数值分别在 OCMR +0x1A8 / +0x3FB。AOD PPT 的前置为 PBO Advanced 和 PBO Limits Manual，单位 mW。 | 先用受支持处理器和原厂只读观察确定实际分支。按 ASUS、CBS、AOD 每次只选一个入口，优先选择可恢复的 Memory Context Restore 比较训练事件。PPT/TDC/EDC 的 W/mW、A/mA 按来源换算。用独立遥测及恢复试验核实来源优先级。活动 APCB、PSB 熔丝与认证范围等待 OEM 或实机佐证。[WRX90E FCLK](../boards/asus-pro-ws-wrx90e-sage-se/maps/verified.json#L40477) · [TRX50 A PPT](../boards/asus-pro-ws-trx50-sage-wifi-a/maps/verified.json#L76616) |
+| Intel W890 · W890E / W890 0603 | 两个 Compute Die 以及南北 IOD 各有 Mesh 频率入口。Die1 与模式还受本板能力门控，南北 IOD 的专属 Mesh 电压入口缺证。W890E 同 GUID 下常规 Setup 为 459 字节 Buffer，FSP Setup 为 891 字节 EFI 变量。 | 以实际可访问的 Die 拓扑建档，逐 Die 回读。确认不同级别的输入、PLL 和 Mesh 请求各自的传感器。W890E 的 5 条 FSP 补录保持独立。[W890E Die0](../boards/asus-pro-ws-w890e-sage-se/maps/verified.json#L60) · [FSP 与存储声明](PARAMETER_MATRIX.md#w890e-的五个-fsp-补录) |
+| AMD sTR5 · WRX90E、TRX50、TRX50 A | 各板有 ASUS OCMR、CBS 的 AmdSetupSTP/SHP 和 AOD 的 AodSetupStp/Shp。FCLK 的 Auto / 2000 MHz 在 ASUS 为 0/2000，在 CBS STP 为 255/48，在 AOD 两支为 65535/2000。CBS SHP 该枚举缺证。非 A 与 A 的 ASUS PPT 数值分别在 OCMR +0x1A8 / +0x3FB。AOD PPT 的前置为 PBO Advanced 和 PBO Limits Manual，单位 mW。 | 先用受支持处理器和原厂只读观察确定实际分支。按 ASUS、CBS、AOD 每次只选一个入口，优先选择可恢复的 Memory Context Restore 比较训练事件。PPT/TDC/EDC 的 W/mW、A/mA 按来源换算。用独立遥测及恢复试验核实来源优先级。活动 APCB、PSB 熔丝与认证范围等待 OEM 或实机佐证。[WRX90E FCLK](../boards/asus-pro-ws-wrx90e-sage-se/maps/verified.json#L40477) · [TRX50 A PPT](../boards/asus-pro-ws-trx50-sage-wifi-a/maps/verified.json#L774) |
 
 三块 sTR5 的主图内分别已有 WRX90E 222、TRX50 267、TRX50 A 434 个通过 x64 静态注册证据绑定的问题。每核/逐 CCD CO、部分逐 CCD VDDG 仅见动态 Tiano Label。工具的 578 个 Label 坐标中 577 个渲染号有误、1 个匹配。逐项按原始 UINT16 回放，未来运行时题号、VarOffset 与实际电压效应保留空值。[Label 原字节勘误](IFR_LABEL_AUDIT.json) · [主映射回放](../scripts/replay_maps.py)
 
@@ -72,8 +85,8 @@ Forms Processor 响应“按某个默认类重置单题”时，优先取可用�
 
 | 阶段 | 交付及负责人要确认的项目 |
 | --- | --- |
-| 已有静态基线 | 九板 S01–S11、板级返工、跨板矩阵、签名及通道表均有本版证据。实际调度、审核截面及模型回执数按机读摘要读取。[运行统计](ORCHESTRATION_SUMMARY.json) |
-| 下一张开发工单 | 选本板一个已证、可逆的小项，写明预期、编码、条件、引用及目标试验。用空模板和真实 CAP 复核规划器，按 `B0–B2` 建原厂对照、单项试用和冷暖启动记录。 |
+| 已有静态基线 | 九板 S01–S11、板级返工、跨板矩阵、签名及通道表均有本版证据。第一轮调度保存在历史摘要，Wave 2 的证据按本版逐板索引。[第一轮记录](ORCHESTRATION_SUMMARY.json) · [Wave 2 结果](WAVE2_RESULTS.json) |
+| 逐板开发验证 | 生成 `work/<slug>/reports/W2_patch_plan.json` 后用 `--check` 重算。核对 `poc-safe-func` 的两项操作效果以及九类关闭的 `oc-template`。在有本地 OEM 原件与提取结果时，再核验原始包、签名和原码。现场 `B0–B2` 另建原厂对照、单项试用和冷暖启动记录。[审查计划生成与核对](../scripts/review_patch_plan.py) · [独立九板复核](../scripts/review_wave2.py) |
 | 扩展与运维 | 用 `B3–B6` 逐项覆盖换件、F5/清 CMOS、原件更新、各域状态与意外中断恢复。记录未执行和部分恢复的组合。台架优先查可达性、单位与守卫，再查跨入口优先级，最后评估需厂商帮助确认的早期认证或活动 APCB。[台架和停止条件](REDTEAM_REPORT.md) |
 | 新 OEM 基线 | 另取本板新原件并固定双摘要，重做静态签名、解包、表单、独立 QA 和通道确认。旧版留存。双向重定位、唯一性、依赖回归与真实第二版证据完成后才签新坐标。 |
 | 成品与公开分发 | 单板、单配置、单固件版本、逐通道按七项门禁签收，包括权利、恢复实测及独立复核。按本地日期和修订命名，把输出哈希、变更、硬件兼容范围与原版双摘要一并归档，由所有者决定发布。[G07 发布政策与手工清单](REPO_RELEASE_POLICY.md) |

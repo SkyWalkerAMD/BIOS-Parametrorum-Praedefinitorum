@@ -2152,5 +2152,59 @@
     "private_key_owner": null,
     "hardware": "UNVERIFIED_ON_HW",
     "evidence": "docs/CAPSULE_SIGNATURES.json"
+  },
+  "wave2_boundary": {
+    "report": "work/asus-proart-z790-creator-wifi/reports/W2_write_boundary.json",
+    "fv_main_verdict": "NEEDS_HW_CHECK",
+    "nvram_verdict": "NEEDS_HW_CHECK",
+    "objects": {
+      "FV_MAIN": "原厂载荷签名第 8 号记录完整覆盖外层卷，其中的主 DXE 卷经 LZMA 解压。IBB 边界未知。",
+      "Setup": "Setup DXE 位于第 8 号签名记录的压缩容器内。解压后的 FFS 和 PE 没有独立 CAP 区间。",
+      "AMITSE": "AMITSE DXE 经两层 LZMA 解压，物理外层容器完整受载荷签名覆盖。",
+      "AmdCbsForm": "NOT_APPLICABLE。Intel Z790 的已识别 FFS 和表单中未见 AMD CBS 表单。",
+      "StdDefaults": "三份同内容的 NVAR 记录。两份直接处在第 14、0 号签名记录内，一份由第 8 号签名记录内的双层压缩容器承载。",
+      "MfgDefaults": "制造默认类及具名变量读取可核实。93 条解出的 NVAR 内没有具名制造默认记录，独立介质位置未知。",
+      "FV_NVRAM": "第 14 号载荷签名记录完整覆盖出厂 NVAR 卷。实板 IBB、活动变量区及写入策略仍未知。"
+    },
+    "custom_build_allowed": false,
+    "hardware": "UNVERIFIED_ON_HW",
+    "reason": "3301 原厂载荷签名完整覆盖主 DXE 卷的物理容器和出厂 NVAR 卷。复位 FIT 无启动 ACM、KM 或 BPM。板端 IBB、更新授权、熔丝与恢复结果待证。"
+  },
+  "flashback_project": {
+    "target_channel": "USB BIOS FlashBack",
+    "custom_image_hardware_acceptance": "UNVERIFIED_ON_HW",
+    "modified_cap_available": false,
+    "official_short_name": "PAZ790CW.CAP",
+    "automatic_oem_staging_allowed": true,
+    "original_capsule": {
+      "cap_sha256": "c11780ee2af92c46358371f42f8ba4cf0542cd0ad135743c9eac7af4be5e1e43",
+      "capsule_guid": "4a3ca68b-7723-48fb-803d-578cc1fec44d",
+      "header_size_bytes": 4096,
+      "image_size_bytes": 33558528,
+      "header_sha256": "7c3728bb96096ef8cf09641cbb1c3ed2e5b65c59937260068f2ed0251cf1e04e",
+      "prefix_2048_sha256": "692722b53b072b735c031c0213a99d653ace706fbd09462ab9f41141245d4f15",
+      "payload_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signed_object": "first_certificate_record",
+      "modified_capsule_signature": null
+    },
+    "boot_verification": {
+      "mechanism": "Intel Boot Guard/IBB",
+      "fv_main_verdict": "NEEDS_HW_CHECK",
+      "nvram_verdict": "NEEDS_HW_CHECK",
+      "objects_ref": "wave2_boundary.objects",
+      "physical_fuses_or_runtime_policy": "NEEDS_HW_CHECK"
+    },
+    "dual_media": {
+      "partition_table": "MBR",
+      "filesystem": "FAT32",
+      "A": "target",
+      "B": "original OEM recovery",
+      "local_stager": "scripts/stage_flashback.py",
+      "accepted_images": "exact pinned OEM original for each role",
+      "physical_recovery_demonstrated": false
+    },
+    "configuration_plan": "work/asus-proart-z790-creator-wifi/reports/W2_patch_plan.json",
+    "configuration_plan_mode": "READ_ONLY"
   }
 }

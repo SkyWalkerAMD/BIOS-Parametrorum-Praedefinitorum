@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-w790-ace",
+  "bios_version": "2003",
+  "cap_sha256": "e9798691e66903f9106b04f2ac1d7da329776442cbc703571a4200f4a3ab9c8c",
+  "profile": "poc-safe-func",
+  "mode": "review-only",
+  "settings": [
+    {
+      "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+      "module_offset": 515004,
+      "value_encoded": 0
+    },
+    {
+      "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+      "module_offset": 464766,
+      "value_encoded": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "workstation_functions",
+      "topics": ["function.ac_loss_f1"],
+      "unit": "两个独立的 OneOf 菜单枚举，记录各题英文选项及其编码。",
+      "baseline": {
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "module_offset": 515004,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "核对主板型号、2003 原厂 CAP、Boot Configuration 与 APM Configuration 菜单及原有设置。",
+        "确认有人能够查看 POST 告警，并确认场地允许市电恢复时无人值守开机。"
+      ],
+      "enabled": true
+    }
+  ],
+  "notes": [
+    "Boot Configuration 的 Wait For 'F1' If Error 标准默认是 Enabled（1）。所选 Disabled（0）允许 POST 在某些警告后继续，无需操作员按 F1 确认。故障是否仍会阻止启动取决于实际情况。",
+    "APM Configuration 的 Restore AC Power Loss 标准默认是 Power Off（1）。所选 Power On（0）将来电行为设为开机，供电恢复时设备可能在无人值守的情况下启动。",
+    "这两个编码以各自问题在本版解压 Setup 模块内的位置标识。现场保存、断电后行为及恢复结果均待实板验证。",
+    "选项与标准默认见 boards/asus-pro-ws-w790-ace/maps/verified.json。原厂配置通道和实板证据范围见 work/asus-pro-ws-w790-ace/reports/W2_write_boundary.json。"
+  ]
+}

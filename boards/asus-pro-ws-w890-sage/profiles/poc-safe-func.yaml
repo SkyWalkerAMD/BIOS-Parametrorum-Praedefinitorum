@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-w890-sage",
+  "bios_version": "0603",
+  "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "profile": "poc-safe-func",
+  "mode": "review-only",
+  "settings": [
+    {
+      "module_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+      "module_offset": 529562,
+      "value_encoded": 0
+    },
+    {
+      "module_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+      "module_offset": 466385,
+      "value_encoded": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "workstation_functions",
+      "topics": [
+        "function.ac_loss_f1"
+      ],
+      "unit": "两个独立的 OneOf 枚举。各自的英语选项定义编码含义。",
+      "baseline": {
+        "module_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+        "module_offset": 529562,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "在 Pro WS W890-SAGE 0603 的 Boot Configuration 和 APM Configuration 中分别核对当前选项。",
+        "确认设备允许在 POST 报错后无人值守地继续启动，也允许交流电恢复时自行开机。"
+      ],
+      "enabled": true
+    }
+  ],
+  "notes": [
+    "Boot Configuration 中 Wait For 'F1' If Error 的标准默认是 Enabled（1）。选择 Disabled（0）后，出现相关 POST 错误时，固件可继续启动，操作员可能错过现场提示。",
+    "APM Configuration 中 Restore AC Power Loss 的标准默认是 Power Off（1）。选择 Power On（0）后，恢复交流供电可能触发无人值守开机。",
+    "两项选择仅用于复核原厂 Setup。实板菜单、当前值、实际启动行为和复位后的持久性均待验证。板级证据见 work/asus-pro-ws-w890-sage/reports/S09_func_platform.json。"
+  ]
+}

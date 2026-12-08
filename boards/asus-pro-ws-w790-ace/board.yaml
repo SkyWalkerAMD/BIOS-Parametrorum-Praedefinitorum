@@ -802,5 +802,59 @@
         "physical_port": null
       }
     ]
+  },
+  "wave2_boundary": {
+    "report": "work/asus-pro-ws-w790-ace/reports/W2_write_boundary.json",
+    "fv_main_verdict": "NEEDS_HW_CHECK",
+    "nvram_verdict": "NEEDS_HW_CHECK",
+    "objects": {
+      "FV_MAIN": "原厂签名完整覆盖外层卷和其中的 LZMA 主 DXE 卷。实板 IBB 范围待测。",
+      "Setup": "Setup DXE 位于签名覆盖的 LZMA 容器中。解压 PE 无独立 CAP 坐标。",
+      "AMITSE": "AMITSE DXE 位于两层 LZMA 内，其物理外层容器受原厂签名覆盖。",
+      "AmdCbsForm": "NOT_APPLICABLE（Intel W790，已解析树未检出 AmdCbsForm）。",
+      "StdDefaults": "三份原厂记录逐字节相同。两份明文和一份双层压缩副本的存储表示均受签名覆盖。",
+      "MfgDefaults": "99 个已解析 NVAR 中未检出具名记录。运行时来源和范围未知。",
+      "FV_NVRAM": "原厂签名完整覆盖含 NVAR store 的出厂卷。实板 IBB 与运行时变量策略待测。"
+    },
+    "custom_build_allowed": false,
+    "hardware": "UNVERIFIED_ON_HW",
+    "reason": "复位向量所指 FIT 包含表头和两条微码记录，无法从中确定 IBB。原厂签名覆盖已核实，实板熔丝、定制更新授权和恢复结果均待证。"
+  },
+  "flashback_project": {
+    "target_channel": "USB BIOS FlashBack",
+    "custom_image_hardware_acceptance": "UNVERIFIED_ON_HW",
+    "modified_cap_available": false,
+    "official_short_name": "PWW790A.CAP",
+    "automatic_oem_staging_allowed": true,
+    "original_capsule": {
+      "cap_sha256": "e9798691e66903f9106b04f2ac1d7da329776442cbc703571a4200f4a3ab9c8c",
+      "capsule_guid": "4a3ca68b-7723-48fb-803d-578cc1fec44d",
+      "header_size_bytes": 4096,
+      "image_size_bytes": 67112960,
+      "header_sha256": "69739b9f3b94352d0a4c19a2bf53abca66d6ff0baba033f05f9c7c68e2d6e9fc",
+      "prefix_2048_sha256": "2365c1d2b757adc3a0b8005d30fcba228fcd2190d4fcb388ab408ebce01c9d48",
+      "payload_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signed_object": "first_certificate_record",
+      "modified_capsule_signature": null
+    },
+    "boot_verification": {
+      "mechanism": "Intel Boot Guard/IBB",
+      "fv_main_verdict": "NEEDS_HW_CHECK",
+      "nvram_verdict": "NEEDS_HW_CHECK",
+      "objects_ref": "wave2_boundary.objects",
+      "physical_fuses_or_runtime_policy": "NEEDS_HW_CHECK"
+    },
+    "dual_media": {
+      "partition_table": "MBR",
+      "filesystem": "FAT32",
+      "A": "target",
+      "B": "original OEM recovery",
+      "local_stager": "scripts/stage_flashback.py",
+      "accepted_images": "exact pinned OEM original for each role",
+      "physical_recovery_demonstrated": false
+    },
+    "configuration_plan": "work/asus-pro-ws-w790-ace/reports/W2_patch_plan.json",
+    "configuration_plan_mode": "READ_ONLY"
   }
 }

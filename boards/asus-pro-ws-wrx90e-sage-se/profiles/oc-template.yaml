@@ -1,0 +1,193 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-wrx90e-sage-se",
+  "bios_version": "1405",
+  "cap_sha256": "79bc86dfae16f33be8184dd09325d3372c4209e217ae04c30bc1204f0cc9f5db",
+  "profile": "oc-template",
+  "mode": "review-only",
+  "settings": [],
+  "categories": [
+    {
+      "id": "cpu_ratio_power",
+      "enabled": false,
+      "topics": [
+        "cpu.ratio",
+        "cpu.bclk",
+        "cpu.turbo_pbo",
+        "cpu.power_limits",
+        "cpu.control_mode"
+      ],
+      "unit": "CPU 倍频、BCLK 和逐核 Boost 的显示与各自输入相关。逐核 Boost 上限用 MHz。PPT 的 W 或 mW、TDC/EDC 的 A 或 mA 按菜单分支区分。",
+      "baseline": {
+        "module_sha256": "0f825e0ea74c1cb9d0ec1285f09b6061e575571888bbc0e65e2b5ae64de843a2",
+        "module_offset": 47827,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "核对 CPU SKU、实际 CCD 与核心数以及可见的 STP 或 SHP 分支。ASUS 全局倍频和 BCLK 从输入到原码的换算未知。",
+        "CBS 的 PPT Control 需为 Manual。AMD Overclocking 的 PPT/TDC/EDC 入口还需 Precision Boost Overdrive 为 Advanced、PBO Limits 为 Manual。"
+      ]
+    },
+    {
+      "id": "vcore",
+      "enabled": false,
+      "topics": [
+        "cpu.voltage_mode_value",
+        "cpu.vf_curve_co"
+      ],
+      "unit": "AMD Overclocking 的 VDDCR_CPU0/1 帮助使用 mV。ASUS Rail0/Rail1 输入换算、CBS VID 对应的电压以及每个 Curve Optimizer 步数的 mV 值未知。",
+      "baseline": {
+        "module_sha256": "a66c82bb91e5f2e59b481fe9b51b3bb157dd52d9c9e217777794722a82d29f75",
+        "module_offset": 116568,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "先辨明核心供电轨、CPU 与菜单分支。ASUS 的 Auto、Manual Mode、Offset Mode 有独立的回调输入。逐核与逐 CCD 曲线还受安装的 CPU 影响。",
+        "本版没有与 Intel SVID 或 IA AC/DC Loadline 相对应的参数。AMD SVI 电流上报与 Curve Shaper 各自独立。"
+      ]
+    },
+    {
+      "id": "vrm_llc_vccin",
+      "enabled": false,
+      "topics": [
+        "vrm.llc",
+        "vrm.switch_current_phase"
+      ],
+      "unit": "DIGI + VRM 的 LLC 用等级表示，第二段切换阈值用 A，已标明的开关频率用 kHz。每级对应的毫欧数及实际压降未知。",
+      "baseline": {
+        "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8",
+        "module_offset": 314435,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "核对 CPU Rail0 或 Rail1 及对应的 Segment2 Loadline 模式。PBO 限流器的硬件归属和过流跳闸值尚未确认。",
+        "本 AMD sTR5 映射没有 Intel VCCIN、VCCIN_AUX 或 FIVR 的对应项。"
+      ]
+    },
+    {
+      "id": "dram_frequency",
+      "enabled": false,
+      "topics": [
+        "memory.frequency",
+        "memory.profile",
+        "memory.gear_uclk_fclk"
+      ],
+      "unit": "CBS Memory Target Speed 帮助使用 MT/s。ASUS Ai Tweaker 内存频率按选项原文显示 MHz。UCLK DIV1 的比率独立于这两种速度表示。",
+      "baseline": {
+        "module_sha256": "0f825e0ea74c1cb9d0ec1285f09b6061e575571888bbc0e65e2b5ae64de843a2",
+        "module_offset": 55215,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "按实际 CPU 分支、DIMM 的 SPD 和插槽配置核对可用速度、DOCP/EXPO 是否显示，以及 UCLK 模式。训练后的数据率尚无实测。",
+        "CBS 的目标速率受本分支 Active Memory Timing Settings 控制。STP 提供数值输入，SHP 提供带 Auto 的枚举。"
+      ]
+    },
+    {
+      "id": "dram_voltage",
+      "enabled": false,
+      "topics": [
+        "memory.dimm_voltage",
+        "memory.imc_soc_voltage"
+      ],
+      "unit": "DIMM Voltage Control 是模式枚举。CBS 某些 DIMM PMIC 字段明确使用 mV。ASUS VDD/VDDQ/VPP 回调输入的原码到电压换算未知。",
+      "baseline": {
+        "module_sha256": "5d78f44a306f903a2b52e82da94683349a7249a6ba6fb7c3f884b9bd662eb6cd",
+        "module_offset": 149850,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "按实际 DIMM、PMIC、同步或逐 PMIC 模式核对供电轨。ASUS 的 PMIC0–7 与实体插槽的映射待确认。",
+        "CPU VDDIO、DIMM PMIC 的 SWC VDDIO、VSOC 及 Voltage Monitor 是不同控件，各自具有独立的条件。"
+      ]
+    },
+    {
+      "id": "dram_primary_timings",
+      "enabled": false,
+      "topics": [
+        "timing.tcl",
+        "timing.trcd_trp",
+        "timing.tras",
+        "timing.trc"
+      ],
+      "unit": "CBS Tras 的帮助明确以内存时钟周期计。其他主时序分别保留字段的显示进制与步进。训练值及各字段到 ns 的换算未知。",
+      "baseline": null,
+      "prerequisites": [
+        "核对 STP/SHP、SPD 和实际训练配置。CBS 的 Tcl、Trcd、Trp、Tras 值要求 Active Memory Timing Settings 已启用且各自 Ctrl 为 Manual。",
+        "ASUS 按探测结果显示合并的 Trcd 或分开的 Trcd Wr、Trcd Rd。可见的回调输入和隐藏的 Numeric 各有自己的编码。"
+      ]
+    },
+    {
+      "id": "dram_secondary_timings",
+      "enabled": false,
+      "topics": [
+        "timing.trc",
+        "timing.trfc",
+        "timing.trefi",
+        "timing.secondary_tertiary"
+      ],
+      "unit": "DRAM Refresh Rate 选项明确使用微秒。Refresh Interval 数值、Trfc1/Trfc2/TrfcSb 和读写转换时序的时间尺度与前项之间的换算未知。",
+      "baseline": {
+        "module_sha256": "0f825e0ea74c1cb9d0ec1285f09b6061e575571888bbc0e65e2b5ae64de843a2",
+        "module_offset": 55215,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "按 SPD/Non-SPD 表、DIMM 和 CPU 分支核对总开关与该字段的 Ctrl。刷新策略与输入时序在训练中的相互作用待确认。"
+      ]
+    },
+    {
+      "id": "ring_mesh_fclk",
+      "enabled": false,
+      "topics": [
+        "uncore.fabric",
+        "memory.gear_uclk_fclk"
+      ],
+      "unit": "本板使用 AMD Fabric。FCLK 个别选项标为 MHz，APBDIS 和 DfPstate 使用枚举。UCLK 与 MEMCLK 的分频另有独立选项。",
+      "baseline": {
+        "module_sha256": "0f825e0ea74c1cb9d0ec1285f09b6061e575571888bbc0e65e2b5ae64de843a2",
+        "module_offset": 66651,
+        "value_encoded": 15
+      },
+      "prerequisites": [
+        "核对 ASUS、AMD CBS STP 以及 AMD Overclocking STP/SHP 各自的 FormSet 与选项表。CBS STP 的 FCLK 是索引，SHP CBS 中未定位到对应选项。",
+        "DfPstate 与 APBDIS 模式相关。实际 FCLK、UCLK、训练结果和菜单之间的优先级均待实板确认。"
+      ]
+    },
+    {
+      "id": "workstation_functions",
+      "enabled": false,
+      "topics": [
+        "function.virtualization",
+        "function.pcie_resources",
+        "function.pcie_link",
+        "function.core_idle",
+        "function.fan",
+        "function.ac_loss_f1",
+        "function.serial_bmc",
+        "function.boot"
+      ],
+      "unit": "Global C-state Control、SVM/IOMMU、PCIe、AC 恢复、F1 及开机策略按各自枚举解释。风扇和串口设置的单位取决于对应的问题。",
+      "baseline": {
+        "module_sha256": "0f825e0ea74c1cb9d0ec1285f09b6061e575571888bbc0e65e2b5ae64de843a2",
+        "module_offset": 47860,
+        "value_encoded": 3
+      },
+      "prerequisites": [
+        "结合 CPU、PCIe 槽位和设备布线、实际风扇及板载 AST2600 的配置核对各菜单。SVM 与 IOMMU 是独立设置。"
+      ]
+    }
+  ],
+  "notes": [
+    "本模板仅引用 BIOS 1405 的 HII 标准默认声明。九类均已停用，settings 为空。基准的模块偏移从解包 PE 首字节起算。实机读值、训练结果、恢复和持久性均为 UNVERIFIED_ON_HW。",
+    "CPU 频率与功耗的基准是 CBS STP 的 CPU Common Options / Core Performance Boost = Auto（1），表示 Boost 策略。ASUS 的 PPT/TDC/EDC 帮助使用 W/A/A，CBS 的 PPT 在 STP 用 W、SHP 用 mW，AMD Overclocking 使用 mW/mA/mA。入口仲裁和回写次序未知。",
+    "核心电压的基准是 AMD Overclocking SHP 的 Curve Shaper / Min Frequency - Low Temperature = Auto（255），表示最低频率、低温区间的策略。",
+    "供电的基准是 ASUS Precision Boost Overdrive / Disable Current Limiter = Auto（255），表示限流策略。DIGI + VRM / CPU Rail0 Load-line Calibration 和 CPU Rail1 Load-line Calibration 的标准默认都叫 Auto，各自的编码为 0。",
+    "内存频率与次级时序共用 CBS STP 的 Accept / Active Memory Timing Settings = Auto（255）作为模式基准。SHP 同名项的标准默认是 Enabled（1）。两个分支各自决定哪些速度和时序输入可见。",
+    "内存电压的基准是 AMD Overclocking STP 的 VDDIO Voltage Control / DIMM Voltage Control = Auto（0）。0 表示该菜单的自动控制策略，尚无本板 DIMM 电压实测。",
+    "主时序没有可由本版映射独立证明的无条件标准默认值。CBS 数值受开关控制，ASUS 的隐藏 Numeric 即使声明了原码 0，也无法给出训练后的时序。命令率的可选值与编码未知。",
+    "Fabric 的基准是 CBS STP 的 SMU Common Options / APBDIS = Auto（15）。FCLK 的 Auto 在 ASUS 编为 0，CBS STP 编为 255，AMD Overclocking 两个分支均编为 65535。各码只适用于对应菜单。",
+    "工作站功能的基准是 CBS STP 的 CPU Common Options / Global C-state Control = Auto（3），表示空闲策略。两个自启动和告警选项的独立审阅见 boards/asus-pro-ws-wrx90e-sage-se/profiles/poc-safe-func.yaml。",
+    "各问题的英文提示、条件、标准默认标志和源模块见 boards/asus-pro-ws-wrx90e-sage-se/maps/verified.json。sTR5 分支的单位与原厂菜单路径见 boards/asus-pro-ws-wrx90e-sage-se/README.md。"
+  ]
+}

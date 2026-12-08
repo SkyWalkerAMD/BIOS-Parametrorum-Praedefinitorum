@@ -7,6 +7,21 @@
 | OEM ZIP | `f02719e079535224e9c2589a76ee827a26efe49e83a1990c61307e1ae667ff3f` |
 | OEM CAP | `c93788ae4d460be219ba8d2c3fd13b39ac997252c3d2fb7ffbc3b96b656f6f96` |
 
+## 本版 Wave 2 配方
+
+固定 3301 原件长 33,558,528 字节，EFI `HeaderSize` 为 4,096 字节。两项原厂嵌入公钥签名通过。复位 FIT 未列 ACM、KM 或 BPM，主卷和出厂 NVRAM 的 IBB 覆盖仍待实板核实。 [板档与边界](board.yaml) · [逐板原件和回放结果](../../docs/WAVE2_RESULTS.json)
+
+| 原厂 Setup 项（本版 QuestionId） | 标准默认 | 审查选项 | 预期效果 |
+| --- | --- | --- | --- |
+| `Wait For 'F1' If Error`（`0x1442`） | Enabled（1） | Disabled（0） | 部分 POST 报错时可直接继续，值守人员可能错过 F1 确认。 |
+| `Restore AC Power Loss`（`0x2CCE`） | Power Off（1） | Power On（0） | 交流供电恢复时主机可能自行开机。 |
+
+两项选择均由本版原始 HII 题目、选项和对应英文字符串复核。OC 模板九类均关闭，其中 9 类附有可追溯的标准默认值。本板没有改版输出或改版回读，实物状态为 `UNVERIFIED_ON_HW`。[两项功能配方](profiles/poc-safe-func.yaml) · [九类 OC 模板](profiles/oc-template.yaml)
+
+本版原厂配置表单有 1–8 个板内槽及 USB 配置入口。本项目的配方用于离线审查。实机恢复设置时，使用同板、同版、匹配 CPU/DIMM 的原厂设置备份。[系列 BIOS 手册第 96 页](https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21287_ROG_Z790_Series_BIOS_Manual_EM_WEB.pdf#page=96)
+
+原厂常规更新使用 EZ Flash。USB BIOS FlashBack 是后续部署研究的目标通道，本版原厂短名为 `MZ790H.CAP`。CrashFree 需板上恢复代码能识别匹配的 USB 原件，随后转入 EZ Flash。定制文件接收与实物恢复均待验。[型号手册第 80 页](https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21512_ROG_MAXIMUS_Z790_HERO_UM_V3_WEB.pdf#page=80) · [更新与恢复通道](../../docs/FLASH_CHANNELS.json)
+
 ## 参数支持矩阵
 
 本版收录 **1,091 个唯一问题、32 个参数子类、85 个表单**。表中计数以问题在解压模块中的位置去重。同一问题可属于多个子类。行号均指该 CAP 的主 Setup 英文 IFR。[完整参数映射](maps/verified.json)

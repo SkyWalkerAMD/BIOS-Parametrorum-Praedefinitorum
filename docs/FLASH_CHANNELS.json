@@ -3,7 +3,7 @@
   "agent_id": "G05",
   "title": "九款 ASUS 主板的原厂更新、恢复通道与签名门禁",
   "checked_on": "2026-12-08",
-  "scope": "原厂固定基线与公开 OEM 文档的只读核查。所有九板均无本项目的物理刷写验收。",
+  "scope": "九份固定原厂 CAP、逐型号 ASUS 手册、只读证据与本地准备。USB BIOS FlashBack 是操作者后续部署研究的目标，九板实机接收和恢复仍待验。",
   "reading_guide": {
     "oem_support": "true 表示 OEM 对该行所指的目标和范围给出文件依据。false 表示原厂明确排除该功能或工具不适用于该平台。null 表示未取得型号级依据。",
     "evidence_level": "OEM_MODEL 对应精确型号的手册或公告。OEM_MATRIX 对应兼容表的明确行。OEM_MODEL_AND_GUIDE 对应具体型号列出的适用共用指南。OEM_COMPONENT 仅覆盖控制器或扩展卡自身。OEM_CONFLICT 表示已确认功能但该版本的必要材料矛盾。UNESTABLISHED 表示当前资料不足。PLATFORM_NA 表示平台不适用。",
@@ -11,7 +11,8 @@
     "source_reference_format": "例如 manual_hero#page=79 表示在 sources.manual_hero.url 后加 PDF 页码片段。release_* 为 ASUS 精确型号发布页。board_record 对应本仓库的板级签收证据。",
     "hardware": "UNVERIFIED_ON_HW 表示本项目未观察板端执行、签名接收或恢复结果。现有板级签收属于静态检查。NOT_APPLICABLE 表示工具不适用该平台。",
     "short_name": "automatic_rename_allowed 只表示可从已核实的证据确定原厂介质文件名。操作者仍须核对板上型号、版本分支和原包完整性。",
-    "signing_evidence": "outer_evidence_level 标明两项通过原包内嵌公钥数学验签的消息。EMBEDDED_PAYLOAD_AND_CERT_RECORD 的第二项覆盖证书记录。EMBEDDED_PAYLOAD_AND_FIRST_KEY_MODULUS 的第二项覆盖第一把公钥的模数。verified_outer_objects 给出实际签名消息的 SHA-256。public_signature_evidence 链接到同一 CAP 的公开记录。平台内部 KM/BPM/IBB 或 AMD 目录校验分别记录。"
+    "signing_evidence": "outer_evidence_level 标明两项通过原包内嵌公钥数学验签的消息。EMBEDDED_PAYLOAD_AND_CERT_RECORD 的第二项覆盖证书记录。EMBEDDED_PAYLOAD_AND_FIRST_KEY_MODULUS 的第二项覆盖第一把公钥的模数。verified_outer_objects 给出实际签名消息的 SHA-256。public_signature_evidence 链接到同一 CAP 的公开记录。平台内部 KM/BPM/IBB 或 AMD 目录校验分别记录。",
+    "wave2_local_staging": "A 为本地目标文件目录，B 为同版原厂恢复备份目录，manifest.json 记录两份文件。已确认短名的八款均须独立核对目标与恢复输入的固定长度、完整头、摘要、文件名及原件签名。TRX50 WIFI A 0705 因短名冲突保持冻结。"
   },
   "decision_summary": {
     "boards": 9,
@@ -33,7 +34,11 @@
     "embedded_outer_signatures_verified": 18,
     "layout_payload_signatures_verified": 9,
     "second_signatures_over_first_certificate_record": 7,
-    "second_signatures_over_first_public_modulus": 2
+    "second_signatures_over_first_public_modulus": 2,
+    "crashfree_enters_ez_flash": 7,
+    "crashfree_auto_recovery_and_reset": 2,
+    "operator_deployment_objective": "usb_bios_flashback",
+    "source_release_condition": "PASS_SOURCE_TESTS_AND_RELEASE_HYGIENE"
   },
   "common_gates": {
     "provenance": "ASUS 发布页提供 SHA-256 的对象为原 ZIP。每行同时记录从 ZIP 提取并与本地 CAP 逐字节摘要核对的独立 SHA-256。版本号相同也须匹配精确型号、板上丝印及该型号的原包。",
@@ -43,7 +48,8 @@
     "optional_card": "兼容表中五个已列型号须使用 ASUS 专用 IPMI BIOS。厂商明确专用版本无法用 BIOS 更新工具回到正式分支。实时传感器须连 BMC 排针，缺少该连接时只采集开机一次的信息。带外强制更新仅对该列打勾型号开放，并须同时连接 BMC 与 TPM/SPI 排针。",
     "service": "AFU、Intel FPT 与外部编程器均缺少本批板型的 OEM 面向终端用户配套更新流程。CAP 文件核查和调查工具只读取已有文件。恢复失败交由 ASUS 授权维修。",
     "oem_rollback": "主 BIOS 版本回退、IPMI 特殊分支回到正式分支、ME 或 EC 版本回退是不同条件。已发布的旧包和同一短名不能证明允许任意降级。",
-    "outer_signature_proof": "九份 CAP 各有两项 RSA-2048/PSS-SHA256 签名可由内嵌公钥验证。第一项覆盖所选载荷段及其布局表。第二项在七份 CAP 覆盖证书记录，在两款 W890 覆盖第一把公钥模数。W890 双板的模数摘要相同，各自的载荷签名消息、型号和 CAP 摘要不同。板端信任锚、通道实际接收和修改后的映像授权另需证据。"
+    "outer_signature_proof": "九份 CAP 各有两项 RSA-2048/PSS-SHA256 签名可由内嵌公钥验证。第一项覆盖所选载荷段及其布局表。第二项在七份 CAP 覆盖证书记录，在两款 W890 覆盖第一把公钥模数。W890 双板的模数摘要相同，各自的载荷签名消息、型号和 CAP 摘要不同。板端信任锚、通道实际接收和修改后的映像授权另需证据。",
+    "flashback_acceptance": "原厂手册说明 FlashBack 功能及型号专用短名。定制镜像的接收、目标机启动、组件状态及原件恢复需独立证据。准备本地 A/B 文件只签收原件身份。"
   },
   "channel_definitions": {
     "ez_flash": {
@@ -54,12 +60,12 @@
     "usb_bios_flashback": {
       "name": "USB BIOS FlashBack",
       "target": "host_bios",
-      "role": "板型规定的专用 USB 端口与按钮可独立于现有 Setup 使用。短名、板号、介质和稳定待机供电均按本板手册核对。"
+      "role": "后续部署研究的目标通道。原厂手册规定本板专用端口、按钮和介质条件。本地文件准备只适用于已确认短名的同板固定原件，板端接受定制镜像未知。"
     },
     "crashfree_bios_3": {
       "name": "ASUS CrashFree BIOS 3",
       "target": "host_bios",
-      "role": "恢复代码能够执行并识别介质时查找匹配 BIOS，再交给 EZ Flash。只有明确写在 CrashFree 章节中的别名可用于这个入口。"
+      "role": "恢复代码可运行并识别匹配 USB 原件时，按型号手册处理。W790E-SAGE SE 和 W790-ACE 自动恢复并复位，其余七款进入 EZ Flash。别名仅在本板 CrashFree 章节明确列出时适用。"
     },
     "bmc_host_bios_update": {
       "name": "BMC/IPMI 主机 BIOS 更新",
@@ -285,7 +291,9 @@
         "zip_sha256": "f02719e079535224e9c2589a76ee827a26efe49e83a1990c61307e1ae667ff3f",
         "cap_name": "ROG-MAXIMUS-Z790-HERO-ASUS-3301.CAP",
         "cap_sha256": "c93788ae4d460be219ba8d2c3fd13b39ac997252c3d2fb7ffbc3b96b656f6f96",
-        "vendor_digest_object": "zip"
+        "vendor_digest_object": "zip",
+        "cap_bytes": 33558528,
+        "efi_header_size_bytes": 4096
       },
       "flashback": {
         "short_name": "MZ790H.CAP",
@@ -306,7 +314,8 @@
           "crashfree_bios_3"
         ],
         "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
-        "service_source_if_recovery_fails": "service"
+        "service_source_if_recovery_fails": "service",
+        "operator_deployment_objective": "usb_bios_flashback"
       },
       "bmc_configuration": {
         "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
@@ -352,7 +361,10 @@
             "manual_hero#page=70",
             "release_hero",
             "flashback_faq"
-          ]
+          ],
+          "custom_image_acceptance": null,
+          "oem_local_pair_staging": "PINNED_OEM_ORIGINALS_ONLY",
+          "hardware_recovery_demonstrated": false
         },
         "crashfree_bios_3": {
           "oem_support": true,
@@ -362,7 +374,9 @@
           "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
           "source_refs": [
             "manual_hero#page=80"
-          ]
+          ],
+          "documented_next_step": "ENTERS_ASUS_EZ_FLASH",
+          "asus_cap_alias_documented": true
         },
         "bmc_host_bios_update": {
           "oem_support": false,
@@ -469,7 +483,9 @@
         "zip_sha256": "eb3409b96a2113417497dd52b3fa17cdf9c6265b03755b16b66d0306066873ae",
         "cap_name": "ProArt-Z790-CREATOR-WIFI-ASUS-3301.CAP",
         "cap_sha256": "c11780ee2af92c46358371f42f8ba4cf0542cd0ad135743c9eac7af4be5e1e43",
-        "vendor_digest_object": "zip"
+        "vendor_digest_object": "zip",
+        "cap_bytes": 33558528,
+        "efi_header_size_bytes": 4096
       },
       "flashback": {
         "short_name": "PAZ790CW.CAP",
@@ -490,7 +506,8 @@
           "crashfree_bios_3"
         ],
         "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
-        "service_source_if_recovery_fails": "service"
+        "service_source_if_recovery_fails": "service",
+        "operator_deployment_objective": "usb_bios_flashback"
       },
       "bmc_configuration": {
         "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
@@ -539,7 +556,10 @@
             "manual_proart#page=63",
             "release_proart",
             "flashback_faq"
-          ]
+          ],
+          "custom_image_acceptance": null,
+          "oem_local_pair_staging": "PINNED_OEM_ORIGINALS_ONLY",
+          "hardware_recovery_demonstrated": false
         },
         "crashfree_bios_3": {
           "oem_support": true,
@@ -549,7 +569,9 @@
           "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
           "source_refs": [
             "manual_proart#page=74"
-          ]
+          ],
+          "documented_next_step": "ENTERS_ASUS_EZ_FLASH",
+          "asus_cap_alias_documented": true
         },
         "bmc_host_bios_update": {
           "oem_support": true,
@@ -656,7 +678,9 @@
         "zip_sha256": "d093fb2a045633eb7285a45606ea1548d9250982e266f7480193296ed8231845",
         "cap_name": "Pro-WS-W790E-SAGE-SE-ASUS-2003.CAP",
         "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
-        "vendor_digest_object": "zip"
+        "vendor_digest_object": "zip",
+        "cap_bytes": 67112960,
+        "efi_header_size_bytes": 4096
       },
       "flashback": {
         "short_name": "PWW790SG.CAP",
@@ -677,7 +701,8 @@
           "crashfree_bios_3"
         ],
         "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
-        "service_source_if_recovery_fails": "service"
+        "service_source_if_recovery_fails": "service",
+        "operator_deployment_objective": "usb_bios_flashback"
       },
       "bmc_configuration": {
         "type": "ONBOARD_AST2600",
@@ -723,17 +748,22 @@
             "manual_w790e#page=69",
             "release_w790e",
             "flashback_faq"
-          ]
+          ],
+          "custom_image_acceptance": null,
+          "oem_local_pair_staging": "PINNED_OEM_ORIGINALS_ONLY",
+          "hardware_recovery_demonstrated": false
         },
         "crashfree_bios_3": {
           "oem_support": true,
           "evidence_level": "OEM_MODEL",
           "baseline_gate": "RECOVERY_CODE_REQUIRED",
           "hardware_status": "UNVERIFIED_ON_HW",
-          "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
+          "condition": "恢复代码可运行并识别匹配的 USB 原件时自动恢复 BIOS，完成后自动复位。本板手册第 80 页未列 ASUS.CAP 别名。",
           "source_refs": [
             "manual_w790e#page=80"
-          ]
+          ],
+          "documented_next_step": "AUTOMATIC_RECOVERY_AND_RESET",
+          "asus_cap_alias_documented": false
         },
         "bmc_host_bios_update": {
           "oem_support": true,
@@ -840,7 +870,9 @@
         "zip_sha256": "4ca36875d8c37310fe4e6eaddfd59e2433d3c2dbaf1d9551d3ade59f4a1ee47d",
         "cap_name": "Pro-WS-W790-ACE-ASUS-2003.CAP",
         "cap_sha256": "e9798691e66903f9106b04f2ac1d7da329776442cbc703571a4200f4a3ab9c8c",
-        "vendor_digest_object": "zip"
+        "vendor_digest_object": "zip",
+        "cap_bytes": 67112960,
+        "efi_header_size_bytes": 4096
       },
       "flashback": {
         "short_name": "PWW790A.CAP",
@@ -861,7 +893,8 @@
           "crashfree_bios_3"
         ],
         "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
-        "service_source_if_recovery_fails": "service"
+        "service_source_if_recovery_fails": "service",
+        "operator_deployment_objective": "usb_bios_flashback"
       },
       "bmc_configuration": {
         "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
@@ -910,17 +943,22 @@
             "manual_w790#page=55",
             "release_w790",
             "flashback_faq"
-          ]
+          ],
+          "custom_image_acceptance": null,
+          "oem_local_pair_staging": "PINNED_OEM_ORIGINALS_ONLY",
+          "hardware_recovery_demonstrated": false
         },
         "crashfree_bios_3": {
           "oem_support": true,
           "evidence_level": "OEM_MODEL",
           "baseline_gate": "RECOVERY_CODE_REQUIRED",
           "hardware_status": "UNVERIFIED_ON_HW",
-          "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
+          "condition": "恢复代码可运行并识别匹配的 USB 原件时自动恢复 BIOS，完成后自动复位。本板手册第 66 页列 ASUS.CAP 为 CrashFree 可用别名。FlashBack 短名为 PWW790A.CAP。",
           "source_refs": [
             "manual_w790#page=66"
-          ]
+          ],
+          "documented_next_step": "AUTOMATIC_RECOVERY_AND_RESET",
+          "asus_cap_alias_documented": true
         },
         "bmc_host_bios_update": {
           "oem_support": true,
@@ -1028,7 +1066,9 @@
         "zip_sha256": "5bad35967954afb2f10123828e3698c1f36b413b21ce127f15778ed424997df8",
         "cap_name": "Pro-WS-W890E-SAGE-SE-ASUS-0603.CAP",
         "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
-        "vendor_digest_object": "zip"
+        "vendor_digest_object": "zip",
+        "cap_bytes": 67112960,
+        "efi_header_size_bytes": 4096
       },
       "flashback": {
         "short_name": "A5709.CAP",
@@ -1049,7 +1089,8 @@
           "crashfree_bios_3"
         ],
         "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
-        "service_source_if_recovery_fails": "service"
+        "service_source_if_recovery_fails": "service",
+        "operator_deployment_objective": "usb_bios_flashback"
       },
       "bmc_configuration": {
         "type": "ONBOARD_AST2600",
@@ -1095,7 +1136,10 @@
             "manual_w890e#page=69",
             "release_w890e",
             "flashback_faq"
-          ]
+          ],
+          "custom_image_acceptance": null,
+          "oem_local_pair_staging": "PINNED_OEM_ORIGINALS_ONLY",
+          "hardware_recovery_demonstrated": false
         },
         "crashfree_bios_3": {
           "oem_support": true,
@@ -1105,7 +1149,9 @@
           "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
           "source_refs": [
             "manual_w890e#page=74"
-          ]
+          ],
+          "documented_next_step": "ENTERS_ASUS_EZ_FLASH",
+          "asus_cap_alias_documented": true
         },
         "bmc_host_bios_update": {
           "oem_support": null,
@@ -1213,7 +1259,9 @@
         "zip_sha256": "4a09919476a7bc8502dc49602751814b986a53697a15a60dfd1581ead5c0c346",
         "cap_name": "Pro-WS-W890-SAGE-ASUS-0603.CAP",
         "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
-        "vendor_digest_object": "zip"
+        "vendor_digest_object": "zip",
+        "cap_bytes": 67112960,
+        "efi_header_size_bytes": 4096
       },
       "flashback": {
         "short_name": "A5710.CAP",
@@ -1234,7 +1282,8 @@
           "crashfree_bios_3"
         ],
         "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
-        "service_source_if_recovery_fails": "service"
+        "service_source_if_recovery_fails": "service",
+        "operator_deployment_objective": "usb_bios_flashback"
       },
       "bmc_configuration": {
         "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
@@ -1280,7 +1329,10 @@
             "manual_w890#page=60",
             "release_w890",
             "flashback_faq"
-          ]
+          ],
+          "custom_image_acceptance": null,
+          "oem_local_pair_staging": "PINNED_OEM_ORIGINALS_ONLY",
+          "hardware_recovery_demonstrated": false
         },
         "crashfree_bios_3": {
           "oem_support": true,
@@ -1290,7 +1342,9 @@
           "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
           "source_refs": [
             "manual_w890#page=65"
-          ]
+          ],
+          "documented_next_step": "ENTERS_ASUS_EZ_FLASH",
+          "asus_cap_alias_documented": true
         },
         "bmc_host_bios_update": {
           "oem_support": null,
@@ -1400,7 +1454,9 @@
         "zip_sha256": "0514289740a8f0acbced89bb574c86b1a392b1b118784ca97b3c7b511cfa77da",
         "cap_name": "Pro-WS-WRX90E-SAGE-SE-ASUS-1405.CAP",
         "cap_sha256": "79bc86dfae16f33be8184dd09325d3372c4209e217ae04c30bc1204f0cc9f5db",
-        "vendor_digest_object": "zip"
+        "vendor_digest_object": "zip",
+        "cap_bytes": 33558528,
+        "efi_header_size_bytes": 4096
       },
       "flashback": {
         "short_name": "A5496.CAP",
@@ -1422,7 +1478,8 @@
           "crashfree_bios_3"
         ],
         "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
-        "service_source_if_recovery_fails": "service"
+        "service_source_if_recovery_fails": "service",
+        "operator_deployment_objective": "usb_bios_flashback"
       },
       "bmc_configuration": {
         "type": "ONBOARD_AST2600",
@@ -1468,7 +1525,10 @@
             "manual_wrx#page=61",
             "release_wrx",
             "flashback_faq"
-          ]
+          ],
+          "custom_image_acceptance": null,
+          "oem_local_pair_staging": "PINNED_OEM_ORIGINALS_ONLY",
+          "hardware_recovery_demonstrated": false
         },
         "crashfree_bios_3": {
           "oem_support": true,
@@ -1478,7 +1538,9 @@
           "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
           "source_refs": [
             "manual_wrx#page=67"
-          ]
+          ],
+          "documented_next_step": "ENTERS_ASUS_EZ_FLASH",
+          "asus_cap_alias_documented": true
         },
         "bmc_host_bios_update": {
           "oem_support": true,
@@ -1585,7 +1647,9 @@
         "zip_sha256": "b3d5b1d89b532dbc05801b74f56d7c93c9607354d797c53030c754870869b6e0",
         "cap_name": "Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP",
         "cap_sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
-        "vendor_digest_object": "zip"
+        "vendor_digest_object": "zip",
+        "cap_bytes": 33558528,
+        "efi_header_size_bytes": 4096
       },
       "flashback": {
         "short_name": "A5497.CAP",
@@ -1607,7 +1671,8 @@
           "crashfree_bios_3"
         ],
         "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
-        "service_source_if_recovery_fails": "service"
+        "service_source_if_recovery_fails": "service",
+        "operator_deployment_objective": "usb_bios_flashback"
       },
       "bmc_configuration": {
         "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
@@ -1653,7 +1718,10 @@
             "manual_trx#page=46",
             "release_trx",
             "flashback_faq"
-          ]
+          ],
+          "custom_image_acceptance": null,
+          "oem_local_pair_staging": "PINNED_OEM_ORIGINALS_ONLY",
+          "hardware_recovery_demonstrated": false
         },
         "crashfree_bios_3": {
           "oem_support": true,
@@ -1663,7 +1731,9 @@
           "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
           "source_refs": [
             "manual_trx#page=51"
-          ]
+          ],
+          "documented_next_step": "ENTERS_ASUS_EZ_FLASH",
+          "asus_cap_alias_documented": true
         },
         "bmc_host_bios_update": {
           "oem_support": false,
@@ -1769,7 +1839,9 @@
         "zip_sha256": "2cf78c846af6fa9b67edb928d8d14770428acdaf24ee1b4a0d0599044bedb833",
         "cap_name": "Pro-WS-TRX50-SAGE-WIFI-A-ASUS-0705.CAP",
         "cap_sha256": "43b27263ad8a07aeed6a8285f7ddf40e33e51ecef45c5676db1f14d60a94019b",
-        "vendor_digest_object": "zip"
+        "vendor_digest_object": "zip",
+        "cap_bytes": 33558528,
+        "efi_header_size_bytes": 4096
       },
       "flashback": {
         "short_name": null,
@@ -1802,7 +1874,8 @@
           "crashfree_bios_3"
         ],
         "note": "可执行的 CrashFree 按本板手册识别 OEM A 型 CAP。其余恢复条件不足时交由 ASUS。",
-        "service_source_if_recovery_fails": "service"
+        "service_source_if_recovery_fails": "service",
+        "operator_deployment_objective": "usb_bios_flashback"
       },
       "bmc_configuration": {
         "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
@@ -1848,17 +1921,22 @@
             "manual_trxa#page=60",
             "release_trxa",
             "flashback_faq"
-          ]
+          ],
+          "custom_image_acceptance": null,
+          "oem_local_pair_staging": "HOLD_SHORT_NAME_CONFLICT",
+          "hardware_recovery_demonstrated": false
         },
         "crashfree_bios_3": {
           "oem_support": true,
           "evidence_level": "OEM_MODEL",
           "baseline_gate": "RECOVERY_CODE_REQUIRED",
           "hardware_status": "UNVERIFIED_ON_HW",
-          "condition": "需本板可执行的恢复代码和 A 型原包。第 65 页的 ASUS.CAP 是 CrashFree 专用别名。USB FlashBack 的短名仍冻结。",
+          "condition": "恢复代码须能识别 A 型 0705 原件。识别后进入 EZ Flash。第 65 页列 ASUS.CAP 为 CrashFree 专用别名，FlashBack 短名仍冻结。",
           "source_refs": [
             "manual_trxa#page=65"
-          ]
+          ],
+          "documented_next_step": "ENTERS_ASUS_EZ_FLASH",
+          "asus_cap_alias_documented": true
         },
         "bmc_host_bios_update": {
           "oem_support": false,

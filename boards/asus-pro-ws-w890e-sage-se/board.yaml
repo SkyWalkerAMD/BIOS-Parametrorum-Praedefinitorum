@@ -636,5 +636,59 @@
     "oem_private_key_provenance": null,
     "update_channel_acceptance_on_hardware": null,
     "evidence": "docs/CAPSULE_SIGNATURES.json"
+  },
+  "wave2_boundary": {
+    "report": "work/asus-pro-ws-w890e-sage-se/reports/W2_write_boundary.json",
+    "fv_main_verdict": "NEEDS_HW_CHECK",
+    "nvram_verdict": "NEEDS_HW_CHECK",
+    "objects": {
+      "FV_MAIN": "NEEDS_HW_CHECK",
+      "Setup": "NEEDS_HW_CHECK",
+      "AMITSE": "NEEDS_HW_CHECK",
+      "AmdCbsForm": "NOT_APPLICABLE_INTEL_W890",
+      "StdDefaults": "NEEDS_HW_CHECK",
+      "MfgDefaults": "NEEDS_HW_CHECK",
+      "FV_NVRAM": "NEEDS_HW_CHECK"
+    },
+    "custom_build_allowed": false,
+    "hardware": "UNVERIFIED_ON_HW",
+    "reason": "0603 的原厂 Capsule 签名覆盖主 DXE 压缩容器及工厂 NVAR 卷。VTF 指向的五项 FIT 未引用 ACM、KM 或 BPM，无法计算 IBB。配置档序列化和实板恢复仍待验证。"
+  },
+  "flashback_project": {
+    "target_channel": "USB BIOS FlashBack",
+    "custom_image_hardware_acceptance": "UNVERIFIED_ON_HW",
+    "modified_cap_available": false,
+    "official_short_name": "A5709.CAP",
+    "automatic_oem_staging_allowed": true,
+    "original_capsule": {
+      "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+      "capsule_guid": "4a3ca68b-7723-48fb-803d-578cc1fec44d",
+      "header_size_bytes": 4096,
+      "image_size_bytes": 67112960,
+      "header_sha256": "12f5593dc55c2d789e6204d398bd85119e7ce824036d436fc13dc157fa5ac34e",
+      "prefix_2048_sha256": "773b0d7baab7c247c9630ae91659fb3f015d8f659aedb365069bc88cb2f6ae31",
+      "payload_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signed_object": "first_public_modulus",
+      "modified_capsule_signature": null
+    },
+    "boot_verification": {
+      "mechanism": "Intel Boot Guard/IBB",
+      "fv_main_verdict": "NEEDS_HW_CHECK",
+      "nvram_verdict": "NEEDS_HW_CHECK",
+      "objects_ref": "wave2_boundary.objects",
+      "physical_fuses_or_runtime_policy": "NEEDS_HW_CHECK"
+    },
+    "dual_media": {
+      "partition_table": "MBR",
+      "filesystem": "FAT32",
+      "A": "target",
+      "B": "original OEM recovery",
+      "local_stager": "scripts/stage_flashback.py",
+      "accepted_images": "exact pinned OEM original for each role",
+      "physical_recovery_demonstrated": false
+    },
+    "configuration_plan": "work/asus-pro-ws-w890e-sage-se/reports/W2_patch_plan.json",
+    "configuration_plan_mode": "READ_ONLY"
   }
 }

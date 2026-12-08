@@ -66,3 +66,29 @@ def pair_status(lists, form, strings):
     if len(first) == len(second) == 1 and first == second:
         return "same_declared_list", sorted(first)
     return "unknown", []
+
+
+def ucs2_english_tokens(binary, item):
+    """Decode the continuous SIBT_STRING_UCS2 layout used by the reviewed English packages."""
+    start, size = item["offset"], item["length"]
+    if start < 0 or size < 48 or size > len(binary) - start:
+        raise ValueError("Invalid English HII package bounds")
+    data = binary[start:start + size]
+    header, header_size, info = struct.unpack_from("<III", data)
+    if (header != ((4 << 24) | size) or not 47 <= header_size <= info < size
+            or data[46:header_size].split(b"\0", 1)[0].lower() != b"en-us"):
+        raise ValueError("Invalid English HII package header")
+    tokens = {0: ""}
+    pos = info
+    while pos < size and data[pos] == 0x14:
+        first = pos + 1
+        pos = first
+        while pos + 2 <= size and data[pos:pos + 2] != b"\0\0":
+            pos += 2
+        if pos + 2 > size:
+            raise ValueError("Unterminated UCS-2 HII string")
+        tokens[len(tokens)] = data[first:pos].decode("utf-16-le")
+        pos += 2
+    if pos != size - 1 or data[pos] != 0:
+        raise ValueError("Unsupported or incomplete HII string block")
+    return tokens

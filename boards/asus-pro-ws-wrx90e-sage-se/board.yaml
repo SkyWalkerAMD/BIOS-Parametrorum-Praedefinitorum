@@ -974,5 +974,59 @@
       "Intel Ring / Mesh",
       "VCCSA / VDD2 / TX VDDQ"
     ]
+  },
+  "wave2_boundary": {
+    "report": "work/asus-pro-ws-wrx90e-sage-se/reports/W2_write_boundary.json",
+    "fv_main_verdict": "NEEDS_HW_CHECK",
+    "nvram_verdict": "NEEDS_HW_CHECK",
+    "objects": {
+      "FV_MAIN": "OEM_CAPSULE_COVERS_ENCODED_DXE_FV_PSB_UNKNOWN",
+      "Setup": "OEM_CAPSULE_COVERS_ENCODED_CONTAINER_PSB_UNKNOWN",
+      "AMITSE": "OEM_CAPSULE_COVERS_ENCODED_CONTAINER_PSB_UNKNOWN",
+      "AmdCbsForm": "OEM_CAPSULE_COVERS_BOTH_CBS_FORM_CONTAINERS_PSB_UNKNOWN",
+      "StdDefaults": "OEM_CAPSULE_COVERS_DIRECT_RECORD_AND_FIVE_ENCODED_COPIES_PSB_UNKNOWN",
+      "MfgDefaults": "NAMED_NVAR_PAYLOAD_UNRESOLVED",
+      "FV_NVRAM": "OEM_CAPSULE_COVERS_FACTORY_NVAR_FV_LIVE_STORE_UNKNOWN"
+    },
+    "custom_build_allowed": false,
+    "hardware": "UNVERIFIED_ON_HW",
+    "reason": "1405 原厂胶囊的载荷签名覆盖主 DXE 的压缩容器、可直接定位的出厂 NVAR 卷及六个 StdDefaults 实例的储存容器。板上 PSB 熔丝、有效认证范围、活动变量副本及恢复接收均待验证。"
+  },
+  "flashback_project": {
+    "target_channel": "USB BIOS FlashBack",
+    "custom_image_hardware_acceptance": "UNVERIFIED_ON_HW",
+    "modified_cap_available": false,
+    "official_short_name": "A5496.CAP",
+    "automatic_oem_staging_allowed": true,
+    "original_capsule": {
+      "cap_sha256": "79bc86dfae16f33be8184dd09325d3372c4209e217ae04c30bc1204f0cc9f5db",
+      "capsule_guid": "4a3ca68b-7723-48fb-803d-578cc1fec44d",
+      "header_size_bytes": 4096,
+      "image_size_bytes": 33558528,
+      "header_sha256": "8b5a602d144dc9b60f496bf4d14e1c65720a10a1fb5e83d6db67ac1f85ebaf85",
+      "prefix_2048_sha256": "46709b9560b36684cab5613842b256a9964c3086d35687f110b322b57a7d2b9b",
+      "payload_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signed_object": "first_certificate_record",
+      "modified_capsule_signature": null
+    },
+    "boot_verification": {
+      "mechanism": "AMD PSP/PSB",
+      "fv_main_verdict": "NEEDS_HW_CHECK",
+      "nvram_verdict": "NEEDS_HW_CHECK",
+      "objects_ref": "wave2_boundary.objects",
+      "physical_fuses_or_runtime_policy": "NEEDS_HW_CHECK"
+    },
+    "dual_media": {
+      "partition_table": "MBR",
+      "filesystem": "FAT32",
+      "A": "target",
+      "B": "original OEM recovery",
+      "local_stager": "scripts/stage_flashback.py",
+      "accepted_images": "exact pinned OEM original for each role",
+      "physical_recovery_demonstrated": false
+    },
+    "configuration_plan": "work/asus-pro-ws-wrx90e-sage-se/reports/W2_patch_plan.json",
+    "configuration_plan_mode": "READ_ONLY"
   }
 }

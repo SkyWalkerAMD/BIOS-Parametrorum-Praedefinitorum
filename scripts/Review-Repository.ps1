@@ -45,6 +45,14 @@ try {
     if ($LocalEvidence) { $cli += '--local-evidence' }
     & $Python @cli
     if ($LASTEXITCODE -ne 0) { throw 'Repository audit failed.' }
+    $wave2 = @('-B', 'scripts/review_wave2.py')
+    if ($LocalEvidence) { $wave2 += '--local-evidence' }
+    & $Python @wave2
+    if ($LASTEXITCODE -ne 0) { throw 'Wave 2 profile and board verification failed.' }
+    if ($LocalEvidence) {
+        & $Python -B scripts/review_patch_plan.py --board all --check
+        if ($LASTEXITCODE -ne 0) { throw 'Read-only configuration evidence plan replay failed.' }
+    }
     & git diff --check
     if ($LASTEXITCODE -ne 0) { throw 'Working-tree whitespace check failed.' }
     & git diff --cached --check

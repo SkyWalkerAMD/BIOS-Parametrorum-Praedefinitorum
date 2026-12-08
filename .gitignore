@@ -3,6 +3,12 @@
 /bios_raw/
 /work/
 /tools/
+/out/
+/passwd/*
+!/passwd/README.md
+
+# Local test runner metadata.
+.pytest_cache/
 
 # Firmware, third-party executables, archives and disks may be release assets,
 # but are never source files in this repository.

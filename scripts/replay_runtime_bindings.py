@@ -8,7 +8,7 @@ import uuid
 
 from board_inventory import BOARDS, ROOT
 from hii_binding import sections
-from hii_packages import walk_list
+from hii_packages import ucs2_english_tokens as english_tokens, walk_list
 from inspect_parameters import ifr_rows, span
 
 
@@ -82,26 +82,6 @@ def package(module, binary, text, published):
     actual = dict(kind=kind, module_offset=start, length=size, sha256=digest(original))
     require(published == actual, f"{kind} package identity")
     return item
-
-
-def english_tokens(binary, item):
-    """The two published English packages use consecutive SIBT_STRING_UCS2 blocks."""
-    start = item["offset"]
-    data = binary[start:start + item["length"]]
-    pos = u32(data, 4)
-    require(47 <= pos < len(data) and data[46:pos].split(b"\0", 1)[0].lower() == b"en-us",
-            "English string package language")
-    tokens = {0: ""}
-    while pos < len(data) and data[pos] == 0x14:
-        first = pos + 1
-        pos = first
-        while pos + 2 <= len(data) and data[pos:pos + 2] != b"\0\0":
-            pos += 2
-        require(pos + 2 <= len(data), "unterminated UCS-2 block")
-        tokens[len(tokens)] = data[first:pos].decode("utf-16le")
-        pos += 2
-    require(pos == len(data) - 1 and data[pos] == 0, "unsupported or incomplete English string package")
-    return tokens
 
 
 def rip_target(binary, segs, pos, prefix):

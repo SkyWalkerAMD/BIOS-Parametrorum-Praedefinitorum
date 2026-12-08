@@ -1185,5 +1185,59 @@
     },
     "hardware": "UNVERIFIED_ON_HW",
     "evidence": "docs/CAPSULE_SIGNATURES.json"
+  },
+  "wave2_boundary": {
+    "report": "work/asus-pro-ws-trx50-sage-wifi/reports/W2_write_boundary.json",
+    "fv_main_verdict": "NEEDS_HW_CHECK",
+    "nvram_verdict": "NEEDS_HW_CHECK",
+    "objects": {
+      "FV_MAIN": "OEM_SIGNED_COMPRESSED_CONTAINER_PSB_UNKNOWN",
+      "Setup": "OEM_SIGNED_COMPRESSED_CONTAINER_PSB_UNKNOWN",
+      "AMITSE": "OEM_SIGNED_COMPRESSED_CONTAINER_PSB_UNKNOWN",
+      "AmdCbsForm": "OEM_SIGNED_COMPRESSED_CONTAINER_PSB_UNKNOWN",
+      "StdDefaults": "OEM_SIGNED_DIRECT_AND_COMPRESSED_COPIES_PSB_UNKNOWN",
+      "MfgDefaults": "NO_INDEPENDENT_STORED_BLOCK_IDENTIFIED",
+      "FV_NVRAM": "OEM_SIGNED_FACTORY_VOLUME_PSB_AND_RUNTIME_UNKNOWN"
+    },
+    "custom_build_allowed": false,
+    "hardware": "UNVERIFIED_ON_HW",
+    "reason": "非 A 版 1405 原厂签名完整覆盖主 DXE 压缩容器和工厂 NVAR 卷。AMD PSB 熔丝、信任密钥、实际认证范围、防回滚与板上恢复均待设备证据。"
+  },
+  "flashback_project": {
+    "target_channel": "USB BIOS FlashBack",
+    "custom_image_hardware_acceptance": "UNVERIFIED_ON_HW",
+    "modified_cap_available": false,
+    "official_short_name": "A5497.CAP",
+    "automatic_oem_staging_allowed": true,
+    "original_capsule": {
+      "cap_sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
+      "capsule_guid": "4a3ca68b-7723-48fb-803d-578cc1fec44d",
+      "header_size_bytes": 4096,
+      "image_size_bytes": 33558528,
+      "header_sha256": "ce5b31b976b56067aac85e43a1bcdabf63c91ac3949b886832c160b812c19117",
+      "prefix_2048_sha256": "ddbbbfe2e2f850077cf56f85fc64a24bed6ff28ff65c084bb0d1a4c82ca5f49a",
+      "payload_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signed_object": "first_certificate_record",
+      "modified_capsule_signature": null
+    },
+    "boot_verification": {
+      "mechanism": "AMD PSP/PSB",
+      "fv_main_verdict": "NEEDS_HW_CHECK",
+      "nvram_verdict": "NEEDS_HW_CHECK",
+      "objects_ref": "wave2_boundary.objects",
+      "physical_fuses_or_runtime_policy": "NEEDS_HW_CHECK"
+    },
+    "dual_media": {
+      "partition_table": "MBR",
+      "filesystem": "FAT32",
+      "A": "target",
+      "B": "original OEM recovery",
+      "local_stager": "scripts/stage_flashback.py",
+      "accepted_images": "exact pinned OEM original for each role",
+      "physical_recovery_demonstrated": false
+    },
+    "configuration_plan": "work/asus-pro-ws-trx50-sage-wifi/reports/W2_patch_plan.json",
+    "configuration_plan_mode": "READ_ONLY"
   }
 }

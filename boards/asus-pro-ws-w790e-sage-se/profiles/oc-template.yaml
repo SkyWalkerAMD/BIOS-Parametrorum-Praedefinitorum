@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-w790e-sage-se",
+  "bios_version": "2003",
+  "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+  "profile": "oc-template",
+  "mode": "review-only",
+  "settings": [],
+  "categories": [
+    {
+      "id": "cpu_ratio_power",
+      "topics": ["cpu.control_mode", "cpu.ratio", "cpu.bclk", "cpu.turbo_pbo", "cpu.power_limits"],
+      "unit": "核心倍频以倍数表示。PL1/PL2 帮助给出 W，时间窗选项对应 s。这里的 Auto 是时间窗策略，秒数由固件决定。",
+      "baseline": {
+        "module_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+        "module_offset": 373359,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 Xeon W SKU、活动核心数、Turbo Mode 和 CPU Core Ratio 模式。按活动核数的分组会随前组的核数和倍频灰显。",
+        "区分 ASUS 与 Socket RAPL 的 PL1/PL2 时间窗。相同的原码 0 在 Socket 时间窗表中对应 0.001 s。Ai Tweaker 的 BCLK 到 MHz 的比例待证。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "vcore",
+      "topics": ["cpu.voltage_mode_value", "cpu.vf_curve_co", "cpu.svid_loadline"],
+      "unit": "SVID Support 是模式枚举。IntelSetup 核心偏移帮助使用 mV。ASUS 11 个 V/F 点分别保存符号与幅度，每码的电压换算未知。",
+      "baseline": {
+        "module_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+        "module_offset": 339696,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "区分外部 Vcore、全核 SVID 和逐核 Adaptive/Override，核对实际核心数及所选作用域。已知通向 V/F 点的 Ai Tweaker 菜单引用受到抑制。",
+        "IA AC/DC Load Line 的帮助使用 mΩ。可见输入、隐藏数值和最终寄存器的换算仍待实测。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "vrm_llc_vccin",
+      "topics": ["vrm.llc", "vrm.switch_current_phase", "cpu.vccin_fivr", "cpu.svid_loadline"],
+      "unit": "CPU、FIVRA、FAON 的 LLC 为各自的等级枚举，实际斜率未知。固定开关频率字段以 kHz 表示，IntelSetup 的 VCCIN 以 mV 表示。",
+      "baseline": {
+        "module_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+        "module_offset": 339696,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "先辨认 CPU、FIVRA 或 FAON 供电域，再核对该域的 LLC 与开关频率模式。不同负载线等级的压降须在对应供电域测量。",
+        "VCCIN 的两个 IntelSetup 分支由该表单的 SVID 控制，范围和步进不同。该 OC 页面已知的上级引用受到抑制。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_frequency",
+      "topics": ["memory.frequency", "memory.profile"],
+      "unit": "Socket 频率表的帮助标明 MT/s。MspDramFreq 调试项的 Auto 是枚举，帮助未说明其数字标签的单位。",
+      "baseline": {
+        "module_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+        "module_offset": 443033,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 CPU 内存控制器、BCLK、DIMM 插槽与数量、SPD 和所选 XMP/手动模式。Ai Tweaker 的动态频率标签和训练结果取决于实际配置。",
+        "已知通向 MspDramFreq 的调试页引用受到抑制。Gear/UCLK/FCLK 分频在本版没有已证实的控件。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_voltage",
+      "topics": ["memory.dimm_voltage", "memory.imc_soc_voltage"],
+      "unit": "Pmic Vdd io voltage 的电压选项标签以 V 表示，Auto 是一项策略。Socket 手动 PMIC VDD/VDDQ/VPP 和 MC 字段的单位为 mV。",
+      "baseline": {
+        "module_sha256": "711c85bfc49c6637a47c7dd6f14b76f100295d0ab02e7f49409800b645af5f36",
+        "module_offset": 331650,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "确认插槽、DIMM 的 PMIC、通道、内存控制器和手动模式，分别核对 VDD、VDDQ、VPP 和 MC 的实际供电点与读数。",
+        "本版另有 VCCDDRD 与 VCCDDRA。它们与 VCCSA、VDD2、TX VDDQ 的对应关系未知。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_primary_timings",
+      "topics": ["timing.tcl", "timing.trcd_trp", "timing.tras", "timing.command_rate"],
+      "unit": "主时序帮助未给出每码对应的时钟周期或 ns。Command Rate 的选项标有 1N 和 2N。",
+      "baseline": null,
+      "prerequisites": [
+        "核对所用 DIMM 的 SPD/XMP、rank、实际频率和训练后的读数。对应 DRAM CAS# Latency、DRAM RAS# to CAS# Delay、DRAM RAS# PRE Time、DRAM RAS# ACT Time 四项。",
+        "同名的回调 String 和隐藏 Numeric 有独立的问题编号。须确认实际菜单、输入换算与控制器读回，才能将数值解释为现场时序。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_secondary_timings",
+      "topics": ["timing.trc", "timing.trfc", "timing.trefi", "timing.secondary_tertiary"],
+      "unit": "常规 tRC、tRFC、tREFI 及三级时序保留本字段原码。其帮助未给出物理单位或比例。",
+      "baseline": null,
+      "prerequisites": [
+        "DRAM RAS# to CAS# 的帮助标明 tRC。DRAM REF Cycle Time 标明 tRFC，Socket 的 tRFC1、tRFC2、tRFCsb 各自独立。按 DIMM 密度、rank 和训练结果辨认具体刷新时序。",
+        "核对 ASUS 与 Socket 菜单的可见条件、XMP 选择器和字符串回调。MemTest 项另有单位，常规刷新间隔与三级时序需要各自的证据。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "ring_mesh_fclk",
+      "topics": ["uncore.ring_cache", "uncore.mesh", "uncore.fabric"],
+      "unit": "Mesh/Ring 以倍频表示，换算为 Hz 需要实际参考时钟。fADR Mesh Ratio 的 Auto 是事件策略枚举。",
+      "baseline": {
+        "module_sha256": "711c85bfc49c6637a47c7dd6f14b76f100295d0ab02e7f49409800b645af5f36",
+        "module_offset": 299638,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 CPU SKU 允许的最小和最大 Uncore 比率、参考时钟和实际菜单入口。fADR Mesh Ratio 仅适用于 fADR 事件，已知上级菜单引用受到抑制。",
+        "本 Intel 平台的 Fabric 映射包含独立供电域。AMD FCLK 不适用于这一项。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "workstation_functions",
+      "topics": ["function.virtualization", "function.pcie_resources", "function.pcie_link", "function.core_idle", "function.fan", "function.ac_loss_f1", "function.serial_bmc", "function.boot"],
+      "unit": "CPU C6 report 使用 C-State 报告策略枚举。其余平台选项按各自的功能和选项标签解释。",
+      "baseline": {
+        "module_sha256": "711c85bfc49c6637a47c7dd6f14b76f100295d0ab02e7f49409800b645af5f36",
+        "module_offset": 315620,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "核对 Xeon W 与设备的虚拟化、C-State、ReBAR 和链路能力，以及实际插槽走线、分拆卡和 Above 4G 状态。",
+        "核对 AST2600 与 Q-Fan 的风扇控制权、BMC 通道和当前启动策略。机器运行时的 C6 驻留率需要单独测量。"
+      ],
+      "enabled": false
+    }
+  ],
+  "notes": [
+    "Internal CPU Power Management / Package Power Time Window 的标准默认是 Auto（0），适用于这一 PL1 时间窗。",
+    "Ai Tweaker / CPU SVID Support 的标准默认是 Auto（0）。Vcore 与 VRM 两类均引用这个 SVID 策略，其实际电压、LLC 斜率和 VCCIN 数值待测。",
+    "(Debug) DEBUG ITEM / MspDramFreq 的标准默认是 Auto（0）。Memory Dfx Configuration / Pmic Vdd io voltage 的标准默认也是 Auto（0）。实际数据率和 PMIC 电压由各自的硬件与固件运行状态决定。",
+    "两类时序的 baseline 均保留 null。已核实的零值默认位于隐藏或有条件的 Numeric 或 Command Rate 声明中。时序训练、回调换算与可见菜单没有给出可引用的无条件标准默认。",
+    "fADR Configuration / Mesh Ratio 的标准默认是 Auto（0），只描述 fADR 时的选择。CPU C State Control / CPU C6 report 的标准默认是 Auto（255），其编码 0 另有明确选项 Disable。",
+    "这些基线来自 boards/asus-pro-ws-w790e-sage-se/maps/verified.json 的 BIOS 2003 IFR 声明。装机 SKU、DIMM 拓扑、训练、现场读回与冷启动持久性均为 UNVERIFIED_ON_HW。"
+  ]
+}

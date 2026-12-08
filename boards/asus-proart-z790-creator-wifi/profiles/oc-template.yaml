@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-proart-z790-creator-wifi",
+  "bios_version": "3301",
+  "cap_sha256": "c11780ee2af92c46358371f42f8ba4cf0542cd0ad135743c9eac7af4be5e1e43",
+  "profile": "oc-template",
+  "mode": "review-only",
+  "settings": [],
+  "categories": [
+    {
+      "id": "cpu_ratio_power",
+      "unit": "P 核和 E 核按倍频表示。此表单的 Tau 明确以秒计，Auto 是策略枚举。OCMR 功耗输入帮助以 W 表示，CpuSetup 的独立问题以 mW 表示。",
+      "baseline": {
+        "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+        "module_offset": 518080,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 CPU SKU、活动 P 核及 E 核组、微码和当前 Intel 性能预设，再区分分核倍频、Turbo、BCLK 与 PL1/PL2 的不同入口。"
+      ],
+      "enabled": false,
+      "topics": [
+        "cpu.ratio",
+        "cpu.bclk",
+        "cpu.turbo_pbo",
+        "cpu.power_limits",
+        "cpu.control_mode"
+      ]
+    },
+    {
+      "id": "vcore",
+      "unit": "核心 VRM 模式和 SVID 行为是枚举。独立的电压输入以各自帮助所标 V 或 mV 为准；OCMR 原始计数到 V 的换算未知。",
+      "baseline": {
+        "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+        "module_offset": 506307,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "按 CPU SKU 核对核心供电轨、Actual VRM Core Voltage 和 Global Core SVID Voltage 的入口。V/F 点偏移还取决于点位、符号、模式和微码能力。"
+      ],
+      "enabled": false,
+      "topics": [
+        "cpu.voltage_mode_value",
+        "cpu.vf_curve_co",
+        "cpu.svid_loadline"
+      ]
+    },
+    {
+      "id": "vrm_llc_vccin",
+      "unit": "输入 LLC 是 Auto 或厂商等级。CPU Input Voltage 帮助以 V 表示，VccIN AUX 的 Intel 参考数值入口以 mV 表示。",
+      "baseline": {
+        "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+        "module_offset": 516044,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "按 CPU SKU 和板上稳压器布线区分核心 LLC、输入 LLC 与 VCCIN AUX。各入口的供电轨对应关系、相数与响应曲线需独立核实。"
+      ],
+      "enabled": false,
+      "topics": [
+        "vrm.llc",
+        "vrm.switch_current_phase",
+        "cpu.vccin_fivr",
+        "cpu.svid_loadline"
+      ]
+    },
+    {
+      "id": "dram_frequency",
+      "unit": "参考表单 Maximum Memory Frequency 的帮助以 MHz 表示上限；Auto 是枚举。Ai Tweaker 的 DRAM Frequency 使用独立索引，内存控制器分频另行选择。",
+      "baseline": {
+        "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+        "module_offset": 579612,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 DDR5 DIMM 的 SPD、XMP 能力、插槽占用、通道和 CPU 内存控制器。已知进入这个 Intel 参考表单的路线含恒真 SuppressIf。"
+      ],
+      "enabled": false,
+      "topics": [
+        "memory.frequency",
+        "memory.profile",
+        "memory.gear_uclk_fclk"
+      ]
+    },
+    {
+      "id": "dram_voltage",
+      "unit": "System Agent 电压模式是枚举。DIMM VDD、VDDQ、VPP 与 IMC 供电轨分开；逐轨原始计数的电压换算未知。",
+      "baseline": {
+        "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+        "module_offset": 507989,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "确认 CPU SKU、DDR5 DIMM 与 PMIC 能力、插槽实际布线，以及 PMIC 同步或逐片模式，再区分 System Agent、内存控制器与 DIMM 供电。"
+      ],
+      "enabled": false,
+      "topics": [
+        "memory.dimm_voltage",
+        "memory.imc_soc_voltage"
+      ]
+    },
+    {
+      "id": "dram_primary_timings",
+      "unit": "Command Rate 是 Auto、1N、2N、3N 或 N:1 选项。tCL、tRCD Read/Write、tRP 与 tRAS 是独立时序计数。",
+      "baseline": {
+        "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+        "module_offset": 528537,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 DIMM、内存频率、控制器分频和训练结果。此版 DDR5 tCL 的帮助说明奇数会向上取偶，各项 String 输入与 Numeric 计数的回写关系待验证。"
+      ],
+      "enabled": false,
+      "topics": [
+        "timing.tcl",
+        "timing.trcd_trp",
+        "timing.tras",
+        "timing.command_rate"
+      ]
+    },
+    {
+      "id": "dram_secondary_timings",
+      "unit": "命令率使用本问题的枚举。tRFC 及其变体、tREFI、其他读写和刷新时序使用各自的计数与字段宽度。",
+      "baseline": {
+        "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+        "module_offset": 528537,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 DDR5 拓扑、Fine Granularity Refresh mode 和相应能力条件。OCMR 的 tREFI 是 32 位，SaSetup 的 tREFI 是 16 位。"
+      ],
+      "enabled": false,
+      "topics": [
+        "timing.trfc",
+        "timing.trefi",
+        "timing.command_rate",
+        "timing.secondary_tertiary"
+      ]
+    },
+    {
+      "id": "ring_mesh_fclk",
+      "unit": "Cache SVID Voltage 是控制模式枚举；最小和最大缓存倍频以倍率表示，具体频率需要实际 BCLK。",
+      "baseline": {
+        "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+        "module_offset": 506947,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 CPU SKU 和相关能力条件。Cache SVID 的 Offset Mode 有恒真抑制，Adaptive Mode 另有条件。该 Z790 映射的直接证据属于 Intel ring/cache。"
+      ],
+      "enabled": false,
+      "topics": [
+        "uncore.ring_cache"
+      ]
+    },
+    {
+      "id": "workstation_functions",
+      "unit": "PCIe 分叉使用枚举标签；槽位链路宽度、速度和协商结果需要按实际设备核对。",
+      "baseline": {
+        "module_sha256": "3614d56b329cf5c0bd0a4eecd3a3787ef63ce3fe75264409fb55dfb1435de15e",
+        "module_offset": 754959,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 CPU 的 PCIe 通道、槽位布线、设备和转接卡。VT-d、Above 4G、启动模式、串口、Q-Fan 和上电策略分别按对应菜单及硬件条件核对。"
+      ],
+      "enabled": false,
+      "topics": [
+        "function.virtualization",
+        "function.pcie_resources",
+        "function.pcie_link",
+        "function.core_idle",
+        "function.fan",
+        "function.ac_loss_f1",
+        "function.serial_bmc",
+        "function.boot"
+      ]
+    }
+  ],
+  "notes": [
+    "Internal CPU Power Management > Package Power Time Window 的标准默认是 Auto（编码 0）。具体时间窗由平台决定，PL1 和 PL2 的功耗值各有独立入口。",
+    "Ai Tweaker > Actual VRM Core Voltage 的标准默认是 Auto（编码 0）。它选择控制模式；核心的实际电压、V/F 偏移和 SVID 负载线各有独立控件。",
+    "DIGI+ VRM > CPU Input Voltage Load-line Calibration 的标准默认是 Auto（编码 0）。本问题另列 Level 1 至 Level 3。实际输入轨的压降和电压取决于板上 VRM。",
+    "Memory Configuration > Maximum Memory Frequency 的标准类 DefaultId 0 值对应 Auto（编码 0）。仅确证参考表单声明；Ai Tweaker > DRAM Frequency 的非零索引缺少可核对的英语速率标签，实板训练频率未知。",
+    "Ai Tweaker > CPU System Agent Voltage 的标准默认是 Auto（编码 0），对应 IMC 相关的控制模式。此值没有给出 System Agent 的实测电压，也没有给出 DIMM 各电源轨的目标。",
+    "DRAM Timing Control > DRAM Command Rate 的标准默认是 Auto（编码 0）。这个命令率枚举同时归入主、次时序；它没有指定任何主时序的时钟数。",
+    "DRAM Timing Control > DRAM Command Rate 的标准默认是 Auto（编码 0）。这里复用同一条已证实声明；tRFC、tREFI 和 tRC 的独立默认值都没有由这个例子确定。",
+    "Ai Tweaker > Cache SVID Voltage 的标准默认是 Auto（编码 0），限定在缓存 SVID 模式。缓存倍频、电压、mesh 和 FCLK 的实际数值均需单独取证。",
+    "Onboard Devices Configuration > PCIe Bandwidth Bifurcation Configuration 的标准默认是 Auto（编码 0）。另有 X8/X8 和 GPU with M.2 storage，实际通道分配尚待实板观察。常规 3301 只将串口菜单作为本模板的串口证据。",
+    "所有类别均停用。以上九条类别引证对应八个不同的原厂问题，仅用于识别标准默认声明。当前 NVRAM、固件回调、实际训练值与复位后的行为仍需在本型号上验证。"
+  ]
+}

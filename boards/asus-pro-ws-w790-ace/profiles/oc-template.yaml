@@ -1,0 +1,147 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-w790-ace",
+  "bios_version": "2003",
+  "cap_sha256": "e9798691e66903f9106b04f2ac1d7da329776442cbc703571a4200f4a3ab9c8c",
+  "profile": "oc-template",
+  "mode": "review-only",
+  "settings": [],
+  "categories": [
+    {
+      "id": "cpu_ratio_power",
+      "topics": ["cpu.ratio", "cpu.bclk", "cpu.turbo_pbo", "cpu.power_limits", "cpu.control_mode"],
+      "unit": "CPU 倍率以倍数表示。PL1、PL2 功率项按瓦显示，PL1 时间窗的数字标签以秒显示。Auto 是时间窗枚举。",
+      "baseline": {
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "module_offset": 372287,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 Xeon SKU 的可用倍率、睿频能力、活动核心数和散热。Ai Tweaker 的 CPU Core Ratio 决定所见倍率分组。",
+        "使用 Internal CPU Power Management 中对应 PL1 的第一项 Package Power Time Window。PL2 的同名题有独立位置。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "vcore",
+      "topics": ["cpu.voltage_mode_value", "cpu.vf_curve_co", "cpu.svid_loadline"],
+      "unit": "CPU SVID Support 是通信策略枚举。V/F 点有独立符号和幅值，幅值到物理电压的换算尚未证实。",
+      "baseline": {
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "module_offset": 338624,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 Xeon SKU、当前 Adaptive 或 Override 模式及 V/F 作用域。IntelSetup 与 Ai Tweaker 的 SVID 控件各有存储和编码。",
+        "本版 Ai Tweaker 所见 V/F Point Offset 菜单入口被恒真条件抑制，各点对应的频率和 VID 待实板测量。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "vrm_llc_vccin",
+      "topics": ["vrm.llc", "vrm.switch_current_phase", "cpu.vccin_fivr", "cpu.svid_loadline"],
+      "unit": "SVID 是枚举，DIGI+ VRM 的 CPU Load-line Calibration 按级别。CPU Input Voltage 帮助用 V 标示，隐藏字段的原始换算未知。",
+      "baseline": {
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "module_offset": 338624,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对外置稳压器的 SVID 通信、相应供电轨、VRM 散热和所选菜单。CPU、FIVRA 与 FAON 各有 LLC 问题。",
+        "本类借用同一项 CPU SVID Support 的标准默认说明通信策略。LLC 级别、VCCIN 电压及其负载实测值均待核实。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_frequency",
+      "topics": ["memory.frequency", "memory.profile"],
+      "unit": "DDR Overclock support 是策略枚举。Socket 的 Memory Frequency 数字标签以 MT/s 表示。Ai Tweaker 非 Auto 选项的英文标签为空。",
+      "baseline": {
+        "module_sha256": "3342a58e3890c12560bdcb58d6266c4b9879c51e68621d1a37f158ecb101f2f4",
+        "module_offset": 336418,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 CPU 内存控制器、DIMM 的 SPD 和可用 XMP 配置、通道与插槽布线以及训练结果。",
+        "Memory Dfx Configuration 的已定位菜单入口被恒真条件抑制。Socket 与 Ai Tweaker 所用选择项需分别核实。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_voltage",
+      "topics": ["memory.dimm_voltage", "memory.imc_soc_voltage"],
+      "unit": "Pmic Vdd io voltage 是枚举，Auto 交给固件，手动标签以 V 标示。Socket 的 PMIC VDD、VDDQ、VPP 有各自字段。",
+      "baseline": {
+        "module_sha256": "3342a58e3890c12560bdcb58d6266c4b9879c51e68621d1a37f158ecb101f2f4",
+        "module_offset": 329730,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对每条 DIMM 的 PMIC、供电范围、通道布线和平台当前内存配置。IMC 与 DIMM 各电源轨需要独立识别。",
+        "Memory Dfx Configuration 的已定位入口被抑制。Socket 手动 PMIC 项受本页 XMP Profile 状态控制。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_primary_timings",
+      "topics": ["timing.tcl", "timing.trcd_trp", "timing.tras", "timing.trc", "timing.command_rate"],
+      "unit": "本版 Ai Tweaker 对 tCL、tRCD、tRP、tRAS 仅证实原始整数。DRAM Command Rate 的手动标签是 1N 和 2N。",
+      "baseline": null,
+      "prerequisites": [
+        "核对 DIMM、通道、所选 SPD 或 XMP 档及当前训练结果。Socket 的 Manual 组受 XMP Profile 控制，所见上级入口被恒真条件抑制。",
+        "DRAM Timing Control 的数值题被恒真条件隐藏，回调输入框与同名数值题的写入关系待证。隐藏默认为零不足以给出实板时序。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_secondary_timings",
+      "topics": ["timing.trc", "timing.trfc", "timing.trefi", "timing.command_rate", "timing.secondary_tertiary"],
+      "unit": "Ai Tweaker 的 DRAM REF Cycle Time（tRFC）和 DRAM Refresh Interval（tREFI）仅证实原始编码。Advanced Memory Test 单独为其诊断 tREFI 标示 ns。",
+      "baseline": null,
+      "prerequisites": [
+        "核对 DIMM 密度、通道填充、所选配置和冷启动训练。Socket 页区分 tRFC1、tRFC2 和 tRFCsb，受组和菜单入口条件限制。",
+        "DRAM Timing Control 的隐藏数值与可见输入框之间的转换尚未证实。刷新间隔的实际单位和生效值待实板核对。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "ring_mesh_fclk",
+      "topics": ["uncore.ring_cache", "uncore.mesh"],
+      "unit": "fADR 事件用的 Mesh Ratio 是 Auto 或 Manual 枚举。Mesh 和 Ring/Cache 倍率以倍数表示，实际频率取决于平台。",
+      "baseline": {
+        "module_sha256": "3342a58e3890c12560bdcb58d6266c4b9879c51e68621d1a37f158ecb101f2f4",
+        "module_offset": 297718,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 Xeon SKU 的 mesh 倍率上限与 fADR 事件是否适用。fADR Configuration 所见 Socket 上级入口被恒真条件抑制。",
+        "Ai Tweaker 的 Min. CPU Cache Ratio 与 Max. CPU Cache Ratio 及 Intel Mesh/Ring 属于不同菜单。当前映射没有独立 FCLK 题。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "workstation_functions",
+      "topics": ["function.virtualization", "function.pcie_resources", "function.pcie_link", "function.core_idle", "function.fan", "function.ac_loss_f1", "function.serial_bmc", "function.boot"],
+      "unit": "Socket0 Configuration 的 Link Speed 是 DMI 链路速率枚举。数字代际标签列出 GT/s。",
+      "baseline": {
+        "module_sha256": "3342a58e3890c12560bdcb58d6266c4b9879c51e68621d1a37f158ecb101f2f4",
+        "module_offset": 99882,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "确认控制器、端口与板级路由。此 Link Speed 绑定 Port DMI。扩展槽需按各自端口和设备核对。",
+        "VT-d、SR-IOV、Q-Fan 及 BMC 相关控制分别取决于 CPU、外设、风扇连接和管理硬件配置。"
+      ],
+      "enabled": false
+    }
+  ],
+  "notes": [
+    "Internal CPU Power Management 的 PL1 项 Package Power Time Window 标准默认是 Auto（0）。手动标签表示秒，实际 Auto 时间窗由平台决定。",
+    "Ai Tweaker 的 CPU SVID Support 标准默认是 Auto（0）。vcore 与 vrm_llc_vccin 共同引用此通信策略，电压和 LLC 仍无指定值。",
+    "Memory Dfx Configuration 的 DDR Overclock support 标准默认是 Auto（0），表示超频支持策略。该表的 Pmic Vdd io voltage 标准默认也是 Auto（0），表示 PMIC I/O 电压选择策略。",
+    "fADR Configuration 的 Mesh Ratio 标准默认是 Auto（0）。帮助说明该事件使用 Mesh/CLM P1 倍率，实际倍数未知。",
+    "Socket0 Configuration 的 Port DMI 项 Link Speed 标准默认是 Auto（0）。实际协商代际与速率待实板读取。",
+    "九类均关闭。两个空时序基线反映可见性和回调证据的限制。原厂标准默认对应本版 IFR 声明，实板菜单、当前值、训练、持久性及恢复均待验证。",
+    "逐项位置和单位见 boards/asus-pro-ws-w790-ace/maps/verified.json 及 work/asus-pro-ws-w790-ace/reports/ 的 S04 至 S09 报告。"
+  ]
+}

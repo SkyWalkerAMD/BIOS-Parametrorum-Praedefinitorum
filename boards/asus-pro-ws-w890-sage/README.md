@@ -2,6 +2,21 @@
 
 基线为华硕正式 BIOS 0603（2026-08-21）。[华硕支持页](https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE)
 
+## 本版 Wave 2 配方
+
+固定 0603 原件长 67,112,960 字节，EFI `HeaderSize` 为 4,096 字节。两项原厂嵌入公钥签名通过。本非 E 款 0603 的主卷容器和出厂 NVRAM 卷位于 BPM 声明的三个 IBB 区间之外。三份 `StdDefaults` 中，一个直接副本全在 IBB 内，另一个直接副本在外，压缩副本按其容器定位。三份存储表示均受原厂签名覆盖，重置后选择的副本未知。 [板档与边界](board.yaml) · [逐板原件和回放结果](../../docs/WAVE2_RESULTS.json)
+
+| 原厂 Setup 项（本版 QuestionId） | 标准默认 | 审查选项 | 预期效果 |
+| --- | --- | --- | --- |
+| `Wait For 'F1' If Error`（`0x064C`） | Enabled（1） | Disabled（0） | 部分 POST 报错时可直接继续，值守人员可能错过 F1 确认。 |
+| `Restore AC Power Loss`（`0x2C06`） | Power Off（1） | Power On（0） | 交流供电恢复时主机可能自行开机。 |
+
+两项选择均由本版原始 HII 题目、选项和对应英文字符串复核。OC 模板九类均关闭，其中 5 类附有可追溯的标准默认值。本板没有改版输出或改版回读，实物状态为 `UNVERIFIED_ON_HW`。[两项功能配方](profiles/poc-safe-func.yaml) · [九类 OC 模板](profiles/oc-template.yaml)
+
+板内 1–8 槽可从原厂表单复核，本版配置表单未列 USB 配置入口。本项目的配方用于离线审查。实机恢复设置时，使用同板、同版、匹配 CPU/DIMM 的原厂设置备份。[系列 BIOS 手册第 88 页](https://dlcdnets.asus.com/pub/ASUS/mb/13MANUAL/E27690_Intel_W890_Series_BIOS_manual_EM_WEB.pdf#page=88)
+
+原厂常规更新使用 EZ Flash。USB BIOS FlashBack 是后续部署研究的目标通道，本版原厂短名为 `A5710.CAP`。CrashFree 需板上恢复代码能识别匹配的 USB 原件，随后转入 EZ Flash。定制文件接收与实物恢复均待验。[型号手册第 65 页](https://dlcdnets.asus.com/pub/ASUS/mb/LGA4710/Pro_WS_W890-SAGE/E27874_Pro_WS_W890-SAGE_EM_V2_WEB.pdf#page=65) · [更新与恢复通道](../../docs/FLASH_CHANNELS.json)
+
 ## 参数支持矩阵
 
 | 类别 | 已复核静态映射数 | 示例或状态 |

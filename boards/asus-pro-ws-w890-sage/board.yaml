@@ -376,5 +376,59 @@
     },
     "hardware": "UNVERIFIED_ON_HW",
     "evidence": "docs/CAPSULE_SIGNATURES.json"
+  },
+  "wave2_boundary": {
+    "report": "work/asus-pro-ws-w890-sage/reports/W2_write_boundary.json",
+    "fv_main_verdict": "FV_MAIN_OUTSIDE_IBB",
+    "nvram_verdict": "NVRAM_OUTSIDE_IBB",
+    "objects": {
+      "FV_MAIN": "OUTSIDE_DECLARED_IBB_AT_OEM_SIGNED_OUTER_CONTAINER",
+      "Setup": "COMPRESSED_IN_OEM_SIGNED_MAIN_CONTAINER_OUTSIDE_DECLARED_IBB",
+      "AMITSE": "DOUBLE_COMPRESSED_IN_OEM_SIGNED_MAIN_CONTAINER_OUTSIDE_DECLARED_IBB",
+      "AmdCbsForm": "NOT_APPLICABLE_INTEL_W890",
+      "StdDefaults": "MIXED_IBB_THREE_OEM_SIGNED_REPRESENTATIONS",
+      "MfgDefaults": "PHYSICAL_OBJECT_UNKNOWN",
+      "FV_NVRAM": "OEM_SIGNED_FACTORY_NVAR_FV_OUTSIDE_DECLARED_IBB"
+    },
+    "custom_build_allowed": false,
+    "hardware": "UNVERIFIED_ON_HW",
+    "reason": "0603 的主 DXE 压缩容器和出厂 NVAR 卷均完全纳入原厂载荷签名。三份 StdDefaults 中一份完整落在 BPM 已验证的 IBB 段内。芯片熔丝、实板更新授权、运行时变量写权限及恢复验收均待实板验证。"
+  },
+  "flashback_project": {
+    "target_channel": "USB BIOS FlashBack",
+    "custom_image_hardware_acceptance": "UNVERIFIED_ON_HW",
+    "modified_cap_available": false,
+    "official_short_name": "A5710.CAP",
+    "automatic_oem_staging_allowed": true,
+    "original_capsule": {
+      "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+      "capsule_guid": "4a3ca68b-7723-48fb-803d-578cc1fec44d",
+      "header_size_bytes": 4096,
+      "image_size_bytes": 67112960,
+      "header_sha256": "f6e510563a01f2ebdff16abf46856c400bc7534d468bfc9cbc86d15de6434cd7",
+      "prefix_2048_sha256": "aa6153510fb37b728ad72dcb0752c8f22e9bae22e69e8502642e2a1df1126789",
+      "payload_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signed_object": "first_public_modulus",
+      "modified_capsule_signature": null
+    },
+    "boot_verification": {
+      "mechanism": "Intel Boot Guard/IBB",
+      "fv_main_verdict": "FV_MAIN_OUTSIDE_IBB",
+      "nvram_verdict": "NVRAM_OUTSIDE_IBB",
+      "objects_ref": "wave2_boundary.objects",
+      "physical_fuses_or_runtime_policy": "NEEDS_HW_CHECK"
+    },
+    "dual_media": {
+      "partition_table": "MBR",
+      "filesystem": "FAT32",
+      "A": "target",
+      "B": "original OEM recovery",
+      "local_stager": "scripts/stage_flashback.py",
+      "accepted_images": "exact pinned OEM original for each role",
+      "physical_recovery_demonstrated": false
+    },
+    "configuration_plan": "work/asus-pro-ws-w890-sage/reports/W2_patch_plan.json",
+    "configuration_plan_mode": "READ_ONLY"
   }
 }

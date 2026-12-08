@@ -2,6 +2,21 @@
 
 本档案固定华硕正式 BIOS **0705**（2026-10-28），平台为 AMD TRX50 / sTR5。WIFI A 与 WIFI 各有独立板号、CAP 和支持页。0705 的内嵌板号为 `Pro-WS-TRX50-SAGE-WIFI-A`。[华硕 BIOS 支持页](https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi-a/helpdesk_bios?model2Name=Pro-WS-TRX50-SAGE-WIFI-A)
 
+## 本版 Wave 2 配方
+
+固定 0705 原件长 33,558,528 字节，EFI `HeaderSize` 为 4,096 字节。两项原厂嵌入公钥签名通过。原厂签名覆盖主 DXE 压缩容器、STP/SHP 两支 CBS 表单、六份标准默认记录的存储表示及出厂 NVRAM。实际 CPU 分支和板端 PSB 状态仍待核。 [板档与边界](board.yaml) · [逐板原件和回放结果](../../docs/WAVE2_RESULTS.json)
+
+| 原厂 Setup 项（本版 QuestionId） | 标准默认 | 审查选项 | 预期效果 |
+| --- | --- | --- | --- |
+| `Wait For 'F1' If Error`（`0x0445`） | Enabled（1） | Disabled（0） | 部分 POST 报错时可直接继续，值守人员可能错过 F1 确认。 |
+| `Restore AC Power Loss`（`0x2C36`） | Power Off（1） | Power On（0） | 交流供电恢复时主机可能自行开机。 |
+
+两项选择均由本版原始 HII 题目、选项和对应英文字符串复核。OC 模板九类均关闭，其中 7 类附有可追溯的标准默认值。本板没有改版输出或改版回读，实物状态为 `UNVERIFIED_ON_HW`。[两项功能配方](profiles/poc-safe-func.yaml) · [九类 OC 模板](profiles/oc-template.yaml)
+
+板内 1–8 槽可从原厂表单复核，本版配置表单未列 USB 配置入口。本项目的配方用于离线审查。实机恢复设置时，使用同板、同版、匹配 CPU/DIMM 的原厂设置备份。[系列 BIOS 手册第 106 页](https://dlcdnets.asus.com/pub/ASUS/mb/13MANUAL/E26933_AMD_TR5_Series_BIOS_manual_EM_V2_WEB.pdf#page=106)
+
+原厂常规更新使用 EZ Flash。USB BIOS FlashBack 是后续部署研究的目标通道。A 型 0705 的短名冲突尚未解除，本地单份及 A/B 配对暂存均冻结。CrashFree 需板上恢复代码能识别匹配的 USB 原件，随后转入 EZ Flash。定制文件接收与实物恢复均待验。[型号手册第 65 页](https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_TRX50-SAGE_WIFI_A/E26245_Pro_WS_TRX50-SAGE_WIFI_A_EM_WEB.pdf#page=65) · [更新与恢复通道](../../docs/FLASH_CHANNELS.json)
+
 ## 参数支持矩阵
 
 [完整映射](maps/verified.json)收录 1578 个有原字节依据的问题位置。同一问题可属于多个类别。合并包与各 CPU 分支的独立包分别保留模块散列，重复出现的菜单项不代表额外的物理硬件。

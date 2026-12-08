@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-trx50-sage-wifi",
+  "bios_version": "1405",
+  "cap_sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
+  "profile": "poc-safe-func",
+  "mode": "review-only",
+  "settings": [
+    {
+      "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+      "module_offset": 421920,
+      "value_encoded": 0
+    },
+    {
+      "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+      "module_offset": 361350,
+      "value_encoded": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "workstation_functions",
+      "topics": ["function.ac_loss_f1"],
+      "unit": "两项均为 OneOf 枚举。每个编码只在各自的问题内解释。",
+      "baseline": {
+        "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+        "module_offset": 421920,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "核对型号为非 A 版 Pro WS TRX50-SAGE WIFI，BIOS 为 1405，并在原厂 Setup 确认可见菜单、当前选项及恢复条件。",
+        "部署前确认机器可在无人按键时继续自检，且现场供电及运维流程允许来电自动启动。"
+      ],
+      "enabled": true
+    }
+  ],
+  "notes": [
+    "Boot Configuration 中 Wait For 'F1' If Error 的标准默认值为 Enabled（1）。本配置选择 Disabled（0），遇到原本要求按 F1 的自检错误时，系统可能未经操作员确认便继续启动。",
+    "APM Configuration 中 Restore AC Power Loss 的标准默认值为 Power Off（1）。本配置选择 Power On（0），停电后恢复供电可能使主机无人值守启动。",
+    "两项的 module_offset 均从已解包模块的第一个字节起算，指向对应 IFR 问项。实板 POST 行为、来电启动和设置保持情况均待验证。"
+  ]
+}

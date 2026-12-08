@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-trx50-sage-wifi-a",
+  "bios_version": "0705",
+  "cap_sha256": "43b27263ad8a07aeed6a8285f7ddf40e33e51ecef45c5676db1f14d60a94019b",
+  "profile": "poc-safe-func",
+  "mode": "review-only",
+  "settings": [
+    {
+      "module_sha256": "ca945e218c4e8f7ee336e3935ef46b0a75e55fb4b9ae895df4ed70abc62df8cd",
+      "module_offset": 432716,
+      "value_encoded": 0
+    },
+    {
+      "module_sha256": "ca945e218c4e8f7ee336e3935ef46b0a75e55fb4b9ae895df4ed70abc62df8cd",
+      "module_offset": 364797,
+      "value_encoded": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": "workstation_functions",
+      "topics": ["function.ac_loss_f1"],
+      "unit": "两项均为 Setup 的单字节 OneOf 枚举。baseline 引用 F1 题目的标准默认 Enabled。",
+      "baseline": {
+        "module_sha256": "ca945e218c4e8f7ee336e3935ef46b0a75e55fb4b9ae895df4ed70abc62df8cd",
+        "module_offset": 432716,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "核对主板完整型号 Pro WS TRX50-SAGE WIFI A 与原厂 BIOS 0705，并在原厂 Setup 确认两个具名选项和当前设置。",
+        "确认值守方式允许 POST 在相关错误后继续，供电恢复时也允许设备无人开机。"
+      ],
+      "enabled": true
+    }
+  ],
+  "notes": [
+    "Boot Configuration 中的 Wait For 'F1' If Error 选择 Disabled，编码为 0。该题标准默认是 Enabled，编码为 1。禁用 F1 等待后，POST 遇到该选项处理的错误时可继续，操作者可能错过提示。",
+    "APM Configuration 中的 Restore AC Power Loss 选择 Power On，编码为 0。该题标准默认是 Power Off，编码为 1。恢复市电时机器可能自行开机。",
+    "本配置只供审阅这两个原厂菜单选择。保存、重启和断电后的行为均待实机确认。0705 的 FlashBack 短名存在来源冲突，规范短名留空，自动改名已禁用。"
+  ]
+}

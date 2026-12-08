@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-w890-sage",
+  "bios_version": "0603",
+  "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "profile": "oc-template",
+  "mode": "review-only",
+  "settings": [],
+  "categories": [
+    {
+      "id": "cpu_ratio_power",
+      "topics": [
+        "cpu.ratio",
+        "cpu.turbo_pbo",
+        "cpu.power_limits",
+        "cpu.control_mode"
+      ],
+      "unit": "Xeon 核心倍频为无量纲倍率。PL1、PL2 以 W 表示，时间窗按选项标签读取秒数。",
+      "baseline": null,
+      "prerequisites": [
+        "先确认 Xeon SKU、实际 Compute Die 和可用核心数。Ai Tweaker 与 Socket RAPL 使用不同变量，固件声明的逐核槽数随表单而异。",
+        "按本机 CPU 核对标准功耗和 Turbo 能力。PL1 帮助说明零值取 CPU 熔丝 TDP，未知的实际瓦数与倍频保留空值。CPU BCLK 数值控制尚未确认。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "vcore",
+      "topics": [
+        "cpu.voltage_mode_value",
+        "cpu.vf_curve_co",
+        "cpu.svid_loadline"
+      ],
+      "unit": "Ai Tweaker 电压输入和偏移的界面单位为 V。VF Configuration Scope、SVID Support 均是各自的枚举。",
+      "baseline": null,
+      "prerequisites": [
+        "先核对 Compute Die、CPU Core Ratio 和电压模式。Compute Die0 Core Voltage 的 Auto 位于带条件的分支，Manual、Offset 和 Adaptive 分别控制不同字段。",
+        "Ai Tweaker 的电压字符串通过回调处理，同名 Numeric 被抑制。逐个 VF 频点、连续 AC/DC 负载线和可用的固定电压均待证实。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "vrm_llc_vccin",
+      "topics": [
+        "vrm.llc",
+        "vrm.switch_current_phase",
+        "cpu.vccin_fivr",
+        "cpu.svid_loadline"
+      ],
+      "unit": "CPU Load-line Calibration 为厂商档位。OcSetup 中对应的 VccIn 字段按帮助标注为 mV。",
+      "baseline": {
+        "module_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+        "module_offset": 366640,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "DIGI + VRM 的 CPU Load-line Calibration 标准默认是 Auto（255），Level 1 的编码为 0。每档实际负载线斜率待实测。",
+        "先核对 SVID 状态及当前入口。VccIn Voltage 和 CPU VccIn Voltage Level 有各自的条件，FIVRA 1.8V IN 另有模式选择。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_frequency",
+      "topics": [
+        "memory.frequency",
+        "memory.profile"
+      ],
+      "unit": "Registering Clock Driver 是时钟驱动模式枚举。Socket 的 Host Memory Frequency 选项以 MT/s 表示。",
+      "baseline": {
+        "module_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+        "module_offset": 412196,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "DRAM Timing Control 的 Registering Clock Driver 标准默认是 Auto（0）。内存实际数据率另由 DIMM、插槽布线、CPU SKU、配置和训练决定。",
+        "先核对 SPD 以及 Ai Overclock Tuner 中 XMP 或 D.O.C.P. 的显示条件。Ai Tweaker 的 DRAM Frequency 非零选项英文标签为空，不能据其序号换算 MT/s。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_voltage",
+      "topics": [
+        "memory.dimm_voltage",
+        "memory.imc_soc_voltage"
+      ],
+      "unit": "Ai Tweaker 的 DIMM VDD、VDDQ、VPP 以 V 显示。Socket 页的对应 PMIC 字段以 mV 声明。",
+      "baseline": null,
+      "prerequisites": [
+        "先辨明 DIMM、PMIC、插槽和内存配置。Ai Tweaker 的回调字符串与同名隐藏 Numeric 各有编码，原始整数到 V 的换算待验证。",
+        "控制器的 VCCD HV0 和 HV1 各有模式及前置条件。各电源轨的实际工作值随 DIMM 与平台而定，固定电压基线留空。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_primary_timings",
+      "topics": [
+        "timing.tcl",
+        "timing.trcd_trp",
+        "timing.tras",
+        "timing.trc",
+        "timing.command_rate"
+      ],
+      "unit": "命令率按 Auto、1N、2N 枚举。Socket 时序帮助明确标注 nCK 的字段以时钟周期表示。",
+      "baseline": {
+        "module_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+        "module_offset": 404640,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "DRAM Timing Control 的 DRAM Command Rate 标准默认是 Auto（0）。该引用只说明命令率策略，tCL、tRCD、tRP、tRAS 和 tRC 各有各自的问题。",
+        "核对 DIMM SPD、安装拓扑、配置和训练结果。ASUS 的同名时序 String 和隐藏 Numeric 有独立的标识，未标单位的字段保留原始编码。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_secondary_timings",
+      "topics": [
+        "timing.trc",
+        "timing.trfc",
+        "timing.trefi",
+        "timing.command_rate",
+        "timing.secondary_tertiary"
+      ],
+      "unit": "命令率为枚举。tRFC、tRFC2、tRFCsb、tREFI 按各自问题读取，物理单位取决于该界面的帮助。",
+      "baseline": {
+        "module_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+        "module_offset": 404640,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "本类沿用 DRAM Timing Control 的 DRAM Command Rate 标准默认 Auto（0）。两类时序共用同一条命令率证据，刷新和次级时序仍由各自字段和训练结果决定。",
+        "核对 DIMM 拓扑、配置及表单入口。ASUS 与 Socket 的 tRFC 数值范围不同，隐藏 Numeric 的零值不能换算为实际刷新周期。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "ring_mesh_fclk",
+      "topics": [
+        "uncore.ring_cache",
+        "uncore.mesh"
+      ],
+      "unit": "Compute Die、IOD 和 Socket Uncore 倍频为无量纲倍率。实际 MHz 需要 BCLK 与运行读数。",
+      "baseline": null,
+      "prerequisites": [
+        "核对 CPU SKU、实际 Die、当前 Uncore 入口及各门控。Ai Tweaker 分列 Compute Die0、Die1 与南北 IOD 的最小和最大 Mesh 倍频，Die1 有附加条件。",
+        "隐藏 Numeric、回调 String 和 fADR 事件用倍率的适用范围各异。运行倍率与实际频率未测，此 Intel W890 范围不包含 AMD FCLK。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "workstation_functions",
+      "topics": [
+        "function.ac_loss_f1",
+        "function.virtualization",
+        "function.pcie_resources",
+        "function.pcie_link",
+        "function.core_idle",
+        "function.fan",
+        "function.serial_bmc",
+        "function.boot"
+      ],
+      "unit": "平台策略按各自的 OneOf 标签读取。PCIe 分岔按通道组合，Q-Fan 按相应温度或占空比项读取。",
+      "baseline": {
+        "module_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+        "module_offset": 529562,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "Boot Configuration 的 Wait For 'F1' If Error 标准默认是 Enabled（1），相关 POST 报错时可等待操作员。APM Configuration 的 Restore AC Power Loss 标准默认是 Power Off（1）。",
+        "先核对 TXT 与 VMX、PCIe 插槽布线及设备、风扇接线和选装 IPMI 扩展卡。当前菜单、风扇反馈和带外管理能力取决于实物配置。"
+      ],
+      "enabled": false
+    }
+  ],
+  "notes": [
+    "本模板限 Pro WS W890-SAGE 0603。所有类别均禁用，settings 为空。baseline 仅引用原厂 IFR 的标准默认声明，实板当前值和训练结果待测。",
+    "五个类别引用四个独立问题。主时序和次时序共同引用命令率。其余四类保留空基线，具体原因见各类前置条件。",
+    "字段、单位与菜单条件分别见 work/asus-pro-ws-w890-sage/reports/S04_cpu_freq.json、S05_cpu_volt_vrm.json、S06_dram_freq_volt.json、S07_dram_timings.json、S08_cache_mesh.json 和 S09_func_platform.json。"
+  ]
+}

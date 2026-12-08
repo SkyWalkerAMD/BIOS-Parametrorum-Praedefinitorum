@@ -1,6 +1,6 @@
 # BIOS 参数与恢复的红队报告
 
-**结论截至九板原件的离线复核。** 九板均已完成单板静态签收和胶囊补签。九份 ASUS ZIP、包内唯一 CAP 及磁盘 CAP 身份已复核，已知两条签名消息也可用各原件的嵌入公钥复算。物理样本、实机刷写、恢复演练和修改版 CAP 各为 0。当前发布决策为 `HOLD`。所有者可审查有权分发的脚本、配方、元数据及输入摘要。[九板原件与官方来源](BASELINES.md) · [逐板通道](FLASH_CHANNELS.json) · [G07 发布政策](REPO_RELEASE_POLICY.md)
+**九板原件和配方已完成离线复核。** 九份 ASUS ZIP、各自包内的唯一 CAP 与磁盘原件身份相符，18 项嵌入公钥签名均已复算。Wave 2 核验了 18 个功能选择和 18 份配方。Phase C 源码按测试及发布卫生检查验收。对定制 CAP 的硬件接收和恢复仍为 `UNVERIFIED_ON_HW`，镜像放行为 `HOLD`。改版产物、修改后 OEM CAP 往返、实机刷写和恢复演练均为 0。[Wave 2 逐板结果](WAVE2_RESULTS.json) · [九板原件](BASELINES.md) · [逐板通道](FLASH_CHANNELS.json)
 
 ## 静态结论与余留问题
 
@@ -12,12 +12,18 @@
 | Intel BIOS Guard 与微码 | 在六板扫描的 13,117 个叶对象中，有标记的两个 W890-SAGE 对象均未形成边界有效的 AMI PFAT 封装。HERO 3301 的 FIT 微码项 4、5、6 和 Creator 3301 的第 4 项按完整对象计算的 32 位和均为 `0x01E80000`，两板第 4 项为相同对象。原 CAP 嵌入公钥的外层签名另已通过。 | 记录解析器和完整对象结果。微码的 CPU 适用性、BIOS Guard/PFAT 运行策略、板上施加的授权范围待 OEM 或实机证据。菜单、字符串、单条和式各自限定在其证据范围内。[HERO 板档](../boards/asus-rog-maximus-z790-hero/board.yaml) · [Creator 板档](../boards/asus-proart-z790-creator-wifi/board.yaml) |
 | AMD 安全处理器与平台配置 | 三板每板 11 张可达固件目录、18 个由目录引用的 APCB 共计 33 个 Fletcher-32 和 54 个块的声明长度和式通过。 | PSP/PSB 的板上状态、OEM 密钥熔丝或 CPU 绑定、启动认证范围、活动 APCB 和参数最终由哪个消费者采用仍未知。[WRX90E 板档](../boards/asus-pro-ws-wrx90e-sage-se/board.yaml) · [TRX50 板档](../boards/asus-pro-ws-trx50-sage-wifi/board.yaml) · [TRX50 A 板档](../boards/asus-pro-ws-trx50-sage-wifi-a/board.yaml) |
 | Tiano Label | 九板回放 578 个位置，IFRExtractor-RS v1.6.1 的 577 个渲染号与原字节不同，另 1 个相同。动态 CO/VDDG 标签原始 UINT16 和坐标已逐板订正。 | 动态问题的 QuestionId、VarOffset、位宽与生效值保持 `null`。旧表单渲染号不得作为 Profile 的可设置问题。[Label 勘误及原始坐标](IFR_LABEL_AUDIT.json) |
+| Wave 2 功能和构建请求 | 两个设置在每个固定版本的原始 HII 问题、选项与英文字符串均得到印证。CLI 校验原件和配方后返回 `NO_AUTHORIZED_BUILD`。独立夹具可回读对合成默认值的精确修改。 | OEM 改版的输出摘要、改动字节与 FFS 均为 `null`。原始问题可验证，保存后的 POST 等待行为和来电自启仍需实物逐项观察。[只读构建请求](../scripts/build_bios.py) · [功能选择与实物状态](WAVE2_RESULTS.json) |
+| 源码引用 | 修复 126 个 Markdown 行链接（113 个越界、13 个落到别题）和 5 个机读样例。公共检查器按映射记录身份复核 605 个链接及 31 个样例。 | 每次映射重排后重跑身份核对。合法行号也可能指错问题。[检查器](../scripts/check_map_links.py) · [参数矩阵](PARAMETER_MATRIX.md) |
 
 本地角色原稿存于 `work/<slug>/reports/` 与 `work/global/reports/`。九板各有 S01–S11 和独立 R01，跨板有 G01–G11 及专职返工。派发、回执落盘、模型验证和最近一轮完成是独立计数，实时读取 `actual_child_dispatches`、`reports_on_disk`、`child_model_and_effort_verified` 与 `finished_child_turns`。最终统计由主协调按真实回执封存。各次 G10 审计都保留自己实际覆盖的时间与范围。[调度与验证统计](ORCHESTRATION_SUMMARY.json)
 
 ## 能进 Setup 和不能进 Setup 时如何选通道
 
-九板原件首选该板文档支持的 EZ Flash。Setup 不可达时，先查故障阶段和该型号手册。九板都有 USB BIOS FlashBack 硬件功能，八份本版短名一致。CrashFree BIOS 3 需要主机的恢复程序仍然可运行。本批板册未确立任何一板有用户可切换、可独立启动的备用主 BIOS。六本板册有专用 Safe Boot 按钮，HERO 与 W790-ACE 另有可配置 FlexKey。Safe Boot 进入界面后还须检查保留的设置，手动保存保守值并冷启动回读。[通道与每型号手册页码](FLASH_CHANNELS.json) · [ASUS FlashBack 指南](https://www.asus.com/support/faq/1038568/)
+九板原厂常规更新使用该板手册所列的 EZ Flash。USB BIOS FlashBack 是后续部署研究的目标通道，九款手册均列该功能，八份本版短名已确认。配对暂存只接受两份经固定摘要、完整长度、胶囊头和嵌入签名验证的同版原件。项目本地 `A/` 为目标、`B/` 为恢复备份。两份文件和清单可回查，板端是否接收定制文件、备份能否恢复整机仍未知。[逐板通道与手册](FLASH_CHANNELS.json) · [本地暂存](../scripts/stage_flashback.py) · [ASUS FlashBack 指南](https://www.asus.com/support/faq/1038568/)
+
+CrashFree BIOS 3 依赖可执行的板上恢复代码和匹配的 USB 原厂介质。W790E-SAGE SE 2003 与 W790-ACE 2003 的手册均写明自动恢复并复位。ACE 第 66 页列出 CrashFree 专用的 `ASUS.CAP` 别名，W790E 第 80 页未列此别名。其余七款的本板手册说明恢复会进入 EZ Flash。本批未确立用户可独立选择的备用主 BIOS。Safe Boot、F5 和 Clear CMOS 可用于相应设置恢复，固件镜像恢复需另外验证。原厂恢复完成后须核对 POST、Setup 版本与有关 ME/EC/BMC 状态。[W790E 手册第 80 页](https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790E-SAGE_SE/E22125_Pro_WS_W790E_SAGE_SE_UM_V2_WEB.pdf#page=80) · [ACE 手册第 66 页](https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790-ACE/E22143_Pro_WS_W790-ACE_UM_V3_WEB.pdf?model=Pro+WS+W790-ACE#page=66)
+
+六本板册列有专用 Safe Boot 按钮，HERO 与 W790-ACE 另有可配置 FlexKey。Safe Boot 进入界面后还须检查保留的设置，手动保存保守值并冷启动回读。[通道与每型号手册页码](FLASH_CHANNELS.json)
 
 | 主板或安装条件 | BMC/IPMI 带外更新主机 BIOS 的本批依据 |
 | --- | --- |
@@ -54,7 +60,7 @@ TRX50 A 0705 的原厂公告与 A 版手册、CAP、改名工具取值相冲突�
 
 ## 七项发布门禁
 
-以下门禁绑定一个精确成品和声明范围。固定 OEM 基线、板端运行、受支持的签发和分发每项都要有对应记录。现有原件验签结果仅填写原件一栏。
+以下门禁用于一个确切的固件成品和声明范围。源码测试通过后可按本轮源码交付范围发布，二进制还需相应板型的 OEM 签发、授权分发、目标通道验收及独立恢复记录。现有原件验签结果仅填写原件一栏。
 
 | 门禁 | 放行所需记录 | 立即暂停的条件 |
 | --- | --- | --- |

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import posixpath
 import re
 import subprocess
@@ -15,8 +16,22 @@ from plan_profile import plan
 from verify_baselines import verify
 
 
+MAX_PUBLIC_FILE_BYTES = 5_000_000
+
+
 def git(*args):
     return subprocess.run(['git', *args], check=True, cwd=ROOT, capture_output=True).stdout
+
+
+def staged_file_objects():
+    # The cached diff compares to HEAD, or to an empty tree on an unborn branch.
+    raw = git('diff', '--cached', '--raw', '--no-abbrev', '--no-renames', '--diff-filter=AMT', '-z')
+    fields = raw.split(b'\0')
+    entries = {}
+    for i in range(0, len(fields) - 1, 2):
+        _, mode, _, blob, _ = fields[i].split()
+        entries[fields[i + 1].decode('utf-8')] = (mode, blob.decode('ascii'))
+    return entries
 
 
 def broken_public_links(name, source, public_names):
@@ -99,21 +114,40 @@ def audit(local_evidence=False):
     check(git('remote','get-url','origin').decode().strip()==expected,'Unexpected origin fetch URL')
     check(git('remote','get-url','--push','origin').decode().strip()==expected,'Unexpected origin push URL')
     names = set(s.decode('utf-8') for s in git('ls-files','--cached','--others','--exclude-standard','-z').split(b'\0') if s)
-    unsafe = {'work','bios_raw','tools','.tmp-codex','.venv','__pycache__','node_modules'}
+    staged = staged_file_objects()
+    unsafe = {'work','bios_raw','tools','out','.tmp-codex','.venv','__pycache__','node_modules','.pytest_cache'}
     extensions = {'.exe','.dll','.efi','.cap','.rom','.img','.fd','.zip','.bin','.7z','.gz','.qcow2','.vhdx'}
-    secrets = re.compile(rb'-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}'
-                         rb'|github_pat_[A-Za-z0-9_]{35,}|AKIA[0-9A-Z]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{35,}')
+    secrets = re.compile(rb'-----BEGIN (?:[A-Z0-9 ]*?)PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}'
+                         rb'|github_pat_[A-Za-z0-9_]{35,}|(?:AKIA|ASIA)[0-9A-Z]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{35,}'
+                         rb'|xox[baprs]-[0-9A-Za-z-]{15,}|https?://[^ /:@\r\n]+:[^ /\r\n@]+@')
+    local_drive = re.compile(rb'(?i)(?<![A-Za-z0-9+._-])[a-z]:[\\/]|\\\\[?]\\')
+    # A hosted share uses two separators before the host and one before the share, including in JSON.
+    # Require a recognizable name or another path segment to distinguish a pair of single regex escapes.
+    hosted_unc = re.compile(
+        rb'(?<![\w\\])(?P<sep>\\{1,2})(?P=sep)'
+        rb'(?:[A-Za-z0-9][\w.-]+(?P=sep)[\w$.\x80-\xff-]|'
+        rb'[A-Za-z0-9](?P=sep)[\w$.\x80-\xff-](?:[\w$.\x80-\xff-]|(?P=sep)))')
+    local_username = os.getenv('USERNAME') if os.name == 'nt' else None
     for name in sorted(names):
         path = ROOT / name
-        if (path.is_symlink() or not path.is_file() or any(
-                x.lower() in unsafe or x.lower().endswith('.dump') for x in Path(name).parts)):
+        parts = [x.lower() for x in Path(name).parts]
+        if (path.is_symlink() or not path.is_file() or ('passwd' in parts and name != 'passwd/README.md')
+                or any(x in unsafe or x.endswith('.dump') or x.startswith('_tmp-release-') for x in parts)):
             problems.append(f'Excluded/missing file in review set: {name}')
             continue
         if (path.suffix.lower() in extensions or name.lower().endswith(('.ifr.txt','.report.txt'))
-                or path.stat().st_size >= 100*1024*1024):
+                or path.stat().st_size > MAX_PUBLIC_FILE_BYTES):
             problems.append(f'Binary or oversized file: {name}')
             continue
         data = path.read_bytes()
+        if name in staged:
+            mode, blob = staged[name]
+            if mode not in (b'100644', b'100755'):
+                problems.append(f'Non-regular staged file: {name}')
+            elif int(git('cat-file', '-s', blob)) > MAX_PUBLIC_FILE_BYTES:
+                problems.append(f'Binary or oversized staged file: {name}')
+            else:
+                check(git('cat-file', 'blob', blob) == data, f'Staged content differs from reviewed file: {name}')
         check(b'\r' not in data and b'\0' not in data, f'Non-LF or binary content: {name}')
         check(not re.search(rb'[ \t]+$',data,re.M),f'Trailing whitespace: {name}')
         check(not data.endswith(b'\n\n'),f'Extra blank line at EOF: {name}')
@@ -124,6 +158,10 @@ def audit(local_evidence=False):
         except UnicodeDecodeError:
             problems.append(f'Invalid UTF-8: {name}')
         check(not secrets.search(data), f'Potential credential in {name}')
+        check(not local_drive.search(data), f'Local drive path in {name}')
+        check(not hosted_unc.search(data), f'Local UNC path in {name}')
+        if local_username:
+            check(local_username.casefold().encode() not in data.lower(), f'Local account name in {name}')
     for name in ('README.md','.gitignore','.gitattributes','docs/PLAN.md','docs/PARAMETER_MATRIX.md',
                  'docs/REDTEAM_REPORT.md','docs/REPO_RELEASE_POLICY.md','docs/IFR_LABEL_AUDIT.json',
                  'docs/FLASH_CHANNELS.json','docs/CAPSULE_SIGNATURES.json','schemas/parameter_catalog.yaml',
@@ -183,7 +221,7 @@ def audit(local_evidence=False):
         except (ValueError,OSError,TypeError,KeyError) as exc:
             problems.append(f'OEM capsule signature evidence: {exc}')
     probes = ['bios_raw/example/oem.zip','work/example/unpacked/a','work/example/ifr/b',
-              'work/orchestration_ledger.json','tools/example.exe','.tmp-codex/tmp/probe']
+              'work/orchestration_ledger.json','tools/example.exe','out/example/diff_report.json','.tmp-codex/tmp/probe']
     for probe in probes:
         proc=subprocess.run(['git','check-ignore','-q','--no-index',probe],cwd=ROOT)
         check(proc.returncode==0,f'Not ignored: {probe}')

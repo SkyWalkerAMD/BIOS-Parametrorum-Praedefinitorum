@@ -7,7 +7,10 @@ import re
 import zipfile
 from pathlib import Path
 
-from board_inventory import BOARDS, ROOT, write_json
+if __package__:
+    from .board_inventory import BOARDS, ROOT, write_json
+else:
+    from board_inventory import BOARDS, ROOT, write_json
 
 
 def digest_stream(stream):

@@ -500,5 +500,59 @@
     },
     "hardware": "UNVERIFIED_ON_HW",
     "evidence": "docs/CAPSULE_SIGNATURES.json"
+  },
+  "wave2_boundary": {
+    "report": "work/asus-pro-ws-trx50-sage-wifi-a/reports/W2_write_boundary.json",
+    "fv_main_verdict": "NEEDS_HW_CHECK",
+    "nvram_verdict": "NEEDS_HW_CHECK",
+    "objects": {
+      "FV_MAIN": "The complete outer FV and the stored DXE compression container are OEM-signed. AMD PSB coverage requires device evidence.",
+      "Setup": "The Setup DXE image is inside the signed DXE compression container. Its decoded bytes have no direct CAP range.",
+      "AMITSE": "AMITSE has a second LZMA layer inside the signed DXE compression container. Its decoded image has no direct CAP range.",
+      "AmdCbsForm": "STP and SHP CBS HII packages reside inside the signed DXE compression container. The installed CPU branch is unknown.",
+      "StdDefaults": "All six equal factory entries have signed storage, one as direct bytes and five through compressed containers.",
+      "MfgDefaults": "AMITSE reads the name and IFR declares class 1. An independent serialized entry has no established extent.",
+      "FV_NVRAM": "The shipped BIOS NV volume is fully selected by OEM layout record 6. Live variable contents and hardware write policy are unknown."
+    },
+    "custom_build_allowed": false,
+    "hardware": "UNVERIFIED_ON_HW",
+    "reason": "The observed factory data and executable containers are signed. Board PSB policy, rollback enforcement and recovery acceptance remain unverified. The A-model FlashBack name is unresolved."
+  },
+  "flashback_project": {
+    "target_channel": "USB BIOS FlashBack",
+    "custom_image_hardware_acceptance": "UNVERIFIED_ON_HW",
+    "modified_cap_available": false,
+    "official_short_name": null,
+    "automatic_oem_staging_allowed": false,
+    "original_capsule": {
+      "cap_sha256": "43b27263ad8a07aeed6a8285f7ddf40e33e51ecef45c5676db1f14d60a94019b",
+      "capsule_guid": "4a3ca68b-7723-48fb-803d-578cc1fec44d",
+      "header_size_bytes": 4096,
+      "image_size_bytes": 33558528,
+      "header_sha256": "cccebb9954e491b769354f8614be68da7bc8691ad3a9266a72c2d5b609004000",
+      "prefix_2048_sha256": "42f287514d32d5a2349e3eec7e2f632e31b4d58d6649110043814e98a362f44a",
+      "payload_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signed_object": "first_certificate_record",
+      "modified_capsule_signature": null
+    },
+    "boot_verification": {
+      "mechanism": "AMD PSP/PSB",
+      "fv_main_verdict": "NEEDS_HW_CHECK",
+      "nvram_verdict": "NEEDS_HW_CHECK",
+      "objects_ref": "wave2_boundary.objects",
+      "physical_fuses_or_runtime_policy": "NEEDS_HW_CHECK"
+    },
+    "dual_media": {
+      "partition_table": "MBR",
+      "filesystem": "FAT32",
+      "A": "target",
+      "B": "original OEM recovery",
+      "local_stager": "scripts/stage_flashback.py",
+      "accepted_images": "exact pinned OEM original for each role",
+      "physical_recovery_demonstrated": false
+    },
+    "configuration_plan": "work/asus-pro-ws-trx50-sage-wifi-a/reports/W2_patch_plan.json",
+    "configuration_plan_mode": "READ_ONLY"
   }
 }

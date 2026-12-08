@@ -6,7 +6,10 @@ import json
 import struct
 import uuid
 
-from board_inventory import BOARDS, ROOT
+if __package__:
+    from .board_inventory import BOARDS, ROOT
+else:
+    from board_inventory import BOARDS, ROOT
 
 
 APTIO_SIGNED = '4a3ca68b-7723-48fb-803d-578cc1fec44d'

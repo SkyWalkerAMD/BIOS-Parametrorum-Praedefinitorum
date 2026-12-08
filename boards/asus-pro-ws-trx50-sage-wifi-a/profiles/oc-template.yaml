@@ -1,0 +1,141 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-pro-ws-trx50-sage-wifi-a",
+  "bios_version": "0705",
+  "cap_sha256": "43b27263ad8a07aeed6a8285f7ddf40e33e51ecef45c5676db1f14d60a94019b",
+  "profile": "oc-template",
+  "mode": "review-only",
+  "settings": [],
+  "categories": [
+    {
+      "id": "cpu_ratio_power",
+      "topics": ["cpu.ratio", "cpu.bclk", "cpu.turbo_pbo", "cpu.power_limits", "cpu.control_mode"],
+      "unit": "PBO 模式是枚举。Ai Tweaker 的 PPT 用 W，TDC/EDC 用 A。AMD Overclocking 的对应字段用 mW 和 mA。倍频、BCLK 和功率各有独立编码。",
+      "baseline": {
+        "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+        "module_offset": 206232,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "先确认 CPU SKU、实际 CCD 数、活动表单和所选 PBO 模式。CBS STP 的 TDP/PPT 使用 W，CBS SHP 使用 mW。同名字段需按各自的 VarStore 和帮助核对。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "vcore",
+      "topics": ["cpu.voltage_mode_value", "cpu.vf_curve_co"],
+      "unit": "Curve Shaper 的分区开关是枚举。核心电压、偏移方向和 Curve Optimizer 幅度各有独立字段，ASUS 回调输入对应的电压刻度待证。",
+      "baseline": {
+        "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+        "module_offset": 248232,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "确认处理器支持当前曲线入口、频率与温区，以及实际启用的 AOD 分支。逐核和逐 CCD 的动态控件需在该 CPU 上辨认。本板映射没有验证 Intel SVID 或 AC/DC Loadline 的对应字段。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "vrm_llc_vccin",
+      "topics": ["vrm.llc", "vrm.switch_current_phase"],
+      "unit": "Peak Current Control 是策略枚举。DIGI + VRM 为 CPU Rail0 和 Rail1 分别列出 LLC 档位，档位对应的负载压降和保护电流待测。",
+      "baseline": {
+        "module_sha256": "ca945e218c4e8f7ee336e3935ef46b0a75e55fb4b9ae895df4ed70abc62df8cd",
+        "module_offset": 313937,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "核对具体供电轨、CPU SKU、VRM 条件与电压回读。当前 AMD sTR5 的已绑定表单未验证 Intel VCCIN 或 FIVR 字段。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_frequency",
+      "topics": ["memory.frequency", "memory.profile", "memory.gear_uclk_fclk"],
+      "unit": "Active Memory Timing Settings 是控制模式。AOD 的 Memory Target Speed 标签给出 MT/s，UCLK DIV1 MODE 的选项给出 UCLK 与 MEMCLK 的比值。",
+      "baseline": {
+        "module_sha256": "22a27b161fe2a26eecef0d0c390a5c511d6c86f9dc6571eaf6ebcf19bead33ef",
+        "module_offset": 142828,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "核对已安装 DIMM 的 SPD、各通道插槽占用和处理器分支。EXPO 与 DOCP 的可见性有独立条件，Memory Target Speed 也受所在分支的时序总开关控制。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_voltage",
+      "topics": ["memory.dimm_voltage", "memory.imc_soc_voltage"],
+      "unit": "VDDP Voltage Control 是模式枚举。其 AOD 手动字段 VDDP Voltage Adjust 用 mV。DIMM VDD、VDDQ、VPP、CPU VDDIO 和 VSOC 应按各自的轨道、输入字段及帮助解释。",
+      "baseline": {
+        "module_sha256": "22a27b161fe2a26eecef0d0c390a5c511d6c86f9dc6571eaf6ebcf19bead33ef",
+        "module_offset": 149124,
+        "value_encoded": 255
+      },
+      "prerequisites": [
+        "确认 DIMM 和 PMIC 型号、插槽布线、同步或逐 PMIC 模式及各轨读数。逐 PMIC 索引到实体插槽的对应关系未有实机证据。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_primary_timings",
+      "topics": ["timing.tcl", "timing.trcd_trp", "timing.tras", "timing.trc"],
+      "unit": "CBS 的 Tras 帮助明确使用内存时钟周期。其他字段须按各自的帮助和编码步进解释，实际训练值待测。",
+      "baseline": null,
+      "prerequisites": [
+        "核对 DIMM 的 SPD、活动分支、Active Memory Timing Settings 及每项的 Ctrl。AOD STP 提供合并的 Trcd，AOD SHP 的 Trcd Wr 和 Trcd Rd 共用一个控制开关。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "dram_secondary_timings",
+      "topics": ["timing.trc", "timing.trfc", "timing.trefi", "timing.secondary_tertiary"],
+      "unit": "tRFC1、tRFC2、tRFCsb 和周转时序各有独立编码。Ai Tweaker 的 Refresh Interval 输入缺少物理单位，另一个 DRAM Refresh Rate 枚举的 µs 标签仅适用于该枚举。",
+      "baseline": null,
+      "prerequisites": [
+        "确认 DIMM 拓扑、时序总开关、局部 Manual 开关和当前 CBS/AOD 入口。逐 bank group、chip select 和 DIMM 的周转时序取决于实际安装情况。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "ring_mesh_fclk",
+      "topics": ["uncore.fabric", "memory.gear_uclk_fclk"],
+      "unit": "AOD 此题的显式 FCLK 频率选项用 MHz，Auto 是单独的 16 位枚举值。UCLK 与 MEMCLK 的比值另有字段。",
+      "baseline": {
+        "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+        "module_offset": 205512,
+        "value_encoded": 65535
+      },
+      "prerequisites": [
+        "确认 CPU SKU、活动表单、已训练的内存时钟和分频。ASUS、CBS 和 AOD 的 FCLK 编码各自独立。Intel Ring/Cache 与 Mesh 在本板映射中无对应控制项。"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "workstation_functions",
+      "topics": ["function.virtualization", "function.pcie_resources", "function.pcie_link", "function.core_idle", "function.fan", "function.ac_loss_f1", "function.serial_bmc", "function.boot"],
+      "unit": "SMT、SVM/IOMMU、PCIe 资源和链路策略、来电恢复及 POST 行为均按各自菜单选项解释。SMT 模式没有线程数单位。",
+      "baseline": {
+        "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+        "module_offset": 201097,
+        "value_encoded": 1
+      },
+      "prerequisites": [
+        "确认实际 CPU、插卡、PCIe 插槽布线、风扇和选配 IPMI 卡，以及无人值守开机策略。本板 IPMI 扩展卡兼容表仅确认传感器监控。"
+      ],
+      "enabled": false
+    }
+  ],
+  "notes": [
+    "此模板供 Pro WS TRX50-SAGE WIFI A 原厂 0705 审阅。settings 为空。baseline 记录原厂 IFR 标准默认声明，当前 CPU、实际启动值和冷启动结果均待实机验证。FlashBack 规范短名留空，自动改名已禁用。",
+    "CPU 基准取自 AOD STP 的 Precision Boost Overdrive 表单，同名题目的标准选项为 Auto，编码 255。此处引用 PBO 模式。",
+    "Vcore 基准取自 AOD SHP 的 Curve Shaper 表单，Min Frequency - Low Temperature 的标准选项为 Auto，编码 255。此处引用该温区的启用策略，实际电压另行测量。",
+    "VRM 基准取自 ASUS Precision Boost Overdrive 表单，Peak Current Control 的标准选项为 Auto，编码 255。峰值电流阈值及 LLC 实际压降待测。",
+    "内存频率基准取自 AOD STP 的 DDR Timing Configuration 表单，Active Memory Timing Settings 的标准选项为 Auto，编码 255。训练后的数据率未知。",
+    "内存电压基准取自 AOD STP 的 VDDP Voltage Control 表单，同名题目的标准选项为 Auto，编码 255。此选项指定控制模式，实际电压未知。",
+    "主时序基准留空。DDR SPD Timing 中 Tcl、Trcd 和 Tras 等数值受总开关和局部 Ctrl 约束，Ai Tweaker 同名数值可处于恒真隐藏条件。已配对菜单未验证 Command Rate 的 1T/2T 编码。",
+    "次时序基准留空。DDR SPD Timing 的 Trfc1 受总开关和 Trfc1 Ctrl 约束。Refresh Interval 的隐藏数值及其默认编码也不足以确定实际刷新间隔。",
+    "Fabric 基准取自 AOD STP 的 Infinity Fabric Frequency and Dividers 表单，同名题目的标准选项为 Auto，编码 65535。实际 FCLK 待测。",
+    "平台功能基准取自 AOD STP 的 CPU Core Count Control 表单，SMT Control 的标准选项为 Auto，编码 1。系统可用的线程数取决于安装的处理器及启动配置。"
+  ]
+}

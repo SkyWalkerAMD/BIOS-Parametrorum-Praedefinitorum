@@ -1,0 +1,32 @@
+#!/bin/sh
+
+owner=SkyWalkerAMD
+email=98302729+SkyWalkerAMD@users.noreply.github.com
+tab=$(printf '\t')
+
+reject() {
+    printf '%s\n' "$1" >&2
+    exit 1
+}
+
+for entry in "user.name=$owner" "user.email=$email"; do
+    key=${entry%%=*}
+    value=${entry#*=}
+    setting=$(git config --show-scope --get "$key") || reject "Missing $key"
+    [ "$setting" = "command$tab$value" ] || reject "Pass -c $key=$value to git commit"
+done
+
+for actor in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+    ident=$(git var "$actor") || reject "Could not resolve $actor"
+    case "$ident" in
+        "$owner <$email> "*) ;;
+        *) reject "Unexpected $actor" ;;
+    esac
+done
+
+LC_ALL=C grep -Eiq '^[[:blank:]]*Co-authored-by[[:blank:]]*:' "$1"
+case $? in
+    0) reject "Remove the co-author line from the commit message" ;;
+    1) exit 0 ;;
+    *) reject "Could not read the commit message" ;;
+esac

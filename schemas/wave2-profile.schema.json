@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Board-pinned ASUS Setup review profile",
+  "description": "The runtime verifies each module coordinate and encoded value against the exact catalog-pinned map. Category baselines remain passive references. An active OC review requires a separately supplied risk statement and explicit flag.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "board_slug", "bios_version", "cap_sha256", "profile", "mode", "settings", "categories", "notes"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "board_slug": {"type": "string", "enum": [
+      "asus-rog-maximus-z790-hero", "asus-proart-z790-creator-wifi",
+      "asus-pro-ws-w790e-sage-se", "asus-pro-ws-w790-ace",
+      "asus-pro-ws-w890e-sage-se", "asus-pro-ws-w890-sage",
+      "asus-pro-ws-wrx90e-sage-se", "asus-pro-ws-trx50-sage-wifi",
+      "asus-pro-ws-trx50-sage-wifi-a"
+    ]},
+    "bios_version": {"type": "string", "pattern": "^[0-9]+$"},
+    "cap_sha256": {"$ref": "#/$defs/sha256"},
+    "profile": {"enum": ["poc-safe-func", "oc-template"]},
+    "mode": {"const": "review-only"},
+    "settings": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/setting"}},
+    "categories": {
+      "type": "array", "minItems": 1, "maxItems": 9, "items": {"$ref": "#/$defs/category"},
+      "allOf": [
+        {"contains": {"properties": {"id": {"const": "cpu_ratio_power"}}}, "minContains": 0, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "vcore"}}}, "minContains": 0, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "vrm_llc_vccin"}}}, "minContains": 0, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "dram_frequency"}}}, "minContains": 0, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "dram_voltage"}}}, "minContains": 0, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "dram_primary_timings"}}}, "minContains": 0, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "dram_secondary_timings"}}}, "minContains": 0, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "ring_mesh_fclk"}}}, "minContains": 0, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "workstation_functions"}}}, "minContains": 0, "maxContains": 1}
+      ]
+    },
+    "notes": {"$ref": "#/$defs/textArray"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"profile": {"const": "oc-template"}}},
+      "then": {"properties": {"categories": {"minItems": 9}}}
+    },
+    {
+      "if": {"properties": {"profile": {"const": "poc-safe-func"}}},
+      "then": {"properties": {"settings": {"minItems": 2, "maxItems": 2}, "categories": {
+        "contains": {"properties": {"id": {"const": "workstation_functions"}, "enabled": {"const": true}}},
+        "items": {
+          "if": {"properties": {"enabled": {"const": true}}},
+          "then": {"properties": {"id": {"const": "workstation_functions"}}}
+        }
+      }}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "nonblank": {"type": "string", "pattern": "\\S"},
+    "textArray": {"type": "array", "items": {"$ref": "#/$defs/nonblank"}},
+    "topic": {"enum": [
+      "cpu.ratio", "cpu.bclk", "cpu.turbo_pbo", "cpu.power_limits", "cpu.control_mode",
+      "cpu.voltage_mode_value", "cpu.vf_curve_co", "cpu.svid_loadline", "vrm.llc",
+      "vrm.switch_current_phase", "cpu.vccin_fivr", "memory.frequency", "memory.profile",
+      "memory.gear_uclk_fclk", "memory.dimm_voltage", "memory.imc_soc_voltage",
+      "timing.tcl", "timing.trcd_trp", "timing.tras", "timing.trc", "timing.trfc",
+      "timing.trefi", "timing.command_rate", "timing.secondary_tertiary",
+      "uncore.ring_cache", "uncore.mesh", "uncore.fabric", "function.virtualization",
+      "function.pcie_resources", "function.pcie_link", "function.core_idle", "function.fan",
+      "function.ac_loss_f1", "function.serial_bmc", "function.boot"
+    ]},
+    "setting": {
+      "type": "object", "additionalProperties": false,
+      "required": ["module_sha256", "module_offset", "value_encoded"],
+      "properties": {
+        "module_sha256": {"$ref": "#/$defs/sha256"},
+        "module_offset": {"type": "integer", "minimum": 0},
+        "value_encoded": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615}
+      }
+    },
+    "category": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "unit", "baseline", "prerequisites", "enabled"],
+      "properties": {
+        "id": {"enum": [
+          "cpu_ratio_power", "vcore", "vrm_llc_vccin", "dram_frequency", "dram_voltage",
+          "dram_primary_timings", "dram_secondary_timings", "ring_mesh_fclk", "workstation_functions"
+        ]},
+        "unit": {"$ref": "#/$defs/nonblank"},
+        "baseline": {
+          "description": "Null when unknown. A coordinate asserts only an unconditional standard default in the pinned OEM IFR. It uses the native encoded integer. Physical units and scaling depend on the board, question and platform.",
+          "anyOf": [{"type": "null"}, {"$ref": "#/$defs/setting"}]
+        },
+        "prerequisites": {"$ref": "#/$defs/textArray"},
+        "topics": {
+          "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/topic"},
+          "description": "Optional parameter_catalog.yaml topic IDs for this category. They select no settings."
+        },
+        "enabled": {"type": "boolean"}
+      },
+      "if": {"properties": {"enabled": {"const": true}}},
+      "then": {"properties": {"prerequisites": {"minItems": 1}}}
+    }
+  }
+}

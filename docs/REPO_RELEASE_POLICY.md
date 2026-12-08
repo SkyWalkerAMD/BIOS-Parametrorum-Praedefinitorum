@@ -149,6 +149,26 @@ function Test-ReleaseCap([string]$CapPath, [string]$ExpectedName, [string]$Expec
 }
 ```
 
+## Git 提交身份
+
+每次提交均显式传入所有者的姓名及 GitHub noreply 邮箱。作者和提交者须相同，提交信息中不得添加任何 `Co-authored-by:` 行。新克隆可执行以下命令启用本仓库的身份检查。
+
+```powershell
+git config --local user.name SkyWalkerAMD
+git config --local user.email 98302729+SkyWalkerAMD@users.noreply.github.com
+git config --local user.useConfigOnly true
+git config --local core.hooksPath scripts/hooks
+```
+
+提交钩子检查命令级身份设置、Git 实际解析的作者和提交者，以及提交信息。发布时复核整个 `main` 分支。
+
+```powershell
+git log main --format="%H | %an <%ae> | %cn <%ce> | %s"
+git log main -i --extended-regexp --grep='^[[:space:]]*Co-authored-by[[:space:]]*:' --format=%H
+```
+
+第一条命令的每一行均应显示两次相同的所有者身份，第二条命令应无输出。
+
 ## 项目所有者手动首次提交与推送
 
 2026-12-08 核查时，配置的唯一 origin 收发地址均指向目标公开仓库，`git ls-remote --refs` 未返回分支或标签，本地 `main` 尚无首个提交。以下是所有者完成复核后的**人工操作**，各段执行完先检查结果。若运行时远端已经有引用，应先审查远端历史和本地工作区的关系，再决定正常合并或快进。
@@ -199,7 +219,7 @@ if ($remaining.Count) { throw 'Review the remaining untracked files first.' }
 **确认暂存内容后，由所有者提交。** 记录新提交 ID，确认 `git status` 显示工作区干净。
 
 ```powershell
-git commit -m "Add reviewed ASUS BIOS baselines and release policy"
+git -c user.name=SkyWalkerAMD -c user.email=98302729+SkyWalkerAMD@users.noreply.github.com commit -m "Add reviewed ASUS BIOS baselines and release policy"
 Assert-NativeExit 'Create initial commit'
 $reviewedCommit = git rev-parse --verify HEAD
 Assert-NativeExit 'Read committed object'

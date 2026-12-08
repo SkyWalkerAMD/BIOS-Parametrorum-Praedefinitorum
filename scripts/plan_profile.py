@@ -7,14 +7,17 @@ from datetime import date
 from pathlib import Path
 from string import ascii_lowercase
 
-from board_inventory import BOARDS, ROOT
+if __package__:
+    from .board_inventory import BOARDS, ROOT
+else:
+    from board_inventory import BOARDS, ROOT
 
 
 def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def plan(profile, cap=None):
+def plan(profile, cap=None, *, root=ROOT, _reviewed_map=None):
     keys = {'schema_version','board_slug','bios_version','cap_sha256','profile','mode','settings'}
     if (not isinstance(profile, dict) or set(profile) != keys or type(profile['schema_version']) is not int
             or profile['schema_version'] != 1 or profile['mode'] != 'review-only'):
@@ -24,7 +27,7 @@ def plan(profile, cap=None):
         raise ValueError('Unknown board')
     if not isinstance(profile['profile'], str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,47}',profile['profile']):
         raise ValueError('Invalid profile name')
-    folder = ROOT/'boards'/board
+    folder = Path(root)/'boards'/board
     identity = load(folder/'board.yaml')
     base = identity['baseline']
     if (profile['bios_version'], profile['cap_sha256']) != (base['version'], base['cap_sha256']):
@@ -42,7 +45,7 @@ def plan(profile, cap=None):
     resolved, seen = [], set()
     spans = {}
     if profile['settings']:
-        doc = load(folder/'maps'/'verified.json')
+        doc = load(folder/'maps'/'verified.json') if _reviewed_map is None else _reviewed_map
         if doc['cap_sha256'] != profile['cap_sha256'] or doc['board_slug'] != board:
             raise ValueError('Map pin mismatch')
         mapping = {(r['module_sha256'],r['module_offset']):r for r in doc['records']}

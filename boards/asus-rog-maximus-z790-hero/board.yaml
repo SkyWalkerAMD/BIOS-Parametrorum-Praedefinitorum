@@ -2739,5 +2739,59 @@
     "independent_oem_trust_anchor": null,
     "hardware": "UNVERIFIED_ON_HW",
     "evidence": "docs/CAPSULE_SIGNATURES.json"
+  },
+  "wave2_boundary": {
+    "report": "work/asus-rog-maximus-z790-hero/reports/W2_write_boundary.json",
+    "fv_main_verdict": "NEEDS_HW_CHECK",
+    "nvram_verdict": "NEEDS_HW_CHECK",
+    "objects": {
+      "FV_MAIN": "NEEDS_HW_CHECK",
+      "Setup": "NEEDS_HW_CHECK",
+      "AMITSE": "NEEDS_HW_CHECK",
+      "AmdCbsForm": "NOT_APPLICABLE",
+      "StdDefaults": "NEEDS_HW_CHECK",
+      "MfgDefaults": "NEEDS_HW_CHECK",
+      "FV_NVRAM": "NEEDS_HW_CHECK"
+    },
+    "custom_build_allowed": false,
+    "hardware": "UNVERIFIED_ON_HW",
+    "reason": "3301 原厂胶囊的签名覆盖主 DXE 压缩容器、出厂 NVAR 卷和三份标准默认记录的存储表示。已核对的 FIT 含六个微码项及 TXT Policy，未提供启动 ACM、KM 或 BPM。IBB 区间、板上策略和恢复结果仍待实板确认。"
+  },
+  "flashback_project": {
+    "target_channel": "USB BIOS FlashBack",
+    "custom_image_hardware_acceptance": "UNVERIFIED_ON_HW",
+    "modified_cap_available": false,
+    "official_short_name": "MZ790H.CAP",
+    "automatic_oem_staging_allowed": true,
+    "original_capsule": {
+      "cap_sha256": "c93788ae4d460be219ba8d2c3fd13b39ac997252c3d2fb7ffbc3b96b656f6f96",
+      "capsule_guid": "4a3ca68b-7723-48fb-803d-578cc1fec44d",
+      "header_size_bytes": 4096,
+      "image_size_bytes": 33558528,
+      "header_sha256": "1104f422f9144c046ff07f57f3f6c6f159ace98a31c03945ca067ebe23bb2fe2",
+      "prefix_2048_sha256": "f5c4d35c3570791e6bc050c96921443a297cd749b0bfe6a2374355f4473170d6",
+      "payload_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signed_object": "first_certificate_record",
+      "modified_capsule_signature": null
+    },
+    "boot_verification": {
+      "mechanism": "Intel Boot Guard/IBB",
+      "fv_main_verdict": "NEEDS_HW_CHECK",
+      "nvram_verdict": "NEEDS_HW_CHECK",
+      "objects_ref": "wave2_boundary.objects",
+      "physical_fuses_or_runtime_policy": "NEEDS_HW_CHECK"
+    },
+    "dual_media": {
+      "partition_table": "MBR",
+      "filesystem": "FAT32",
+      "A": "target",
+      "B": "original OEM recovery",
+      "local_stager": "scripts/stage_flashback.py",
+      "accepted_images": "exact pinned OEM original for each role",
+      "physical_recovery_demonstrated": false
+    },
+    "configuration_plan": "work/asus-rog-maximus-z790-hero/reports/W2_patch_plan.json",
+    "configuration_plan_mode": "READ_ONLY"
   }
 }

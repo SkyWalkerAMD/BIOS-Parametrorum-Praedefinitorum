@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "board_slug": "asus-rog-maximus-z790-hero",
+  "bios_version": "3301",
+  "cap_sha256": "c93788ae4d460be219ba8d2c3fd13b39ac997252c3d2fb7ffbc3b96b656f6f96",
+  "profile": "oc-template",
+  "mode": "review-only",
+  "settings": [],
+  "categories": [
+    {
+      "id": "cpu_ratio_power",
+      "unit": "AVX2 为菜单枚举。P/E 核倍频使用倍率。PL1/PL2 的 ASUS 字段以 W 表示，Intel CpuSetup 对应字段以 mW 表示。",
+      "baseline": {
+        "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+        "module_offset": 528330,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "先核对所装 CPU SKU 的 P/E 核配置、Turbo 支持和功耗限制，再核对所用表单。两套菜单的优先级未经实机验证。"
+      ],
+      "enabled": false,
+      "topics": ["cpu.ratio", "cpu.bclk", "cpu.turbo_pbo", "cpu.power_limits", "cpu.control_mode"]
+    },
+    {
+      "id": "vcore",
+      "unit": "Actual VRM Core Voltage 的参考值为模式枚举。CPU Core Voltage Override 的帮助以 V 表示电压，Intel VF Point 1 Offset 以 mV 表示偏移。Core SVID 请求有独立字段。",
+      "baseline": {
+        "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+        "module_offset": 520176,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 CPU SKU、微码、所选电压模式，以及 V/F 点的正负号和幅值字段。ASUS 与 Intel 参考菜单分别声明点位，实测 Vcore 和回调换算仍待核验。"
+      ],
+      "enabled": false,
+      "topics": ["cpu.voltage_mode_value", "cpu.vf_curve_co", "cpu.svid_loadline"]
+    },
+    {
+      "id": "vrm_llc_vccin",
+      "unit": "输入侧 LLC 使用具名档位。固定开关频率的菜单题名标注 kHz。LLC 各档对应的实际毫欧值留空。",
+      "baseline": {
+        "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+        "module_offset": 529946,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "按核心与输入电压轨区分 LLC，固定频率字段需核对开关频率模式。ASUS CPU Input 与 Intel VCCIN AUX CPU 的物理对应关系待核验。"
+      ],
+      "enabled": false,
+      "topics": ["vrm.llc", "vrm.switch_current_phase", "cpu.vccin_fivr", "cpu.svid_loadline"]
+    },
+    {
+      "id": "dram_frequency",
+      "unit": "Maximum Memory Frequency 的帮助将频率选项标为 MHz。Auto 是策略枚举，实际训练频率留空。",
+      "baseline": {
+        "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+        "module_offset": 595365,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 CPU 的内存控制器、已装 DDR5 DIMM 的 SPD/XMP、DIMM 数量与插槽，以及 BCLK:DRAM 和 MC:DRAM 分频。",
+        "ASUS DRAM Frequency 的 169 个非 Auto 选项在本版静态英文包中标签为空。该菜单的序号到速率的对应关系待核验。"
+      ],
+      "enabled": false,
+      "topics": ["memory.frequency", "memory.profile", "memory.gear_uclk_fclk"]
+    },
+    {
+      "id": "dram_voltage",
+      "unit": "CPU System Agent Voltage 的参考值为模式枚举。Memory Controller Voltage 的菜单帮助以 V 表示电压。DIMM PMIC 的 VDD、VDDQ、VPP 分属各自电源轨。",
+      "baseline": {
+        "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+        "module_offset": 521858,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 CPU 的 IMC、DIMM 型号与 PMIC 能力。Setup 有四组 PMIC 字段，分组和实体插槽的对应关系、实测电压及原始编码到伏特的换算均待核验。"
+      ],
+      "enabled": false,
+      "topics": ["memory.dimm_voltage", "memory.imc_soc_voltage"]
+    },
+    {
+      "id": "dram_primary_timings",
+      "unit": "DRAM Command Rate 有 Auto、1N、2N、3N 与 N:1 标签。tCL、tRCD、tRP、tRAS 的物理周期和纳秒换算留空。",
+      "baseline": {
+        "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+        "module_offset": 543884,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "先核对 DIMM 的 SPD/XMP、插槽组合与实际训练状态。DDR5 tCL 帮助说明奇数会向上取偶数，实机训练结果待核验。",
+        "本版主 Setup 英文问题尚未定位独立的 tRC。"
+      ],
+      "enabled": false,
+      "topics": ["timing.tcl", "timing.trcd_trp", "timing.tras", "timing.command_rate"]
+    },
+    {
+      "id": "dram_secondary_timings",
+      "unit": "共享参考是 Command Rate 的菜单枚举。tRFC 的不同变体、tREFI 和读写间隔保留各自的字段编码，时基和纳秒换算留空。",
+      "baseline": {
+        "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+        "module_offset": 543884,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对 DIMM、训练模式与具体表单。ASUS 的 tREFI 字段宽 32 位，SaSetup 的 tREFI 宽 16 位。两套字段的生效优先级待核验。"
+      ],
+      "enabled": false,
+      "topics": ["timing.trfc", "timing.trefi", "timing.command_rate", "timing.secondary_tertiary"]
+    },
+    {
+      "id": "ring_mesh_fclk",
+      "unit": "Cache SVID Voltage 是 Ring 域的电压请求模式。Cache Min/Max Ratio 使用倍频，实际 Ring 时钟和电压留空。",
+      "baseline": {
+        "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+        "module_offset": 520816,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "核对所装 Intel CPU 的 Ring/Cache 支持及实际可见菜单。Intel Ring 参考表单的上游入口受恒真条件抑制。Intel early power-on FCLK 属于单独控制域，Xeon Mesh 与 AMD Fabric 不适用于本板。"
+      ],
+      "enabled": false,
+      "topics": ["uncore.ring_cache"]
+    },
+    {
+      "id": "workstation_functions",
+      "unit": "PCIe 拆分策略、启动和供电行为均为菜单枚举。实际链路宽度以协商的 lane 数记录。",
+      "baseline": {
+        "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+        "module_offset": 770924,
+        "value_encoded": 0
+      },
+      "prerequisites": [
+        "PCIe 拆分需核对 CPU 通道、主板插槽布线和已装设备。Resize BAR 还受 Above 4G 与 CSM 设置影响。UART 静态字段可查，型号资料尚未证实板载 BMC/IPMI。"
+      ],
+      "enabled": false,
+      "topics": ["function.virtualization", "function.pcie_resources", "function.pcie_link", "function.core_idle", "function.fan", "function.ac_loss_f1", "function.serial_bmc", "function.boot"]
+    }
+  ],
+  "notes": [
+    "以下记录都是 ROG MAXIMUS Z790 HERO 3301 的 IFR 标准默认声明。每条 Auto 在对应问题中经英文标签验证为编码 0。当前硬件值、实测电压、训练结果与冷启动均待核验。",
+    "CPU 频率与功耗引用 AVX Related Controls → AVX2 的 Auto，单位为指令集策略枚举。P/E 倍频、BCLK、Turbo 与功耗的具体目标留空。",
+    "核心电压引用 Extreme Tweaker → Actual VRM Core Voltage 的 Auto，单位为输出电压控制模式。Core SVID 与各 V/F 点仍有独立字段。",
+    "供电引用 DIGI+ VRM → CPU Input Voltage Load-line Calibration 的 Auto，单位为输入侧 LLC 档位。",
+    "内存频率引用 Memory Configuration → Maximum Memory Frequency 的 Auto，单位为上限策略。该题的显式标准默认指向 Auto，其他数值选项的单位由该题帮助标作 MHz。",
+    "内存与 IMC 电压引用 Extreme Tweaker → CPU System Agent Voltage 的 Auto，单位为 System Agent 电压模式。DIMM VDD、VDDQ、VPP 的目标电压留空。",
+    "主时序与次级时序共同引用 DRAM Timing Control → DRAM Command Rate 的 Auto，单位为命令速率枚举。该声明仅确定 Command Rate 的菜单默认值。各项主时序、tRFC、tREFI 与三级时序继续留空。",
+    "Ring 引用 Extreme Tweaker → Cache SVID Voltage 的 Auto，单位为电压请求模式。实际 Ring 倍频需在本机核验。",
+    "平台功能引用 Onboard Devices Configuration → PCIe Bandwidth Bifurcation Configuration 的 Auto，单位为通道分配策略。最终协商速率与宽度由所装硬件决定。"
+  ]
+}

@@ -567,5 +567,59 @@
     "private_key_custody": null,
     "hardware": "UNVERIFIED_ON_HW",
     "evidence": "docs/CAPSULE_SIGNATURES.json"
+  },
+  "wave2_boundary": {
+    "report": "work/asus-pro-ws-w790e-sage-se/reports/W2_write_boundary.json",
+    "fv_main_verdict": "NEEDS_HW_CHECK",
+    "nvram_verdict": "NEEDS_HW_CHECK",
+    "objects": {
+      "FV_MAIN": "OEM_SIGNED_PHYSICAL_CONTAINER__IBB_UNKNOWN",
+      "Setup": "OEM_SIGNED_CONTAINER__ONE_LZMA_LAYER__IBB_UNKNOWN",
+      "AMITSE": "OEM_SIGNED_CONTAINER__TWO_LZMA_LAYERS__IBB_UNKNOWN",
+      "AmdCbsForm": "NOT_APPLICABLE_INTEL_W790",
+      "StdDefaults": "OEM_SIGNED_TWO_DIRECT_COPIES_AND_ONE_COMPRESSED_COPY__IBB_UNKNOWN",
+      "MfgDefaults": "NO_STOCK_RECORD_IDENTIFIED__COVERAGE_UNKNOWN",
+      "FV_NVRAM": "OEM_SIGNED_STOCK_VOLUME__IBB_UNKNOWN"
+    },
+    "custom_build_allowed": false,
+    "hardware": "UNVERIFIED_ON_HW",
+    "reason": "原包签名完整覆盖本板主 DXE 容器和出厂 NVAR 卷。活动 IBB、实板更新授权、恢复验收及可导入用户配置格式均未证实。"
+  },
+  "flashback_project": {
+    "target_channel": "USB BIOS FlashBack",
+    "custom_image_hardware_acceptance": "UNVERIFIED_ON_HW",
+    "modified_cap_available": false,
+    "official_short_name": "PWW790SG.CAP",
+    "automatic_oem_staging_allowed": true,
+    "original_capsule": {
+      "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+      "capsule_guid": "4a3ca68b-7723-48fb-803d-578cc1fec44d",
+      "header_size_bytes": 4096,
+      "image_size_bytes": 67112960,
+      "header_sha256": "9b310787a7da7fc8b89e69e6b5f932b7118fbafefef7a2716603e0fdff3e7748",
+      "prefix_2048_sha256": "94ed2a2ce6cf376afdbac68febf03802a92709376a0e9586940cc99a4231148f",
+      "payload_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signature": "VERIFIED_EMBEDDED_KEY",
+      "secondary_signed_object": "first_certificate_record",
+      "modified_capsule_signature": null
+    },
+    "boot_verification": {
+      "mechanism": "Intel Boot Guard/IBB",
+      "fv_main_verdict": "NEEDS_HW_CHECK",
+      "nvram_verdict": "NEEDS_HW_CHECK",
+      "objects_ref": "wave2_boundary.objects",
+      "physical_fuses_or_runtime_policy": "NEEDS_HW_CHECK"
+    },
+    "dual_media": {
+      "partition_table": "MBR",
+      "filesystem": "FAT32",
+      "A": "target",
+      "B": "original OEM recovery",
+      "local_stager": "scripts/stage_flashback.py",
+      "accepted_images": "exact pinned OEM original for each role",
+      "physical_recovery_demonstrated": false
+    },
+    "configuration_plan": "work/asus-pro-ws-w790e-sage-se/reports/W2_patch_plan.json",
+    "configuration_plan_mode": "READ_ONLY"
   }
 }
