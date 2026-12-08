@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "board_slug": "asus-pro-ws-wrx90e-sage-se",
+  "bios_version": "1405",
+  "cap_sha256": "79bc86dfae16f33be8184dd09325d3372c4209e217ae04c30bc1204f0cc9f5db",
+  "profile": "OEM-Review",
+  "mode": "review-only",
+  "settings": []
+}

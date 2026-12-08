@@ -1,0 +1,978 @@
+{
+  "board_slug": "asus-pro-ws-wrx90e-sage-se",
+  "model": "Pro WS WRX90E-SAGE SE",
+  "prefix": "ASUS-WRX90E-SAGE-SE",
+  "chipset": "AMD WRX90",
+  "socket": "sTR5",
+  "support_url": "https://www.asus.com/uk/motherboards-components/motherboards/workstation/pro-ws-wrx90e-sage-se/helpdesk_bios?model2Name=Pro-WS-WRX90E-SAGE-SE",
+  "baseline": {
+    "version": "1405",
+    "date": "2026/10/28",
+    "is_beta": false,
+    "download_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-WRX90E-SAGE-SE-ASUS-1405.zip?model=Pro%20WS%20WRX90E-SAGE%20SE",
+    "zip_path": "bios_raw/asus-pro-ws-wrx90e-sage-se/Pro-WS-WRX90E-SAGE-SE-ASUS-1405.zip",
+    "cap_path": "bios_raw/asus-pro-ws-wrx90e-sage-se/Pro-WS-WRX90E-SAGE-SE-ASUS-1405.CAP",
+    "zip_sha256": "0514289740a8f0acbced89bb574c86b1a392b1b118784ca97b3c7b511cfa77da",
+    "cap_sha256": "79bc86dfae16f33be8184dd09325d3372c4209e217ae04c30bc1204f0cc9f5db",
+    "vendor_sha256": "0514289740a8f0acbced89bb574c86b1a392b1b118784ca97b3c7b511cfa77da",
+    "vendor_sha256_object": "zip"
+  },
+  "flashback_name": "A5496.CAP",
+  "automatic_flashback_rename_allowed": true,
+  "flashback_conflict": null,
+  "channels": {
+    "EZ_Flash": {
+      "status": "DOCUMENTED_ON_MODEL",
+      "media": "Exact-board ASUS BIOS CAP",
+      "source": "E27563 V4, §3.2, printed 3-2 / PDF p.66",
+      "hardware_acceptance": null,
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_WRX90E-SAGE_SE/E27563_Pro_WS_WRX90E-SAGE_SE_EM_V4_WEB.pdf"
+    },
+    "USB_BIOS_FlashBack": {
+      "status": "DOCUMENTED_ON_MODEL",
+      "media": "Exact-board ASUS BIOS CAP",
+      "flashback_filename": "A5496.CAP",
+      "source": "E27563 V4, specifications PDF p.13 and §2.8, printed 2-19 / PDF p.61. S01 independently matched the name to the 1405 capsule.",
+      "hardware_acceptance": null,
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_WRX90E-SAGE_SE/E27563_Pro_WS_WRX90E-SAGE_SE_EM_V4_WEB.pdf"
+    },
+    "BMC_IPMI_host_BIOS_OOB": {
+      "status": "DOCUMENTED_FOR_ONBOARD_BMC",
+      "controller": "ASPEED AST2600 onboard",
+      "media": "Exact-board ASUS host BIOS .CAP",
+      "method": "The BMC presents the CAP as virtual media. The host firmware performs the update after a reset.",
+      "source": "ASUS exact-model product and manual index, with IPMI guide E26328 V3, §3.12.9, printed 3-85 / PDF p.125.",
+      "menu_present_on_specific_bmc_firmware": null,
+      "hardware_acceptance": null,
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Add-on_card/IPMI_EXPANSION_CARD/E26328_IPMI_Card_EM_V3_WEB.pdf#page=125"
+    },
+    "CrashFree_BIOS_3": {
+      "status": "DOCUMENTED_ON_MODEL",
+      "purpose": "The USB recovery utility locates the factory BIOS and invokes EZ Flash.",
+      "source": "E27563 V4, §3.3, printed 3-3 / PDF p.67.",
+      "hardware_acceptance": null,
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_WRX90E-SAGE_SE/E27563_Pro_WS_WRX90E-SAGE_SE_EM_V4_WEB.pdf"
+    },
+    "AFU": {
+      "status": "NO_MODEL_SPECIFIC_OEM_PROCEDURE_ESTABLISHED",
+      "hardware_acceptance": null
+    },
+    "Intel_FPT": {
+      "status": "NOT_APPLICABLE_TO_AMD_PLATFORM"
+    },
+    "external_programmer": {
+      "status": "NO_MODEL_SPECIFIC_OEM_END_USER_PROCEDURE_ESTABLISHED",
+      "hardware_acceptance": null
+    },
+    "custom_image_acceptance_any_channel": null
+  },
+  "security_summary": [
+    "官网给出的 SHA-256 校验对象是 ZIP。此原厂 CAP 有 4096 字节 AMI 胶囊头和 32 MiB AMD 载荷。两把内嵌公钥分别验证通过载荷选段连同布局表的签名，以及首条证书记录的签名。算法为 RSA-2048-PSS/SHA-256。",
+    "在原始 CAP 中复算 11 个 AMD 目录的 Fletcher-32 及 18 个目录所引 APCB 声明长度内的字节和。18 个实例对应 6 个不同的内容摘要，固件层校验通过。",
+    "本板手册列有 ASUS EZ Flash、USB BIOS FlashBack 及 CrashFree BIOS 3。本板配备 AST2600。ASUS IPMI 指南中的 OOB 主机 BIOS 更新由 BMC 挂载原厂 CAP，主机复位后执行。具体 BMC 固件是否开放该菜单仍待确认。"
+  ],
+  "capsule_verification": {
+    "cap_sha256": "79bc86dfae16f33be8184dd09325d3372c4209e217ae04c30bc1204f0cc9f5db",
+    "algorithm": "RSASSA-PSS (RSA-2048, SHA-256, MGF1-SHA-256, 8-byte salt)",
+    "payload_signature": {
+      "verified": true,
+      "status": "VERIFIED_OFFLINE",
+      "message_kind": "selected_payload_and_layout",
+      "signed_object": "按 ROM 布局表原顺序拼接属性位 0x200 置位的载荷片段，再拼入含全零终止记录的布局表原字节。",
+      "selected_record_count": 9,
+      "selected_payload_bytes": 32890733,
+      "payload_bytes_outside_this_message": 663699,
+      "layout_cap_range_including_terminator": [
+        1112,
+        1616
+      ],
+      "message_bytes": 32891237,
+      "message_sha256": "d86c1c81c3b5c46d9d90045d034957ac1ec04bdabee369a7cef315f8d1f0fe66"
+    },
+    "secondary_signature": {
+      "verified": true,
+      "status": "VERIFIED_OFFLINE",
+      "message_kind": "first_certificate_record",
+      "signed_object": "首条证书记录的完整原字节。",
+      "message_cap_range": [
+        32,
+        584
+      ],
+      "message_bytes": 552,
+      "message_sha256": "62ae0ec77fc04843efa55d39126f8036247453c154040e1135461b100e5a8584"
+    },
+    "independent_oem_trust_anchor": null,
+    "hardware": "UNVERIFIED_ON_HW",
+    "evidence": "docs/CAPSULE_SIGNATURES.json",
+    "evidence_sha256": "b23d801ec30547566a910ef8eb1572fb79e94e75917490fd13d39a2c8d00e5a2",
+    "record_pointer": "/boards/6"
+  },
+  "evidence": [
+    {
+      "source": "https://www.asus.com/uk/motherboards-components/motherboards/workstation/pro-ws-wrx90e-sage-se/helpdesk_bios?model2Name=Pro-WS-WRX90E-SAGE-SE",
+      "release": "1405",
+      "date": "2026/10/28",
+      "oem_checksum_object": "ZIP",
+      "retrieval_receipt": "work/asus-pro-ws-wrx90e-sage-se/reports/S01_fetch.json"
+    },
+    {
+      "source": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_WRX90E-SAGE_SE/E27563_Pro_WS_WRX90E-SAGE_SE_EM_V4_WEB.pdf",
+      "pages": [
+        13,
+        61,
+        66,
+        67
+      ],
+      "scope": "主板正式手册 E27563 V4，载明更新及恢复通道"
+    },
+    {
+      "source": "https://dlcdnets.asus.com/pub/ASUS/mb/Add-on_card/IPMI_EXPANSION_CARD/E26328_IPMI_Card_EM_V3_WEB.pdf#page=125",
+      "pages": [
+        125
+      ],
+      "scope": "IPMI 指南 E26328 V3，OOB 主机 BIOS 更新"
+    },
+    {
+      "source": "bios_raw/asus-pro-ws-wrx90e-sage-se/Pro-WS-WRX90E-SAGE-SE-ASUS-1405.CAP",
+      "offsets_hex": [
+        "0x0",
+        "0x20",
+        "0x28",
+        "0x38",
+        "0x1000",
+        "0x82000",
+        "0x351400",
+        "0x1BE1090",
+        "0x1C01F55",
+        "0x1E01F55"
+      ],
+      "receipt": "work/asus-pro-ws-wrx90e-sage-se/reports/S02_evidence/measured_layout.json"
+    },
+    {
+      "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/index.json",
+      "sha256": "4d88bbac8d68b131a94c17913fd5ce013cd92cd5eb9245bef4de2f1e624ef004",
+      "formsets": 21,
+      "varstores": 84
+    },
+    {
+      "source": "work/asus-pro-ws-wrx90e-sage-se/reports/S10_dxe_behavior.json",
+      "sha256": "f33feee44c1fc631db95a529886d91e9f5af5e533ee2382c817e5c2e7ec2e649",
+      "scope": "预设容量、类号、独立工厂块、Profile 表和 CBS 消费者"
+    },
+    {
+      "source": "work/asus-pro-ws-wrx90e-sage-se/reports/R01.json",
+      "scope": "四个已绑定 AOD 表单的动态 Label 原字节、小端编号和运行时未知项",
+      "sha256": "3b6be67f8138ac71b86f8badb8ef929ba315773b28f614f9bf6729ff846c2524"
+    }
+  ],
+  "limitations": [
+    "同一设置可出现在 Ai Tweaker、AMD CBS 和 AMD Overclocking。CPU 选择的 STP/SHP、运行时注册、冲突写入顺序、有效频率及电压、训练、掉电持久性和恢复均待实体机验证。",
+    "ASUS 多组参数拥有可见回调 String 与恒真抑制的同名 Numeric。String 保留原始 selector 及字符容量，回调的换算、存储写回与成品设置值未知。",
+    "AOD 的分核和分 CCD Curve Optimizer、按 CCD 的 VDDG 使用动态 Label。IFRExtractor-RS v1.6.1 的 LabelNumber 文本与原 PE 的小端整数不同。公开映射只收录可独立定位的静态问题，动态子项、运行时 QuestionId 和 VarStore 偏移均未知。",
+    "尚未确证独立的 DRAM Command Rate、CPU Current Capability 百分比、VRM OCP/OTP 跳闸值、AMD 曲线步数的毫伏换算以及 BCLK 的原码换算。Intel VCCIN/FIVR、SVID/IA AC/DC Loadline 及 Ring/Mesh 属于其他平台。",
+    "本文件中的公钥与独立 OEM 信任锚的关系、厂商私钥归属、主板 PSB 熔丝、OEM 密钥绑定、板上启动认证范围和活动 APCB 副本均待硬件或厂商证据。原厂与定制镜像的更新接受性、回退及断电恢复尚未实测，定制镜像保持 HOLD。"
+  ],
+  "hardware": "UNVERIFIED_ON_HW",
+  "custom_image_release": "HOLD",
+  "integrated_bmc": "ASPEED AST2600",
+  "package_binding": {
+    "same_declared_list_questions": 961,
+    "pe_call_bound_questions": 222,
+    "distinct_published_questions": 1183,
+    "pe_bound_by_standalone_branch": {
+      "STP": 85,
+      "SHP": 137
+    },
+    "verified_registration_sites": [
+      {
+        "module_sha256": "5d78f44a306f903a2b52e82da94683349a7249a6ba6fb7c3f884b9bd662eb6cd",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/5d78f44a306f903a2b52e82d/body.bin.0.0.en-US.uefi.ifr.txt",
+        "formset_guid": "E39AC631-48ED-445E-9042-55B34F405843",
+        "code_offset": 11373,
+        "call_offset": 11404,
+        "opcode": "4c8d0dcc7401004c8d05b5040200488d157ef90000488b4c2430488b442430ff5010",
+        "form_offset": 141620,
+        "form_length": 8835,
+        "form_sha256": "fd138655264a0218d2fd2c95095728e3b9fe9e2906fb522a3b5b8ea8dbc10f22",
+        "en_us_offset": 104772,
+        "en_us_length": 36843,
+        "en_us_sha256": "e3ab069ee61f5be94a16a97c403637904b2248b92e2419b038807a4903a19e64",
+        "guid_offset": 73216
+      },
+      {
+        "module_sha256": "bded39770269c402b08fc63545409659941edf1a8197ec5e786b80bee56b1767",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/bded39770269c402b08fc635/body.bin.0.0.en-US.uefi.ifr.txt",
+        "formset_guid": "E39AC631-48ED-445E-9042-55B34F405843",
+        "code_offset": 32541,
+        "call_offset": 32572,
+        "opcode": "4c8d0dcc0202004c8d05b5920200488d159e870100488b4c2430488b442430ff5010",
+        "form_offset": 200164,
+        "form_length": 8835,
+        "form_sha256": "fd138655264a0218d2fd2c95095728e3b9fe9e2906fb522a3b5b8ea8dbc10f22",
+        "en_us_offset": 163316,
+        "en_us_length": 36843,
+        "en_us_sha256": "e3ab069ee61f5be94a16a97c403637904b2248b92e2419b038807a4903a19e64",
+        "guid_offset": 131792
+      },
+      {
+        "module_sha256": "a66c82bb91e5f2e59b481fe9b51b3bb157dd52d9c9e217777794722a82d29f75",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/a66c82bb91e5f2e59b481fe9/body.bin.0.0.en-US.uefi.ifr.txt",
+        "formset_guid": "14351D88-B72E-431E-A126-36C2F5F13A08",
+        "code_offset": 11309,
+        "call_offset": 11340,
+        "opcode": "4c8d0d2cb701004c8d0545830100488d15be090100488b4c2430488b442430ff5010",
+        "form_offset": 108420,
+        "form_length": 13263,
+        "form_sha256": "6b96747a9e1a5ad362a4cb12c0f80c0c7cfd29bb90404396f7204740a9a5555f",
+        "en_us_offset": 121700,
+        "en_us_length": 49606,
+        "en_us_sha256": "a966c341033c943ccdd3a40fba482786598f2a94975d8ce8f2dddfa1c7232059",
+        "guid_offset": 77312
+      },
+      {
+        "module_sha256": "bded39770269c402b08fc63545409659941edf1a8197ec5e786b80bee56b1767",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/bded39770269c402b08fc635/body.bin.1.1.en-US.uefi.ifr.txt",
+        "formset_guid": "14351D88-B72E-431E-A126-36C2F5F13A08",
+        "code_offset": 75037,
+        "call_offset": 75068,
+        "opcode": "4c8d0d8cbc02004c8d05a5880200488d158e880200488b4c2430488b442430ff5010",
+        "form_offset": 240084,
+        "form_length": 13263,
+        "form_sha256": "6b96747a9e1a5ad362a4cb12c0f80c0c7cfd29bb90404396f7204740a9a5555f",
+        "en_us_offset": 253364,
+        "en_us_length": 49606,
+        "en_us_sha256": "a966c341033c943ccdd3a40fba482786598f2a94975d8ce8f2dddfa1c7232059",
+        "guid_offset": 240064
+      }
+    ],
+    "counts_basis": "每个独立 PE 的问题只登记一次。合并驱动中逐字节相同的两组包提供第二份定位证据。",
+    "executed_registration_on_hardware": null
+  },
+  "factory_defaults": {
+    "class_id_0_form_declarations": 21,
+    "class_id_1_form_declarations": 21,
+    "factory_NVAR_record_sha256": "351fcb753bebb6d7cb9bde08c66ed8c6b8cf9e776dc2fe28cbec388c62f847b6",
+    "direct_CAP_offset": 29233296,
+    "identical_StdDefaults_records": 6,
+    "named_children_per_record": 25,
+    "sizes": [
+      {
+        "name": "Setup",
+        "data_bytes": 533,
+        "ifr_declared_bytes": [
+          533
+        ],
+        "cap_data_offset": 29233336
+      },
+      {
+        "name": "VARSTORE_OCMR_SETTINGS_NAME",
+        "data_bytes": 13271,
+        "ifr_declared_bytes": [
+          13271
+        ],
+        "cap_data_offset": 29234995
+      },
+      {
+        "name": "AMD_PBS_SETUP",
+        "data_bytes": 256,
+        "ifr_declared_bytes": [
+          256
+        ],
+        "cap_data_offset": 29248325
+      },
+      {
+        "name": "AmdSetupSTP",
+        "data_bytes": 1771,
+        "ifr_declared_bytes": [
+          1771
+        ],
+        "cap_data_offset": 29251065
+      },
+      {
+        "name": "AmdSetupSHP",
+        "data_bytes": 2438,
+        "ifr_declared_bytes": [
+          2438
+        ],
+        "cap_data_offset": 29248604
+      },
+      {
+        "name": "PlatformLang",
+        "data_bytes": 6,
+        "ifr_declared_bytes": [
+          2
+        ],
+        "cap_data_offset": 29233893
+      }
+    ],
+    "present_AOD_StdDefaults_children": [],
+    "named_MfgDefaults_records": 0,
+    "AMITSE_requests_both_names": true,
+    "default_expression_examples": [
+      {
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/e17e53047d8a2c94f8ce28fd/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 8190,
+        "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8",
+        "module_offset": 354084,
+        "question_id": 885,
+        "form_id": 10748,
+        "default_id": 0,
+        "expression": "Value(Uint64(0))",
+        "raw_hex": "5b850000085a82450a000000000000000029022902"
+      },
+      {
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/e17e53047d8a2c94f8ce28fd/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 8216,
+        "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8",
+        "module_offset": 354208,
+        "question_id": 887,
+        "form_id": 10748,
+        "default_id": 0,
+        "expression": "Value(Uint64(0))",
+        "raw_hex": "5b850000085a82450a000000000000000029022902"
+      }
+    ],
+    "profile_descriptors": {
+      "rows": 20,
+      "bytes_per_row": 152,
+      "file_offset": 35264,
+      "module_sha256": "5845aee98537be7a70d6341ee64c2ee576b8ef2226c2868a7f73dda6fb582d6a",
+      "sha256": "d5089f88c2863b72be1abe86793a546437a296dc55a34b609b9441e662640c49"
+    },
+    "profile_ui_slot_count": 8,
+    "active_factory_record": null,
+    "profile_roundtrip_on_hardware": null
+  },
+  "cross_menu_examples": {
+    "PPT": [
+      {
+        "surface": "ASUS Ai Tweaker",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/e17e53047d8a2c94f8ce28fd/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 1779,
+        "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8",
+        "module_offset": 314064,
+        "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "form": "Precision Boost Overdrive",
+        "prompt": "PPT Limit",
+        "question_id": 149,
+        "store": "VARSTORE_OCMR_SETTINGS_NAME",
+        "store_id": 40,
+        "byte_offset": 424,
+        "width_bytes": 4,
+        "local_guards": [
+          314030,
+          314060
+        ],
+        "unit": "W",
+        "locally_required_mode": "PBO Manual = 2. Numeric 本身另有恒真 SuppressIf，文本回调独立。"
+      },
+      {
+        "surface": "AMD CBS STP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/0f825e0ea74c1cb9d0ec1285/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 3082,
+        "module_sha256": "0f825e0ea74c1cb9d0ec1285f09b6061e575571888bbc0e65e2b5ae64de843a2",
+        "module_offset": 66448,
+        "formset_guid": "475DDE81-7E41-477E-89E9-7CDD94E8D0BB",
+        "form": "SMU Common Options",
+        "prompt": "PPT",
+        "question_id": 413,
+        "store": "AmdSetupSTP",
+        "store_id": 20480,
+        "byte_offset": 454,
+        "width_bytes": 4,
+        "local_guards": [
+          66436
+        ],
+        "unit": "W",
+        "locally_required_mode": "PPT Control = Manual (1)"
+      },
+      {
+        "surface": "AMD CBS SHP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/deba1441e8b534f58ca5d8ae/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 6362,
+        "module_sha256": "deba1441e8b534f58ca5d8aeeab4e5e68034e907f11716a430e3a3dd3a7bbc6c",
+        "module_offset": 94131,
+        "formset_guid": "A16AD209-58B0-4C6D-817E-6793B180FD75",
+        "form": "SMU Common Options",
+        "prompt": "PPT",
+        "question_id": 624,
+        "store": "AmdSetupSHP",
+        "store_id": 20480,
+        "byte_offset": 1049,
+        "width_bytes": 4,
+        "local_guards": [
+          94119
+        ],
+        "unit": "mW",
+        "locally_required_mode": "PPT Control = Manual (1)"
+      },
+      {
+        "surface": "AMD Overclocking STP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/5d78f44a306f903a2b52e82d/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 1050,
+        "module_sha256": "5d78f44a306f903a2b52e82da94683349a7249a6ba6fb7c3f884b9bd662eb6cd",
+        "module_offset": 147818,
+        "formset_guid": "E39AC631-48ED-445E-9042-55B34F405843",
+        "form": "Precision Boost Overdrive",
+        "prompt": "PPT Limit [mW]",
+        "question_id": 100,
+        "store": "AodSetupStp",
+        "store_id": 61443,
+        "byte_offset": 149,
+        "width_bytes": 4,
+        "local_guards": [
+          147796
+        ],
+        "unit": "mW",
+        "locally_required_mode": "Precision Boost Overdrive = Advanced (2) 且 PBO Limits = Manual (2)"
+      },
+      {
+        "surface": "AMD Overclocking SHP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/a66c82bb91e5f2e59b481fe9/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 1138,
+        "module_sha256": "a66c82bb91e5f2e59b481fe9b51b3bb157dd52d9c9e217777794722a82d29f75",
+        "module_offset": 115183,
+        "formset_guid": "14351D88-B72E-431E-A126-36C2F5F13A08",
+        "form": "Precision Boost Overdrive",
+        "prompt": "PPT Limit [mW]",
+        "question_id": 110,
+        "store": "AodSetupShp",
+        "store_id": 61446,
+        "byte_offset": 149,
+        "width_bytes": 4,
+        "local_guards": [
+          115161
+        ],
+        "unit": "mW",
+        "locally_required_mode": "Precision Boost Overdrive = Advanced (2) 且 PBO Limits = Manual (2)"
+      }
+    ],
+    "fabric": [
+      {
+        "surface": "ASUS Ai Tweaker",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/e17e53047d8a2c94f8ce28fd/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 600,
+        "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8",
+        "module_offset": 306528,
+        "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "form": "Ai Tweaker",
+        "prompt": "FCLK Frequency",
+        "question_id": 11623,
+        "store": "VARSTORE_OCMR_SETTINGS_NAME",
+        "store_id": 40,
+        "byte_offset": 1460,
+        "width_bytes": 4,
+        "local_guards": [],
+        "auto_encoded": 0,
+        "label_2000_MHz_encoded": 2000
+      },
+      {
+        "surface": "AMD CBS STP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/0f825e0ea74c1cb9d0ec1285/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 3214,
+        "module_sha256": "0f825e0ea74c1cb9d0ec1285f09b6061e575571888bbc0e65e2b5ae64de843a2",
+        "module_offset": 67319,
+        "formset_guid": "475DDE81-7E41-477E-89E9-7CDD94E8D0BB",
+        "form": "SMU Common Options",
+        "prompt": "Infinity Fabric Frequency and Dividers",
+        "question_id": 427,
+        "store": "AmdSetupSTP",
+        "store_id": 20480,
+        "byte_offset": 482,
+        "width_bytes": 1,
+        "local_guards": [],
+        "auto_encoded": 255,
+        "label_2000_MHz_encoded": 48
+      },
+      {
+        "surface": "AMD Overclocking STP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/5d78f44a306f903a2b52e82d/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 932,
+        "module_sha256": "5d78f44a306f903a2b52e82da94683349a7249a6ba6fb7c3f884b9bd662eb6cd",
+        "module_offset": 146968,
+        "formset_guid": "E39AC631-48ED-445E-9042-55B34F405843",
+        "form": "Infinity Fabric Frequency and Dividers",
+        "prompt": "Infinity Fabric Frequency and Dividers",
+        "question_id": 96,
+        "store": "AodSetupStp",
+        "store_id": 61443,
+        "byte_offset": 144,
+        "width_bytes": 2,
+        "local_guards": [],
+        "auto_encoded": 65535,
+        "label_2000_MHz_encoded": 2000
+      },
+      {
+        "surface": "AMD Overclocking SHP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/a66c82bb91e5f2e59b481fe9/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 1010,
+        "module_sha256": "a66c82bb91e5f2e59b481fe9b51b3bb157dd52d9c9e217777794722a82d29f75",
+        "module_offset": 114286,
+        "formset_guid": "14351D88-B72E-431E-A126-36C2F5F13A08",
+        "form": "Infinity Fabric Frequency and Dividers",
+        "prompt": "Infinity Fabric Frequency and Dividers",
+        "question_id": 105,
+        "store": "AodSetupShp",
+        "store_id": 61446,
+        "byte_offset": 144,
+        "width_bytes": 2,
+        "local_guards": [],
+        "auto_encoded": 65535,
+        "label_2000_MHz_encoded": 2000
+      }
+    ],
+    "curve_amplitudes": [
+      {
+        "surface": "ASUS Ai Tweaker",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/e17e53047d8a2c94f8ce28fd/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 3558,
+        "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8",
+        "module_offset": 324475,
+        "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "form": "Curve Optimizer",
+        "prompt": "All Core Curve Optimizer Magnitude",
+        "question_id": 299,
+        "store": "VARSTORE_OCMR_SETTINGS_NAME",
+        "store_id": 40,
+        "byte_offset": 972,
+        "width_bytes": 2,
+        "local_guards": [
+          324430
+        ],
+        "minimum": 0,
+        "maximum": 60,
+        "encoded_step": 0,
+        "mV_per_step": null
+      },
+      {
+        "surface": "AMD Overclocking STP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/5d78f44a306f903a2b52e82d/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 1217,
+        "module_sha256": "5d78f44a306f903a2b52e82da94683349a7249a6ba6fb7c3f884b9bd662eb6cd",
+        "module_offset": 148685,
+        "formset_guid": "E39AC631-48ED-445E-9042-55B34F405843",
+        "form": "Curve Optimizer",
+        "prompt": "All Core Curve Optimizer Magnitude",
+        "question_id": 113,
+        "store": "AodSetupStp",
+        "store_id": 61443,
+        "byte_offset": 174,
+        "width_bytes": 2,
+        "local_guards": [
+          148663
+        ],
+        "minimum": 0,
+        "maximum": 50,
+        "encoded_step": 0,
+        "mV_per_step": null
+      },
+      {
+        "surface": "AMD Overclocking SHP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/a66c82bb91e5f2e59b481fe9/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 1370,
+        "module_sha256": "a66c82bb91e5f2e59b481fe9b51b3bb157dd52d9c9e217777794722a82d29f75",
+        "module_offset": 116379,
+        "formset_guid": "14351D88-B72E-431E-A126-36C2F5F13A08",
+        "form": "Curve Optimizer",
+        "prompt": "All Core Curve Optimizer Magnitude",
+        "question_id": 129,
+        "store": "AodSetupShp",
+        "store_id": 61446,
+        "byte_offset": 174,
+        "width_bytes": 2,
+        "local_guards": [
+          116357
+        ],
+        "minimum": 0,
+        "maximum": 50,
+        "encoded_step": 0,
+        "mV_per_step": null
+      }
+    ],
+    "AOD_VPP": [
+      {
+        "surface": "AMD Overclocking STP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/5d78f44a306f903a2b52e82d/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 1459,
+        "module_sha256": "5d78f44a306f903a2b52e82da94683349a7249a6ba6fb7c3f884b9bd662eb6cd",
+        "module_offset": 150161,
+        "formset_guid": "E39AC631-48ED-445E-9042-55B34F405843",
+        "form": "VPP Voltage Control",
+        "prompt": "VPP Adjust",
+        "question_id": 132,
+        "store": "AodSetupStp",
+        "store_id": 61443,
+        "byte_offset": 543,
+        "width_bytes": 2,
+        "local_guards": [
+          150149
+        ],
+        "numeric_min": 1500,
+        "numeric_max": 2130,
+        "numeric_step": 10,
+        "help_range_mV": [
+          1500,
+          2135
+        ]
+      },
+      {
+        "surface": "AMD Overclocking SHP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/a66c82bb91e5f2e59b481fe9/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 2150,
+        "module_sha256": "a66c82bb91e5f2e59b481fe9b51b3bb157dd52d9c9e217777794722a82d29f75",
+        "module_offset": 121389,
+        "formset_guid": "14351D88-B72E-431E-A126-36C2F5F13A08",
+        "form": "VPP Voltage Control",
+        "prompt": "VPP Adjust",
+        "question_id": 193,
+        "store": "AodSetupShp",
+        "store_id": 61446,
+        "byte_offset": 543,
+        "width_bytes": 2,
+        "local_guards": [
+          121377
+        ],
+        "numeric_min": 1500,
+        "numeric_max": 2130,
+        "numeric_step": 10,
+        "help_range_mV": [
+          1500,
+          2135
+        ]
+      }
+    ],
+    "AOD_VDDG": [
+      {
+        "surface": "AMD Overclocking STP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/5d78f44a306f903a2b52e82d/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 1258,
+        "module_sha256": "5d78f44a306f903a2b52e82da94683349a7249a6ba6fb7c3f884b9bd662eb6cd",
+        "module_offset": 148968,
+        "formset_guid": "E39AC631-48ED-445E-9042-55B34F405843",
+        "form": "VDDG Voltage Control",
+        "prompt": "Global VDDG CCD Voltage",
+        "question_id": 115,
+        "store": "AodSetupStp",
+        "store_id": 61443,
+        "byte_offset": 465,
+        "width_bytes": 2,
+        "local_guards": [
+          148956
+        ],
+        "encoding": "Numeric 0–2047，物理单位未知"
+      },
+      {
+        "surface": "AMD Overclocking STP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/5d78f44a306f903a2b52e82d/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 1266,
+        "module_sha256": "5d78f44a306f903a2b52e82da94683349a7249a6ba6fb7c3f884b9bd662eb6cd",
+        "module_offset": 149011,
+        "formset_guid": "E39AC631-48ED-445E-9042-55B34F405843",
+        "form": "VDDG Voltage Control",
+        "prompt": "Global VDDG IOD Voltage",
+        "question_id": 116,
+        "store": "AodSetupStp",
+        "store_id": 61443,
+        "byte_offset": 467,
+        "width_bytes": 2,
+        "local_guards": [
+          148999
+        ],
+        "encoding": "Numeric 0–2047，物理单位未知"
+      },
+      {
+        "surface": "AMD Overclocking SHP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/a66c82bb91e5f2e59b481fe9/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 1747,
+        "module_sha256": "a66c82bb91e5f2e59b481fe9b51b3bb157dd52d9c9e217777794722a82d29f75",
+        "module_offset": 118578,
+        "formset_guid": "14351D88-B72E-431E-A126-36C2F5F13A08",
+        "form": "VDDG Voltage Control",
+        "prompt": "Global VDDG CCD Voltage",
+        "question_id": 176,
+        "store": "AodSetupShp",
+        "store_id": 61446,
+        "byte_offset": 465,
+        "width_bytes": 2,
+        "local_guards": [
+          118566
+        ],
+        "encoding": "OneOf 以 650–1650 mV 标注，示例 650 mV → 98，1650 mV → 248"
+      },
+      {
+        "surface": "AMD Overclocking SHP",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/a66c82bb91e5f2e59b481fe9/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 1856,
+        "module_sha256": "a66c82bb91e5f2e59b481fe9b51b3bb157dd52d9c9e217777794722a82d29f75",
+        "module_offset": 119430,
+        "formset_guid": "14351D88-B72E-431E-A126-36C2F5F13A08",
+        "form": "VDDG Voltage Control",
+        "prompt": "Global VDDG IOD Voltage",
+        "question_id": 177,
+        "store": "AodSetupShp",
+        "store_id": 61446,
+        "byte_offset": 467,
+        "width_bytes": 2,
+        "local_guards": [
+          119418
+        ],
+        "encoding": "OneOf 以 650–1650 mV 标注，示例 650 mV → 98，1650 mV → 248"
+      }
+    ],
+    "AMD_CBS_menu_selection": {
+      "detector_qid": 1346,
+      "STP_value": 1,
+      "SHP_value": 2,
+      "STP_ref": {
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/e17e53047d8a2c94f8ce28fd/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 7026,
+        "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8"
+      },
+      "SHP_ref": {
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/e17e53047d8a2c94f8ce28fd/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 7032,
+        "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8"
+      },
+      "evidence_scope": "Advanced 菜单的外部 FormSet Ref 受 SuppressIf 控制。此处尚未观察到具体 CPU 的实际选择。"
+    },
+    "ASUS_VSOC_settings_and_monitor": [
+      {
+        "surface": "ASUS Ai Tweaker",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/e17e53047d8a2c94f8ce28fd/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 770,
+        "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8",
+        "module_offset": 307829,
+        "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "form": "Ai Tweaker",
+        "prompt": "CPU VSOC Voltage",
+        "question_id": 48,
+        "store": "VARSTORE_OCMR_SETTINGS_NAME",
+        "store_id": 40,
+        "byte_offset": 243,
+        "width_bytes": 2,
+        "local_guards": []
+      },
+      {
+        "surface": "ASUS Ai Tweaker",
+        "source": "work/asus-pro-ws-wrx90e-sage-se/ifr/79bc86dfae16f33b-remnsokd/e17e53047d8a2c94f8ce28fd/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 12269,
+        "module_sha256": "e17e53047d8a2c94f8ce28fd80df1c20fe0b10e50a654b4edb1801dca1661bc8",
+        "module_offset": 378482,
+        "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "form": "Voltage Monitor",
+        "prompt": "CPU VSOC Voltage",
+        "question_id": 10093,
+        "store": "AsusHwmSetupOneof",
+        "store_id": 6,
+        "byte_offset": 47,
+        "width_bytes": 1,
+        "local_guards": [
+          378466,
+          378474
+        ],
+        "meaning": "Voltage Monitor 只选择 Ignore/Monitor/N/A。此条只用于区别同名菜单。"
+      }
+    ],
+    "last_writer": null
+  },
+  "dynamic_AOD_labels": {
+    "guid": "0F0B1735-87A0-4193-B266-538C38AF48CE",
+    "extension": 0,
+    "opcode_bytes": 21,
+    "uint16le_byte_offset": 19,
+    "physical_occurrences": 64,
+    "pairs_per_registered_form_image": 8,
+    "local_context": [
+      {
+        "form": "CPU Core Count Control",
+        "form_id": "0x010D",
+        "local_condition": "表内无条件",
+        "rendered_labels": [
+          "0x0CEF",
+          "0x0CF0"
+        ],
+        "raw_u16le_labels": [
+          "0x210B",
+          "0x210C"
+        ],
+        "stp_lines": [
+          152,
+          153
+        ],
+        "shp_lines": [
+          152,
+          153
+        ]
+      },
+      {
+        "form": "DDR Timing Configuration",
+        "form_id": "0x0113",
+        "local_condition": "表内无条件",
+        "rendered_labels": [
+          "0x0D07",
+          "0x0D08"
+        ],
+        "raw_u16le_labels": [
+          "0x2123",
+          "0x2124"
+        ],
+        "stp_lines": [
+          190,
+          191
+        ],
+        "shp_lines": [
+          190,
+          191
+        ]
+      },
+      {
+        "form": "Curve Optimizer",
+        "form_id": "0x011A",
+        "local_condition": "分核。STP Q0x62=2 且 Q0x6F=2，SHP Q0x6C=2 且 Q0x7F=2。",
+        "rendered_labels": [
+          "0x0D01",
+          "0x0D02"
+        ],
+        "raw_u16le_labels": [
+          "0x211D",
+          "0x211E"
+        ],
+        "stp_lines": [
+          1228,
+          1229
+        ],
+        "shp_lines": [
+          1381,
+          1382
+        ]
+      },
+      {
+        "form": "Curve Optimizer",
+        "form_id": "0x011A",
+        "local_condition": "分 CCD。STP Q0x62=2 且 Q0x6F=3，SHP Q0x6C=2 且 Q0x7F=3。",
+        "rendered_labels": [
+          "0x0D0B",
+          "0x0D0C"
+        ],
+        "raw_u16le_labels": [
+          "0x2127",
+          "0x2128"
+        ],
+        "stp_lines": [
+          1238,
+          1239
+        ],
+        "shp_lines": [
+          1391,
+          1392
+        ]
+      },
+      {
+        "form": "VDDG Voltage Control",
+        "form_id": "0x0105",
+        "local_condition": "表题后的无条件标签位于模式选择器之前。",
+        "rendered_labels": [
+          "0x0D09",
+          "0x0D0A"
+        ],
+        "raw_u16le_labels": [
+          "0x2125",
+          "0x2126"
+        ],
+        "stp_lines": [
+          1247,
+          1248
+        ],
+        "shp_lines": [
+          1736,
+          1737
+        ]
+      },
+      {
+        "form": "VDDG Voltage Control",
+        "form_id": "0x0105",
+        "local_condition": "分 CCD。STP Q0x72=2 或 SHP Q0xAF=2，各自应用于对应表。",
+        "rendered_labels": [
+          "0x0D05",
+          "0x0D06"
+        ],
+        "raw_u16le_labels": [
+          "0x2121",
+          "0x2122"
+        ],
+        "stp_lines": [
+          1274,
+          1275
+        ],
+        "shp_lines": [
+          1965,
+          1966
+        ]
+      },
+      {
+        "form": "VDDIO Voltage Control",
+        "form_id": "0x012B",
+        "local_condition": "STP Q0x80=2 或 SHP Q0xBD=2，各自应用于对应表。",
+        "rendered_labels": [
+          "0x0D03",
+          "0x0D04"
+        ],
+        "raw_u16le_labels": [
+          "0x211F",
+          "0x2120"
+        ],
+        "stp_lines": [
+          1436,
+          1437
+        ],
+        "shp_lines": [
+          2127,
+          2128
+        ]
+      },
+      {
+        "form": "NPS Mode",
+        "form_id": "0x012E",
+        "local_condition": "Q0x101A != 0 时 GrayOutIf 成立。",
+        "rendered_labels": [
+          "0x0D0D",
+          "0x0D0E"
+        ],
+        "raw_u16le_labels": [
+          "0x2129",
+          "0x212A"
+        ],
+        "stp_lines": [
+          1473,
+          1474
+        ],
+        "shp_lines": [
+          2164,
+          2165
+        ]
+      }
+    ],
+    "raw_module_receipt": {
+      "path": "work/asus-pro-ws-wrx90e-sage-se/reports/R01.json",
+      "sha256": "3b6be67f8138ac71b86f8badb8ef929ba315773b28f614f9bf6729ff846c2524"
+    },
+    "expected_runtime_qid": null,
+    "expected_runtime_selector": null
+  },
+  "coverage_gaps": {
+    "unconfirmed": [
+      "DRAM Command Rate / Cmd2T",
+      "独立固定 SoC MHz 数值",
+      "独立 CPU Current Capability 百分比",
+      "VRM OCP/OTP 触发值",
+      "ASUS 回调输入物理换算",
+      "是否加载 AOD 分支与各动态子项"
+    ],
+    "platform_specific_intel_controls": [
+      "Intel SVID / IA AC/DC Loadline",
+      "VCCIN / FIVR",
+      "Intel Ring / Mesh",
+      "VCCSA / VDD2 / TX VDDQ"
+    ]
+  }
+}

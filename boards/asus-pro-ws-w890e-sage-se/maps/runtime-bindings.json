@@ -1,0 +1,593 @@
+{
+  "schema_version": 1,
+  "agent_id": "asus-pro-ws-w890e-sage-se-S11",
+  "board_slug": "asus-pro-ws-w890e-sage-se",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "status": "STATIC_CODE_BINDING_VERIFIED",
+  "module_sha256": "9171bea2ca25c3cf6882f75ebdf05d1af3ebf1d98285ff865e9a2cb685ef827d",
+  "ffs_guid": "F44363D2-E07D-4D2C-ACAC-DD73C43F6E25",
+  "module_source": "work/asus-pro-ws-w890e-sage-se/unpacked/w.cap.dump/0 Intel image/4 BIOS region/2 4F1C52D3-D824-4D2A-A2F0-EC40C23C5916/0 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792/0 EE4E5898-3914-4259-9D6E-DC7BD79403CF/1 Volume image section/0 5C60F367-A505-419A-859E-2A4FF6CA6FE5/29 F44363D2-E07D-4D2C-ACAC-DD73C43F6E25/2 PE32 image section/body.bin",
+  "language": "en-US",
+  "source": "work/asus-pro-ws-w890e-sage-se/ifr/c7b12934cd0904a9-9mskmcy9/9171bea2ca25c3cf6882f75e/body.bin.0.0.en-US.uefi.ifr.txt",
+  "source_sha256": "fd992665860cf16ba41f0468e60b859a4fdb032af1fc5b4f8345cf9a0906abe6",
+  "package_list_guid": "F44363D2-E07D-4D2C-ACAC-DD73C43F6E25",
+  "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6",
+  "packages": [
+    {
+      "kind": "form",
+      "module_offset": 31988,
+      "length": 4078,
+      "sha256": "cf6c9ac22d42e1bc7ad5d1771fab8c6a768367490a6a92e7a4d72694484565c4"
+    },
+    {
+      "kind": "string",
+      "module_offset": 7172,
+      "length": 24592,
+      "sha256": "287dff4d1e89147fc76194b00aaa125aa3685f76728d272cb6f74c96f45e2e47"
+    }
+  ],
+  "code_evidence": [
+    {
+      "module_offset": 1243,
+      "opcode": "4c8d05ae950000",
+      "meaning": "HII Database 接口缓存地址"
+    },
+    {
+      "module_offset": 1252,
+      "opcode": "488d0d8d7f0000",
+      "meaning": "HII Database 协议 GUID"
+    },
+    {
+      "module_offset": 1442,
+      "opcode": "33db",
+      "meaning": "清零 EBX"
+    },
+    {
+      "module_offset": 1523,
+      "opcode": "4c8d0df67e0000",
+      "meaning": "R9 ← Form 的长度前缀"
+    },
+    {
+      "module_offset": 1530,
+      "opcode": "4c8d05ff1d0000",
+      "meaning": "R8 ← en-US 字符串的长度前缀"
+    },
+    {
+      "module_offset": 1537,
+      "opcode": "48895c2420",
+      "meaning": "设置变参终止项"
+    },
+    {
+      "module_offset": 1542,
+      "opcode": "488d0dab7e0000",
+      "meaning": "RCX ← 包列表 GUID"
+    },
+    {
+      "module_offset": 1549,
+      "opcode": "e8a2020000",
+      "meaning": "调用组包函数"
+    },
+    {
+      "module_offset": 2228,
+      "opcode": "4c8bdc",
+      "meaning": "组包函数入口"
+    },
+    {
+      "module_offset": 2369,
+      "opcode": "488d5704",
+      "meaning": "源地址跳过四字节前缀"
+    },
+    {
+      "module_offset": 2373,
+      "opcode": "83ed04",
+      "meaning": "从源长度扣除前缀"
+    },
+    {
+      "module_offset": 2389,
+      "opcode": "e8a6faffff",
+      "meaning": "复制有效包"
+    },
+    {
+      "module_offset": 2409,
+      "opcode": "488d15608c0000",
+      "meaning": "引用 HII 包列表 END"
+    },
+    {
+      "module_offset": 2428,
+      "opcode": "e87ffaffff",
+      "meaning": "复制 END"
+    },
+    {
+      "module_offset": 2433,
+      "opcode": "488b0508910000",
+      "meaning": "读取已定位的 HII Database 接口"
+    },
+    {
+      "module_offset": 2454,
+      "opcode": "ff10",
+      "meaning": "调用 HII Database 的第 0 个槽位"
+    }
+  ],
+  "records": [
+    {
+      "prompt": "Training Messages",
+      "kind": "OneOf",
+      "module_offset": 33126,
+      "line": 128,
+      "opcode": "05918600870012000500ea001010000800",
+      "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6",
+      "form_title": "FSP MEM UPD Settings",
+      "form_id": 4,
+      "question_id": 18,
+      "prompt_token": 134,
+      "store_id": 5,
+      "selector_raw": 234,
+      "width_bytes": 1,
+      "question_flags": 16,
+      "callback_flag": false,
+      "limits": [
+        0,
+        8,
+        0
+      ],
+      "options": [
+        {
+          "line": 129,
+          "prompt": "Disabled",
+          "value": 0,
+          "flags": 0,
+          "gates": [
+            126
+          ],
+          "opcode": "09070e00000000"
+        },
+        {
+          "line": 130,
+          "prompt": "Enabled",
+          "value": 8,
+          "flags": 0,
+          "gates": [
+            126
+          ],
+          "opcode": "09070d00000008"
+        }
+      ],
+      "defaults": [],
+      "source": "work/asus-pro-ws-w890e-sage-se/ifr/c7b12934cd0904a9-9mskmcy9/9171bea2ca25c3cf6882f75e/body.bin.0.0.en-US.uefi.ifr.txt",
+      "module_sha256": "9171bea2ca25c3cf6882f75ebdf05d1af3ebf1d98285ff865e9a2cb685ef827d",
+      "store": {
+        "kind": "VarStoreEfi",
+        "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "size": 891,
+        "sid": 5,
+        "name": "Setup",
+        "attrs": 7,
+        "line": 9,
+        "module_offset": 32222,
+        "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6"
+      },
+      "byte_offset": 234,
+      "conditions": [
+        {
+          "kind": "SuppressIf",
+          "line": 126,
+          "module_offset": 33122,
+          "first_line": 127,
+          "last_line": 127,
+          "predicate_hex": "4602"
+        }
+      ],
+      "local_ref": [
+        {
+          "line": 14,
+          "module_offset": 32373,
+          "source_form": 1,
+          "target": 4,
+          "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6",
+          "prompt": "FSP MEM UPD Settings",
+          "gates": [],
+          "raw": "0f0f0700080002000000ffff000400"
+        }
+      ],
+      "matching_stddefaults_raw": null,
+      "hardware": "UNVERIFIED_ON_HW"
+    },
+    {
+      "prompt": "Memory I/O Health Check",
+      "kind": "OneOf",
+      "module_offset": 34090,
+      "line": 251,
+      "opcode": "0591e500e6002f00060005001010000200",
+      "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6",
+      "form_title": "Memory I/O Health Check",
+      "form_id": 8,
+      "question_id": 47,
+      "prompt_token": 229,
+      "store_id": 6,
+      "selector_raw": 5,
+      "width_bytes": 1,
+      "question_flags": 16,
+      "callback_flag": false,
+      "limits": [
+        0,
+        2,
+        0
+      ],
+      "options": [
+        {
+          "line": 252,
+          "prompt": "Auto",
+          "value": 0,
+          "flags": 0,
+          "gates": [
+            249
+          ],
+          "opcode": "09070f00000000"
+        },
+        {
+          "line": 253,
+          "prompt": "Manual",
+          "value": 1,
+          "flags": 0,
+          "gates": [
+            249
+          ],
+          "opcode": "09071000000001"
+        },
+        {
+          "line": 254,
+          "prompt": "Disabled",
+          "value": 2,
+          "flags": 0,
+          "gates": [
+            249
+          ],
+          "opcode": "09070e00000002"
+        }
+      ],
+      "defaults": [],
+      "source": "work/asus-pro-ws-w890e-sage-se/ifr/c7b12934cd0904a9-9mskmcy9/9171bea2ca25c3cf6882f75e/body.bin.0.0.en-US.uefi.ifr.txt",
+      "module_sha256": "9171bea2ca25c3cf6882f75ebdf05d1af3ebf1d98285ff865e9a2cb685ef827d",
+      "store": {
+        "kind": "VarStoreEfi",
+        "guid": "ACD56900-DEFC-4127-DE12-32A0D269462F",
+        "size": 154,
+        "sid": 6,
+        "name": "MemBootHealthConfig",
+        "attrs": 7,
+        "line": 10,
+        "module_offset": 32254,
+        "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6"
+      },
+      "byte_offset": 5,
+      "conditions": [
+        {
+          "kind": "SuppressIf",
+          "line": 249,
+          "module_offset": 34082,
+          "first_line": 250,
+          "last_line": 250,
+          "predicate_hex": "12066b000000"
+        }
+      ],
+      "local_ref": [
+        {
+          "line": 228,
+          "module_offset": 33908,
+          "source_form": 4,
+          "target": 8,
+          "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6",
+          "prompt": "Memory I/O Health Check",
+          "gates": [],
+          "raw": "0f0f2301240129000000ffff000800"
+        }
+      ],
+      "matching_stddefaults_raw": "00",
+      "hardware": "UNVERIFIED_ON_HW"
+    },
+    {
+      "prompt": "Reboot On Critical Failure",
+      "kind": "OneOf",
+      "module_offset": 34191,
+      "line": 268,
+      "opcode": "0591fd00fe003100060007001010000100",
+      "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6",
+      "form_title": "Memory I/O Health Check",
+      "form_id": 8,
+      "question_id": 49,
+      "prompt_token": 253,
+      "store_id": 6,
+      "selector_raw": 7,
+      "width_bytes": 1,
+      "question_flags": 16,
+      "callback_flag": false,
+      "limits": [
+        0,
+        1,
+        0
+      ],
+      "options": [
+        {
+          "line": 269,
+          "prompt": "Disabled",
+          "value": 0,
+          "flags": 0,
+          "gates": [
+            249,
+            263
+          ],
+          "opcode": "09070e00000000"
+        },
+        {
+          "line": 270,
+          "prompt": "Enabled",
+          "value": 1,
+          "flags": 0,
+          "gates": [
+            249,
+            263
+          ],
+          "opcode": "09070d00000001"
+        }
+      ],
+      "defaults": [],
+      "source": "work/asus-pro-ws-w890e-sage-se/ifr/c7b12934cd0904a9-9mskmcy9/9171bea2ca25c3cf6882f75e/body.bin.0.0.en-US.uefi.ifr.txt",
+      "module_sha256": "9171bea2ca25c3cf6882f75ebdf05d1af3ebf1d98285ff865e9a2cb685ef827d",
+      "store": {
+        "kind": "VarStoreEfi",
+        "guid": "ACD56900-DEFC-4127-DE12-32A0D269462F",
+        "size": 154,
+        "sid": 6,
+        "name": "MemBootHealthConfig",
+        "attrs": 7,
+        "line": 10,
+        "module_offset": 32254,
+        "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6"
+      },
+      "byte_offset": 7,
+      "conditions": [
+        {
+          "kind": "SuppressIf",
+          "line": 249,
+          "module_offset": 34082,
+          "first_line": 250,
+          "last_line": 250,
+          "predicate_hex": "12066b000000"
+        },
+        {
+          "kind": "SuppressIf",
+          "line": 263,
+          "module_offset": 34173,
+          "first_line": 264,
+          "last_line": 267,
+          "predicate_hex": "12862f00000012062f00020016022902"
+        }
+      ],
+      "local_ref": [
+        {
+          "line": 228,
+          "module_offset": 33908,
+          "source_form": 4,
+          "target": 8,
+          "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6",
+          "prompt": "Memory I/O Health Check",
+          "gates": [],
+          "raw": "0f0f2301240129000000ffff000800"
+        }
+      ],
+      "matching_stddefaults_raw": "01",
+      "hardware": "UNVERIFIED_ON_HW"
+    },
+    {
+      "prompt": "Memory I/O Health Check Critical Retries",
+      "kind": "Numeric",
+      "module_offset": 34232,
+      "line": 274,
+      "opcode": "0791e900ea003200060008001010000701",
+      "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6",
+      "form_title": "Memory I/O Health Check",
+      "form_id": 8,
+      "question_id": 50,
+      "prompt_token": 233,
+      "store_id": 6,
+      "selector_raw": 8,
+      "width_bytes": 1,
+      "question_flags": 16,
+      "callback_flag": false,
+      "limits": [
+        0,
+        7,
+        1
+      ],
+      "options": [],
+      "defaults": [],
+      "source": "work/asus-pro-ws-w890e-sage-se/ifr/c7b12934cd0904a9-9mskmcy9/9171bea2ca25c3cf6882f75e/body.bin.0.0.en-US.uefi.ifr.txt",
+      "module_sha256": "9171bea2ca25c3cf6882f75ebdf05d1af3ebf1d98285ff865e9a2cb685ef827d",
+      "store": {
+        "kind": "VarStoreEfi",
+        "guid": "ACD56900-DEFC-4127-DE12-32A0D269462F",
+        "size": 154,
+        "sid": 6,
+        "name": "MemBootHealthConfig",
+        "attrs": 7,
+        "line": 10,
+        "module_offset": 32254,
+        "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6"
+      },
+      "byte_offset": 8,
+      "conditions": [
+        {
+          "kind": "SuppressIf",
+          "line": 249,
+          "module_offset": 34082,
+          "first_line": 250,
+          "last_line": 250,
+          "predicate_hex": "12066b000000"
+        },
+        {
+          "kind": "SuppressIf",
+          "line": 263,
+          "module_offset": 34173,
+          "first_line": 264,
+          "last_line": 267,
+          "predicate_hex": "12862f00000012062f00020016022902"
+        },
+        {
+          "kind": "SuppressIf",
+          "line": 272,
+          "module_offset": 34224,
+          "first_line": 273,
+          "last_line": 273,
+          "predicate_hex": "120631000000"
+        }
+      ],
+      "local_ref": [
+        {
+          "line": 228,
+          "module_offset": 33908,
+          "source_form": 4,
+          "target": 8,
+          "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6",
+          "prompt": "Memory I/O Health Check",
+          "gates": [],
+          "raw": "0f0f2301240129000000ffff000800"
+        }
+      ],
+      "matching_stddefaults_raw": "01",
+      "hardware": "UNVERIFIED_ON_HW"
+    },
+    {
+      "prompt": "Gen5 Link Degradation",
+      "kind": "OneOf",
+      "module_offset": 35833,
+      "line": 486,
+      "opcode": "0591300131016700050070011010000100",
+      "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6",
+      "form_title": "FSP PCIE UPD Settings",
+      "form_id": 6,
+      "question_id": 103,
+      "prompt_token": 304,
+      "store_id": 5,
+      "selector_raw": 368,
+      "width_bytes": 1,
+      "question_flags": 16,
+      "callback_flag": false,
+      "limits": [
+        0,
+        1,
+        0
+      ],
+      "options": [
+        {
+          "line": 487,
+          "prompt": "Disabled",
+          "value": 0,
+          "flags": 0,
+          "gates": [],
+          "opcode": "09070e00000000"
+        },
+        {
+          "line": 488,
+          "prompt": "Enabled",
+          "value": 1,
+          "flags": 0,
+          "gates": [],
+          "opcode": "09070d00000001"
+        }
+      ],
+      "defaults": [],
+      "source": "work/asus-pro-ws-w890e-sage-se/ifr/c7b12934cd0904a9-9mskmcy9/9171bea2ca25c3cf6882f75e/body.bin.0.0.en-US.uefi.ifr.txt",
+      "module_sha256": "9171bea2ca25c3cf6882f75ebdf05d1af3ebf1d98285ff865e9a2cb685ef827d",
+      "store": {
+        "kind": "VarStoreEfi",
+        "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "size": 891,
+        "sid": 5,
+        "name": "Setup",
+        "attrs": 7,
+        "line": 9,
+        "module_offset": 32222,
+        "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6"
+      },
+      "byte_offset": 368,
+      "conditions": [],
+      "local_ref": [
+        {
+          "line": 20,
+          "module_offset": 32406,
+          "source_form": 1,
+          "target": 6,
+          "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6",
+          "prompt": "FSP PCIE UPD Settings",
+          "gates": [
+            15
+          ],
+          "raw": "0f0f0b000c0003000000ffff000600"
+        }
+      ],
+      "matching_stddefaults_raw": null,
+      "hardware": "UNVERIFIED_ON_HW"
+    }
+  ],
+  "corrected_recovery_form": {
+    "module_sha256": "99df645569cef730b0a9d9ab722bb8015432ff462e4147a872f2689125a4b5b1",
+    "ffs_guid": "70E1A818-0BE1-4449-BFD4-9EF68C7F02A8",
+    "list_module_offset": 48224,
+    "list_length": 3747,
+    "list_guid": "70E1A818-0BE1-4449-BFD4-9EF68C7F02A8",
+    "form_pkg": {
+      "kind": "form",
+      "module_offset": 48244,
+      "length": 482,
+      "sha256": "bfd23819984c3b264deb907650441b4e970e6ce64c8dba9cc7329fbafb9f2bed"
+    },
+    "en_us_pkg": {
+      "kind": "string",
+      "module_offset": 48726,
+      "length": 2375,
+      "sha256": "153edaef0dc27775958895a61387fcf2a061ee01aa7150bf3be66624f8748e88"
+    },
+    "separate_string_offset": 40116,
+    "source": "work/asus-pro-ws-w890e-sage-se/ifr/c7b12934cd0904a9-9mskmcy9/99df645569cef730b0a9d9ab/body.bin.0.1.en-US.uefi.ifr.txt",
+    "source_sha256": "4a9edb9ff9436b1fcb130c227972ff94e5d679965c0078ef7d7f068b9908fe53",
+    "formset_title": "Recovery",
+    "form_1_title": "Flashing...",
+    "store": {
+      "kind": "VarStore",
+      "guid": "80E1202E-2697-4264-9CC9-80762C3E5863",
+      "size": 7,
+      "sid": 1,
+      "name": "Setup",
+      "attrs": null,
+      "line": 7,
+      "module_offset": 48341,
+      "formset_guid": "80E1202E-2697-4264-9CC9-80762C3E5863"
+    }
+  },
+  "evidence": [
+    {
+      "path": "work/asus-pro-ws-w890e-sage-se/reports/R01.json",
+      "sha256": "b338a04a1412f0d4d99d321b086a43452ebc08a811cfeb932b5c40257f529515"
+    },
+    {
+      "path": "work/asus-pro-ws-w890e-sage-se/reports/S10_dxe_behavior.json",
+      "sha256": "5a4dee727e9d62e31e4ca9cdd22bb755a82fc278bd6c44405d5286350dd31051"
+    },
+    {
+      "path": "work/asus-pro-ws-w890e-sage-se/reports/R01_evidence/trace.json",
+      "sha256": "6487ea4e476d2ffa9c333a7d2e2f66c599f526f2e92fdf5e79760fc06f062f35",
+      "replayed": {
+        "hashed_package_or_list_ranges": 12,
+        "ifr_opcodes": 60,
+        "resolved_instruction_targets": 25,
+        "native_code_blocks": 25,
+        "reconstructed_new_package_list_inputs": 2
+      }
+    }
+  ],
+  "limitations": [
+    "该模块静态代码将两个 HII 包交给 HII Database，未在实体板观察到注册、可见性或回调执行。",
+    "FSP 声明 Setup 长 891 字节，三份工厂模板里有同名 459 字节记录。对这类字段，matching_stddefaults_raw 保留 null。",
+    "本补录的 Gen5 Link Degradation 是链路降级控制，只在自己的 FormSet 内解释，与槽位拆分或速率菜单分开。"
+  ]
+}

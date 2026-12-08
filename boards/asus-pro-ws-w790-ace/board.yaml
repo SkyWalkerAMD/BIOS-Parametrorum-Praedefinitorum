@@ -1,0 +1,806 @@
+{
+  "board_slug": "asus-pro-ws-w790-ace",
+  "model": "Pro WS W790-ACE",
+  "prefix": "ASUS-W790-ACE",
+  "chipset": "Intel W790",
+  "socket": "LGA4677",
+  "support_url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790-ace/helpdesk_bios?model2Name=Pro-WS-W790-ACE",
+  "baseline": {
+    "version": "2003",
+    "date": "2026-08-12",
+    "is_beta": false,
+    "download_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-W790-ACE-ASUS-2003.zip?model=Pro%20WS%20W790-ACE",
+    "zip_path": "bios_raw/asus-pro-ws-w790-ace/Pro-WS-W790-ACE-ASUS-2003.zip",
+    "cap_path": "bios_raw/asus-pro-ws-w790-ace/Pro-WS-W790-ACE-ASUS-2003.CAP",
+    "zip_sha256": "4ca36875d8c37310fe4e6eaddfd59e2433d3c2dbaf1d9551d3ade59f4a1ee47d",
+    "cap_sha256": "e9798691e66903f9106b04f2ac1d7da329776442cbc703571a4200f4a3ab9c8c",
+    "vendor_sha256": "4ca36875d8c37310fe4e6eaddfd59e2433d3c2dbaf1d9551d3ade59f4a1ee47d",
+    "vendor_sha256_object": "zip"
+  },
+  "flashback_name": "PWW790A.CAP",
+  "automatic_flashback_rename_allowed": true,
+  "flashback_conflict": null,
+  "channels": {
+    "ASUS_EzFlash": {
+      "oem_documented": true,
+      "scope": "Stock, exact-model capsule from ASUS via UEFI Setup.",
+      "sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790-ACE/E22143_Pro_WS_W790-ACE_UM_V3_WEB.pdf?model=Pro+WS+W790-ACE#page=65"
+      ],
+      "stock_2003_hardware_acceptance": null,
+      "modified_capsule_acceptance": null,
+      "role_zh": "按板型使用原厂 CAP 的 UEFI 常规更新。"
+    },
+    "USB_BIOS_FlashBack": {
+      "oem_documented": true,
+      "scope": "Dedicated rear port and button. Stock CAP short name verified by S01.",
+      "short_name": "PWW790A.CAP",
+      "sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790-ACE/E22143_Pro_WS_W790-ACE_UM_V3_WEB.pdf?model=Pro+WS+W790-ACE#page=55",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790-ace/helpdesk_bios?model2Name=Pro-WS-W790-ACE"
+      ],
+      "stock_2003_hardware_acceptance": null,
+      "modified_capsule_acceptance": null,
+      "role_zh": "通过本板指定后置 USB 端口和按钮处理原厂 CAP，介质用名 PWW790A.CAP。"
+    },
+    "ASUS_CrashFree_BIOS_3": {
+      "oem_documented": true,
+      "scope": "Firmware recovery utility; availability depends on recovery code running.",
+      "sources": [
+        "https://www.asus.com/us/motherboards-components/motherboards/workstation/pro-ws-w790-ace/techspec/",
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790-ACE/E22143_Pro_WS_W790-ACE_UM_V3_WEB.pdf?model=Pro+WS+W790-ACE#page=66"
+      ],
+      "stock_2003_hardware_acceptance": null,
+      "modified_capsule_acceptance": null,
+      "role_zh": "恢复代码可运行时的原厂 USB 恢复入口。"
+    },
+    "BMC_IPMI": {
+      "oem_documented": true,
+      "conditional": true,
+      "board_has_onboard_BMC_as_standard": false,
+      "requires": [
+        "ASUS optional IPMI Expansion Card",
+        "ASUS special IPMI-enabled BIOS",
+        "BMC and TPM/SPI header connections for remote BIOS forced update"
+      ],
+      "oem_model_matrix": {
+        "monitoring": true,
+        "remote_BIOS_forced_update": true
+      },
+      "oem_rollback_notice": "The compatibility list warns that reverting from the special BIOS to the formal release is unavailable.",
+      "stock_2003_is_special_ipmi_bios": null,
+      "card_installed_on_target": null,
+      "scope": "ASUS lists the W790-ACE in the card matrix. The 1202 notes mention OOB for that historical ME update. The stock 2003 record establishes neither card presence nor special-firmware status.",
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790-ace/",
+        "https://dlcdnets.asus.com/pub/ASUS/mb/Add-on_card/IPMI_EXPANSION_CARD/Compatible_Model_List.pdf?model=ipmi+expansion+card#page=1",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790-ace/helpdesk_bios?model2Name=Pro-WS-W790-ACE"
+      ],
+      "stock_2003_hardware_acceptance": null,
+      "modified_capsule_acceptance": null,
+      "realtime_monitoring_requires_bmc_header": true,
+      "monitoring_without_bmc_header": "仅记录启动时的一次性信息。",
+      "special_to_formal_rollback_supported": false,
+      "remote_update_requires_headers": [
+        "BMC",
+        "TPM/SPI"
+      ],
+      "role_zh": "选配 IPMI 扩展卡与华硕特殊 BIOS 配套使用。实时监控需要接 BMC 针座，带外远程更新还需要接 TPM/SPI。兼容表明确特殊版不能回刷正式版。公开 2003 是否属于特殊版留空。"
+    },
+    "AMI_AFU": {
+      "oem_documented": null,
+      "scope": "Model-specific OEM approval and an applicable signed package were not established in the cited board documentation.",
+      "sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790-ACE/E22143_Pro_WS_W790-ACE_UM_V3_WEB.pdf?model=Pro+WS+W790-ACE#page=65",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790-ace/helpdesk_bios?model2Name=Pro-WS-W790-ACE"
+      ],
+      "stock_2003_hardware_acceptance": null,
+      "modified_capsule_acceptance": null,
+      "role_zh": "本型号官方终端用户更新授权及配套包待证。"
+    },
+    "Intel_FPT": {
+      "oem_documented": null,
+      "scope": "The image has a descriptor; the live Intel flash controller locks and a supported end-user FPT update for this board are unverified.",
+      "sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790-ACE/E22143_Pro_WS_W790-ACE_UM_V3_WEB.pdf?model=Pro+WS+W790-ACE#page=65",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790-ace/helpdesk_bios?model2Name=Pro-WS-W790-ACE"
+      ],
+      "stock_2003_hardware_acceptance": null,
+      "modified_capsule_acceptance": null,
+      "role_zh": "本型号官方终端用户更新授权及实际控制器锁状态待证。"
+    },
+    "external_programmer": {
+      "oem_documented": null,
+      "scope": "The board manual refers failed recovery to ASUS service. Chip access, board-specific SPI contents and service procedures are unverified.",
+      "sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790-ACE/E22143_Pro_WS_W790-ACE_UM_V3_WEB.pdf?model=Pro+WS+W790-ACE#page=55"
+      ],
+      "stock_2003_hardware_acceptance": null,
+      "modified_capsule_acceptance": null,
+      "role_zh": "超出本册列明的常规更新渠道，恢复失败按华硕服务流程处理。"
+    }
+  },
+  "security_summary": [
+    "原厂 CAP 含 4,096 字节 AMI 头和 64 MiB SPI 映像。使用两把嵌入公钥离线验证，两条 RSA-2048-PSS/SHA-256 签名均成立。主签名覆盖依布局表原顺序拼接的 10 段载荷（12,709,839 字节）和含结束记录的 552 字节布局表。第二条签名覆盖首个证书记录（CAP 半开区间 [0x20, 0x248)）。独立 OEM 信任根、密钥归属及实际更新通道接受性待证。",
+    "描述符分配 FD、BIOS、CSME 和 FLREG9。FLREG9 寄存器在 CAP 0x1064，值为 0x2FFF0693，对应 SPI 半开区间 [0x693000, 0x3000000)。CAP 0x2C61000 的 FFS 中保存 LZMA 压缩的 Intel FPT，其中包含 19 项，FTPR 版本为 16.11.25.2028。板上使用方与更新顺序待证。",
+    "复位向量引用的 FIT 包含表头和两项微码记录。此表内未见 ACM、KM 或 BPM。目标 CPU 的 Boot Guard 熔丝、已验证启动与实测 IBB 范围待证。BIOS Guard 的门控问题可定位到 IFR，实板执行状态待测。",
+    "常规原厂更新可查手册的 EzFlash 和 USB BIOS FlashBack 章节，CrashFree BIOS 3 的使用依赖恢复代码。选配 IPMI 扩展卡需特殊 BIOS。带外更新需接 BMC 和 TPM/SPI，华硕声明特殊版不能回刷正式版。"
+  ],
+  "evidence": [
+    {
+      "kind": "oem_baseline",
+      "url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790-ace/helpdesk_bios?model2Name=Pro-WS-W790-ACE",
+      "version": "2003",
+      "zip_sha256": "4ca36875d8c37310fe4e6eaddfd59e2433d3c2dbaf1d9551d3ade59f4a1ee47d",
+      "cap_sha256": "e9798691e66903f9106b04f2ac1d7da329776442cbc703571a4200f4a3ab9c8c"
+    },
+    {
+      "kind": "stock_update_manual",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790-ACE/E22143_Pro_WS_W790-ACE_UM_V3_WEB.pdf?model=Pro+WS+W790-ACE#page=55",
+      "locations": "PDF 第 27、55、65、66 页分别列出选配卡、FlashBack、EzFlash、CrashFree。"
+    },
+    {
+      "kind": "ipmi_model_and_notes",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/Add-on_card/IPMI_EXPANSION_CARD/Compatible_Model_List.pdf?model=ipmi+expansion+card#page=1",
+      "locations": "第 1 页 W790-ACE 行，脚注 1–3。"
+    },
+    {
+      "kind": "descriptor_and_flreg9",
+      "source": "bios_raw/asus-pro-ws-w790-ace/Pro-WS-W790-ACE-ASUS-2003.CAP",
+      "offset_basis": "CAP 文件头为零。",
+      "offsets": [
+        "0x1064",
+        "0x2C61000",
+        "0x2C61030"
+      ],
+      "expanded_sha256": "72e4646c80cc1c22e71e4f43f9cf356eb397f8956080edf6ce28b08255c7dd7e"
+    },
+    {
+      "kind": "uefiextract_default_records",
+      "source": "work/asus-pro-ws-w790-ace/unpacked/Pro-WS-W790-ACE-ASUS-2003.CAP.report.txt",
+      "lines": [
+        94,
+        318,
+        323,
+        325,
+        1759,
+        1761,
+        2742,
+        2744
+      ]
+    },
+    {
+      "kind": "independent_static_replay",
+      "source": "work/asus-pro-ws-w790-ace/reports/S11_evidence/review.py",
+      "sha256": "b7946af4f49fe17b5fa38afeb96c4c59f638a44275ac126a9704f2d87c947aea"
+    },
+    {
+      "path": "work/asus-pro-ws-w790-ace/reports/R01.json",
+      "sha256": "e531fd21867446bf75003f704d73f586466b596c31fca701f505175cc1d8926c",
+      "kind": "R01_independent_console_default_review"
+    },
+    {
+      "kind": "G09_R02_offline_capsule_signatures",
+      "path": "docs/CAPSULE_SIGNATURES.json",
+      "sha256": "b23d801ec30547566a910ef8eb1572fb79e94e75917490fd13d39a2c8d00e5a2",
+      "board_slug": "asus-pro-ws-w790-ace",
+      "cap_sha256": "e9798691e66903f9106b04f2ac1d7da329776442cbc703571a4200f4a3ab9c8c"
+    }
+  ],
+  "limitations": [
+    "本板静态签收仅覆盖 Pro WS W790-ACE 的 2003 CAP。回调转换、具体 Xeon 与 DIMM 下的可见性、频率、电压、训练结果及断电留存均为 UNVERIFIED_ON_HW。",
+    "Ai Tweaker 同名回调 String、恒隐藏的数值字段和 Socket 菜单的上级入口分别建档。实际编辑转存、启动消费者及多入口覆盖顺序待实测。",
+    "本次未发现可绑定到 Intel Gear 的问题，也未确认 VCCIN_AUX 的独立字段。AMD 专属 UCLK/FCLK/PBO 参数不适用于此板。",
+    "本版原厂默认数据内未检出具名 MfgDefaults NVAR。固件中可见制造默认类和读取代码，实际制造模式、默认副本顺序、Profile 与 Safe Boot 的断电恢复结果待测。",
+    "所附板档记录官方 W790-ACE 兼容条件。目标机的扩展卡、针座接线及特殊 BIOS 状态，以及本板对原厂与定制 CAP 的实际接受结果均待实测。"
+  ],
+  "hardware": "UNVERIFIED_ON_HW",
+  "custom_image_release": "HOLD",
+  "mapping_scope": {
+    "static_question_count": 601,
+    "role_topic_assignments": 607,
+    "unique_topics": 33,
+    "question_types": {
+      "OneOf": 167,
+      "Numeric": 389,
+      "CheckBox": 4,
+      "String": 41
+    },
+    "coordinate_basis": "PE 偏移以 module_sha256 标识的解压模块为原点。selector_raw 是问题头原值。回调 String 的字节偏移和数值宽度留空。",
+    "local_predicate_scope": "每行 conditions 表示包围该问题的 IFR 条件。父菜单 Ref 具有另外的条件。单个表单中可见的控件仍可能因为导航入口被隐藏而不可达。",
+    "unresolved_topics": {
+      "memory.gear_uclk_fclk": {
+        "intel_gear": null,
+        "reason": "本基线未证实对应的 Gear 问题。"
+      },
+      "uncore.fabric": {
+        "status": "NOT_APPLICABLE",
+        "reason": "本板使用 Intel W790。"
+      }
+    }
+  },
+  "parameter_matrix": [
+    {
+      "category": "CPU 频率与功耗",
+      "topics": [
+        "cpu.ratio",
+        "cpu.bclk",
+        "cpu.turbo_pbo",
+        "cpu.power_limits",
+        "cpu.control_mode"
+      ],
+      "question_count": 260,
+      "example": {
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "source_sha256": "b7f6c00734656513bfd247bfc4d0d2220f3a2f6d1badf1b5c021b3bbd891f070",
+        "module_offset": 338454,
+        "line": 641,
+        "prompt": "CPU Core Ratio",
+        "kind": "OneOf",
+        "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "form_id": 10004,
+        "question_id": 11147
+      },
+      "scope_zh": "Xeon 的全核、按负载核数、分核倍频及 ASUS/Socket 功耗时间窗均有独立字段。60 个分核槽位是固件声明数。Socket 与 ASUS 的时间窗编码表分别解释。"
+    },
+    {
+      "category": "CPU 电压与供电",
+      "topics": [
+        "cpu.voltage_mode_value",
+        "cpu.vf_curve_co",
+        "cpu.svid_loadline"
+      ],
+      "question_count": 66,
+      "example": {
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "source_sha256": "b7f6c00734656513bfd247bfc4d0d2220f3a2f6d1badf1b5c021b3bbd891f070",
+        "module_offset": 342834,
+        "line": 1943,
+        "prompt": "Vcore 1.8V IN",
+        "kind": "OneOf",
+        "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "form_id": 10004,
+        "question_id": 11154
+      },
+      "scope_zh": "Vcore 1.8V IN 和核心 SVID 请求各自存储。IA AC/DC 帮助显示 mΩ，原始步进到物理量的关系待证。"
+    },
+    {
+      "category": "内存频率与分频",
+      "topics": [
+        "memory.frequency",
+        "memory.profile",
+        "memory.gear_uclk_fclk"
+      ],
+      "question_count": 13,
+      "example": {
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "source_sha256": "b7f6c00734656513bfd247bfc4d0d2220f3a2f6d1badf1b5c021b3bbd891f070",
+        "module_offset": 338676,
+        "line": 683,
+        "prompt": "DRAM Frequency",
+        "kind": "OneOf",
+        "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "form_id": 10004,
+        "question_id": 11782
+      },
+      "scope_zh": "Ai Tweaker 的 Auto=0。其余 169 项的静态英文标签为空，每项具有独立条件，实际 MT/s 以及 Gear 选择器待证。"
+    },
+    {
+      "category": "内存与 IMC 电压",
+      "topics": [
+        "memory.dimm_voltage",
+        "memory.imc_soc_voltage"
+      ],
+      "question_count": 20,
+      "example": {
+        "module_sha256": "3342a58e3890c12560bdcb58d6266c4b9879c51e68621d1a37f158ecb101f2f4",
+        "source_sha256": "1157b1adc7a3d5d47bb97870347530bd9e9b8d18b668b00584087b63dcabd3a5",
+        "module_offset": 295791,
+        "line": 31102,
+        "prompt": "Pmic Vdd Voltage",
+        "kind": "Numeric",
+        "formset_guid": "516D5A04-C0D5-4657-B908-E4FB1D935EF0",
+        "form_id": 1409,
+        "question_id": 4062
+      },
+      "scope_zh": "Socket 分列 VDD、VDDQ、VPP 与 IMC 电压。部分手动字段按 mV 编码。ASUS 回调与 Socket 变量之间的同步关系待证。"
+    },
+    {
+      "category": "内存时序",
+      "topics": [
+        "timing.tcl",
+        "timing.trcd_trp",
+        "timing.tras",
+        "timing.trc",
+        "timing.trfc",
+        "timing.trefi",
+        "timing.command_rate",
+        "timing.secondary_tertiary"
+      ],
+      "question_count": 110,
+      "example": {
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "source_sha256": "b7f6c00734656513bfd247bfc4d0d2220f3a2f6d1badf1b5c021b3bbd891f070",
+        "module_offset": 378603,
+        "line": 9791,
+        "prompt": "DRAM CAS# Latency",
+        "kind": "Numeric",
+        "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "form_id": 11916,
+        "question_id": 554
+      },
+      "scope_zh": "Ai Tweaker 有 41 对同名 String/Numeric 和一个独立的命令率 OneOf。Socket 的三组九项时序分别具有条件。"
+    },
+    {
+      "category": "缓存与 Mesh",
+      "topics": [
+        "uncore.ring_cache",
+        "uncore.mesh",
+        "uncore.fabric"
+      ],
+      "question_count": 28,
+      "example": {
+        "module_sha256": "e454fc245fd3fd70f45c3fb92859fd1c9257630ef768e6aefee9a68af96cf902",
+        "source_sha256": "c5ae835fe13c1d1e42f51a8f45d4b7d6b8c8601b1b71841f3eca6c55fafc9699",
+        "module_offset": 278444,
+        "line": 21886,
+        "prompt": "Mesh (Ring) Max OC Ratio",
+        "kind": "Numeric",
+        "formset_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "form_id": 1015,
+        "question_id": 21558
+      },
+      "scope_zh": "Intel Mesh/Ring 和 Ai Tweaker Cache 有各自的倍率与电压声明，Platform Config 的一个上级 OC 入口受恒真抑制。"
+    },
+    {
+      "category": "VRM 与防掉压",
+      "topics": [
+        "vrm.llc",
+        "vrm.switch_current_phase"
+      ],
+      "question_count": 19,
+      "example": {
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "source_sha256": "b7f6c00734656513bfd247bfc4d0d2220f3a2f6d1badf1b5c021b3bbd891f070",
+        "module_offset": 370987,
+        "line": 8383,
+        "prompt": "CPU Load-line Calibration",
+        "kind": "OneOf",
+        "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "form_id": 11676,
+        "question_id": 11677
+      },
+      "scope_zh": "CPU、FIVRA、FAON 各有一组 LLC。三个标准默认均为 Auto=0。手动等级标签分别将 5、5、2 标作 Default，实际阻抗待测。"
+    },
+    {
+      "category": "VCCIN 与 FIVR",
+      "topics": [
+        "cpu.vccin_fivr"
+      ],
+      "question_count": 14,
+      "example": {
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "source_sha256": "b7f6c00734656513bfd247bfc4d0d2220f3a2f6d1badf1b5c021b3bbd891f070",
+        "module_offset": 343679,
+        "line": 2145,
+        "prompt": "CPU Input Voltage",
+        "kind": "Numeric",
+        "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "form_id": 10004,
+        "question_id": 57
+      },
+      "scope_zh": "CPU Input Voltage 项位于恒真抑制内。IntelSetup 的 VccIn Override 与 VCCin Level 有不同的 SVID 门控。独立 VCCIN_AUX 未确认。"
+    },
+    {
+      "category": "平台功能",
+      "topics": [
+        "function.virtualization",
+        "function.pcie_resources",
+        "function.pcie_link",
+        "function.core_idle",
+        "function.fan",
+        "function.ac_loss_f1",
+        "function.serial_bmc",
+        "function.boot"
+      ],
+      "question_count": 77,
+      "example": {
+        "module_sha256": "3342a58e3890c12560bdcb58d6266c4b9879c51e68621d1a37f158ecb101f2f4",
+        "source_sha256": "1157b1adc7a3d5d47bb97870347530bd9e9b8d18b668b00584087b63dcabd3a5",
+        "module_offset": 192360,
+        "line": 14731,
+        "prompt": "Intel VT for Directed I/O",
+        "kind": "OneOf",
+        "formset_guid": "516D5A04-C0D5-4657-B908-E4FB1D935EF0",
+        "form_id": 1105,
+        "question_id": 2034
+      },
+      "scope_zh": "已定位 VT-d、PCIe 资源、风扇、交流电恢复和服务器管理设置。实板拓扑、串口对应、BMC 通信及 Secure Boot 执行状态待测。"
+    }
+  ],
+  "capsule_review": {
+    "capsule_header_bytes": 4096,
+    "spi_image_bytes": 67108864,
+    "outer_certificate_guid": "A7717414-C616-4977-9420-844712A735BF",
+    "outer_pkcs7": false,
+    "rsa_pss_blocks_with_valid_padding": 2,
+    "verified_signed_message_digest": "3f90b2a6ac9367708340fffcbafaae0c02e4a5707f34c2e8a288b12929755ecf",
+    "oem_trust_anchor_verified": null,
+    "fit_cap_offset": "0x3850100",
+    "fit_entry_types": [
+      0,
+      1,
+      1
+    ],
+    "boot_guard_fuse_state": null,
+    "bios_guard_enforcement": null,
+    "pi_firmware_volumes": {
+      "top_level": 14,
+      "nested": 2
+    },
+    "allocated_spi_slots": [
+      0,
+      1,
+      2,
+      9
+    ],
+    "flreg9": {
+      "cap_register": "0x1064",
+      "register_value": "0x2FFF0693",
+      "spi_start": "0x693000",
+      "spi_end_exclusive": "0x3000000",
+      "cap_start": "0x694000",
+      "cap_end_exclusive": "0x3001000",
+      "ffs_cap_offset": "0x2C61000",
+      "ffs_guid": "67D6083C-EF48-43B8-A6B7-A39570947CA1",
+      "lzma_data_cap_offset": "0x2C61030",
+      "expanded_bytes": 7129080,
+      "expanded_sha256": "72e4646c80cc1c22e71e4f43f9cf356eb397f8956080edf6ce28b08255c7dd7e",
+      "fpt_entries": 19,
+      "ftpr_version": "16.11.25.2028",
+      "uefiextract_report_line": 318,
+      "board_consumer": null,
+      "update_sequence": null
+    }
+  },
+  "capsule_verification": {
+    "cap_sha256": "e9798691e66903f9106b04f2ac1d7da329776442cbc703571a4200f4a3ab9c8c",
+    "algorithm": "RSA-2048-PSS / SHA-256",
+    "verification_basis": "使用固定原厂 CAP 内的两把公钥离线验签。",
+    "payload_signature": {
+      "verified": true,
+      "message_kind": "ordered_rom_layout_segments_then_layout_including_terminator",
+      "message_scope": "按 ROM 布局表记录顺序拼接选中载荷段，再附带含结束记录的布局表。",
+      "selected_record_count": 10,
+      "selected_payload_bytes": 12709839,
+      "layout_cap_range_including_terminator": [
+        1112,
+        1664
+      ],
+      "message_bytes": 12710391,
+      "message_sha256": "3f90b2a6ac9367708340fffcbafaae0c02e4a5707f34c2e8a288b12929755ecf"
+    },
+    "secondary_signature": {
+      "verified": true,
+      "message_kind": "first_certificate_record",
+      "message_scope": "首个证书记录，以 CAP 文件首字节为原点，末端不含。",
+      "message_cap_range": [
+        32,
+        584
+      ],
+      "message_bytes": 552,
+      "message_sha256": "e8510a76a0bc91c877caf70ace8fa68c797e77e6ed7269746c444225200cb688"
+    },
+    "independent_oem_trust_anchor": null,
+    "hardware": "UNVERIFIED_ON_HW",
+    "evidence": "docs/CAPSULE_SIGNATURES.json"
+  },
+  "timing_navigation": {
+    "ai_tweaker": {
+      "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+      "source_sha256": "b7f6c00734656513bfd247bfc4d0d2220f3a2f6d1badf1b5c021b3bbd891f070",
+      "navigation_reference_lines": [
+        71,
+        1872
+      ],
+      "local_navigation_gates": [],
+      "form_line": 9780,
+      "form_id": "0x2E8C",
+      "numeric_count_hidden_by_true": 41,
+      "locally_unguarded_callback_strings": 41,
+      "separate_command_rate_hidden_oneof": 1,
+      "tcl": {
+        "string": {
+          "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+          "source_sha256": "b7f6c00734656513bfd247bfc4d0d2220f3a2f6d1badf1b5c021b3bbd891f070",
+          "module_offset": 378581,
+          "line": 9785,
+          "prompt": "DRAM CAS# Latency",
+          "kind": "String",
+          "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+          "form_id": 11916,
+          "question_id": 11763
+        },
+        "numeric": {
+          "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+          "source_sha256": "b7f6c00734656513bfd247bfc4d0d2220f3a2f6d1badf1b5c021b3bbd891f070",
+          "module_offset": 378603,
+          "line": 9791,
+          "prompt": "DRAM CAS# Latency",
+          "kind": "Numeric",
+          "formset_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+          "form_id": 11916,
+          "question_id": 554
+        },
+        "numeric_guard_ifr_lines": [
+          9789,
+          9790
+        ],
+        "same_prompt_help_tokens": true,
+        "callback_translation_and_persistence": null
+      },
+      "tRC_label": "DRAM RAS# to CAS#",
+      "tRC_help_ifr_line": 9908,
+      "tRCD_label": "DRAM RAS# to CAS# Delay",
+      "tRCD_ifr_line": 9801
+    },
+    "socket": {
+      "module_sha256": "3342a58e3890c12560bdcb58d6266c4b9879c51e68621d1a37f158ecb101f2f4",
+      "source_sha256": "1157b1adc7a3d5d47bb97870347530bd9e9b8d18b668b00584087b63dcabd3a5",
+      "navigation_reference_lines": [
+        20,
+        30803
+      ],
+      "ref_module_offset": 293902,
+      "entry_gate_lines": [
+        30791,
+        30799
+      ],
+      "entry_gate_facts": [
+        "第一层 SuppressIf 比较两个相等的零常量，所见入口恒被抑制。",
+        "内层另判断 Q0x1322 的值。"
+      ],
+      "selector_question_id": "0xF2C2",
+      "selector_options_encoded": [
+        0,
+        6,
+        1,
+        2,
+        3
+      ],
+      "groups": [
+        {
+          "comparison_value": 6,
+          "condition": "GrayOutIf",
+          "gate_line": 31094,
+          "numeric_questions": 9,
+          "first_question_line": 31137,
+          "option_label": "Manual"
+        },
+        {
+          "comparison_value": 4,
+          "condition": "SuppressIf",
+          "gate_line": 31174,
+          "numeric_questions": 9,
+          "first_question_line": 31182,
+          "option_label": null
+        },
+        {
+          "comparison_value": 5,
+          "condition": "SuppressIf",
+          "gate_line": 31219,
+          "numeric_questions": 9,
+          "first_question_line": 31227,
+          "option_label": null
+        }
+      ]
+    },
+    "runtime_visibility": null,
+    "cross_entry_precedence": null
+  },
+  "factory_defaults": {
+    "ifr_form_packages": 17,
+    "default_store_classes": {
+      "0": 17,
+      "1": 17
+    },
+    "recognized_nvram_entries": 99,
+    "stddefaults_record_copies": 3,
+    "record_bytes": 46501,
+    "record_sha256": "9d2417b98e4d0c668ed57420c50ca3e14aa02267e5f99b5c8843c8f53c52e104",
+    "records": [
+      {
+        "dump_report_line": 323,
+        "cap_offset": "0x3011090"
+      },
+      {
+        "dump_report_line": 1759,
+        "cap_offset": null
+      },
+      {
+        "dump_report_line": 2742,
+        "cap_offset": "0x3EEED3C"
+      }
+    ],
+    "named_variables_per_record": 32,
+    "named_mfgdefaults_records_found": 0,
+    "mfg_runtime_source": null,
+    "ifr_declarations_vs_factory_sizes": {
+      "no_matching_name_guid": 63,
+      "same_size": 50,
+      "different_size": 1
+    },
+    "platform_lang": {
+      "guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+      "ifr_declared_bytes": 2,
+      "ifr_line": 8,
+      "factory_bytes": 6,
+      "body_hex": "656e2d555300",
+      "factory_report_lines": [
+        325,
+        1761,
+        2744
+      ]
+    },
+    "differing_classes": {
+      "question": "Active Interposer Location 0",
+      "formset": "516D5A04-C0D5-4657-B908-E4FB1D935EF0",
+      "question_id": 4834,
+      "varstore": "SocketMemoryConfig",
+      "store_offset": 744,
+      "question_line": 37848,
+      "standard": 65535,
+      "manufacturing": 0,
+      "factory_standard_sample": 65535
+    },
+    "pei_default_fallback": {
+      "module_sha256": "b1b3a49d34f12a39461eaf0bc08eb9eb8b3b340d655c17b902808a5bef8121e1",
+      "first_lookup_module_offset": "0xD26",
+      "fallback_ffs_guid": "AF516361-B4C5-436E-A7E3-A149A31B1461",
+      "chosen_copy_on_target": null
+    },
+    "profile_ui_slots": 8,
+    "candidate_variable_names_in_profile_filter": 23,
+    "persistent_restore_after_power_loss": null,
+    "oc_failure_retry_threshold": null,
+    "last_writer": null,
+    "serial_console_examples": [
+      {
+        "question_id": 1419,
+        "source_sha256": "b7f6c00734656513bfd247bfc4d0d2220f3a2f6d1badf1b5c021b3bbd891f070",
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "question_line": 20269,
+        "question_offset": 449886,
+        "store_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "store_name": "Setup",
+        "store_offset": 242,
+        "question_condition_lines": [
+          20267
+        ],
+        "checkbox_standard_bit": false,
+        "checkbox_manufacturing_bit": false,
+        "standard_default": {
+          "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+          "question_offset": 449886,
+          "prompt": "Console Redirection",
+          "default_line": 20270,
+          "default_offset": 449900,
+          "default_id": 0,
+          "expression_hex": "5a82450a000000000000000029022902",
+          "constant_encoded": 0,
+          "applicable_conditions": [
+            20267
+          ],
+          "hardware": "UNVERIFIED_ON_HW"
+        },
+        "explicit_manufacturing_default": {
+          "default_id": 1,
+          "line": 20275,
+          "encoded": 0
+        },
+        "factory_standard_value": 0,
+        "factory_copy_count": 3,
+        "hardware_value": null,
+        "gate_controller": {
+          "question_id": 1790,
+          "store_name": "TerminalPortsEnableVar",
+          "byte_offset": 0,
+          "equals": 0,
+          "hardware_value": null
+        },
+        "preceding_subtitle": "COM1",
+        "expression_rows": [
+          {
+            "line": 20271,
+            "module_offset": 449905,
+            "hex": "5a82"
+          },
+          {
+            "line": 20272,
+            "module_offset": 449907,
+            "hex": "450a0000000000000000"
+          },
+          {
+            "line": 20273,
+            "module_offset": 449917,
+            "hex": "2902"
+          },
+          {
+            "line": 20274,
+            "module_offset": 449919,
+            "hex": "2902"
+          }
+        ],
+        "physical_port": null
+      },
+      {
+        "question_id": 1421,
+        "source_sha256": "b7f6c00734656513bfd247bfc4d0d2220f3a2f6d1badf1b5c021b3bbd891f070",
+        "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+        "question_line": 20295,
+        "question_offset": 450010,
+        "store_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "store_name": "Setup",
+        "store_offset": 243,
+        "question_condition_lines": [
+          20293
+        ],
+        "checkbox_standard_bit": false,
+        "checkbox_manufacturing_bit": false,
+        "standard_default": {
+          "module_sha256": "e5fa31bdb0f0f2323e937d926a79a0ab6548beec35977c9ed295c24a3303e68a",
+          "question_offset": 450010,
+          "prompt": "Console Redirection",
+          "default_line": 20296,
+          "default_offset": 450024,
+          "default_id": 0,
+          "expression_hex": "5a82450a010000000000000029022902",
+          "constant_encoded": 1,
+          "applicable_conditions": [
+            20293
+          ],
+          "hardware": "UNVERIFIED_ON_HW"
+        },
+        "explicit_manufacturing_default": {
+          "default_id": 1,
+          "line": 20301,
+          "encoded": 1
+        },
+        "factory_standard_value": 1,
+        "factory_copy_count": 3,
+        "hardware_value": null,
+        "gate_controller": {
+          "question_id": 1789,
+          "store_name": "TerminalPortsEnableVar",
+          "byte_offset": 1,
+          "equals": 0,
+          "hardware_value": null
+        },
+        "preceding_subtitle": "",
+        "expression_rows": [
+          {
+            "line": 20297,
+            "module_offset": 450029,
+            "hex": "5a82"
+          },
+          {
+            "line": 20298,
+            "module_offset": 450031,
+            "hex": "450a0100000000000000"
+          },
+          {
+            "line": 20299,
+            "module_offset": 450041,
+            "hex": "2902"
+          },
+          {
+            "line": 20300,
+            "module_offset": 450043,
+            "hex": "2902"
+          }
+        ],
+        "physical_port": null
+      }
+    ]
+  }
+}

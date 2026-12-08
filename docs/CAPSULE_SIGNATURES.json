@@ -1,0 +1,1450 @@
+{
+  "schema_version": 1,
+  "title": "九块 ASUS 主板原厂 CAP 的内嵌签名验证",
+  "verified_on": "2026-12-08",
+  "scope": "每板以 boards/<board_slug>/board.yaml 的版本和 CAP SHA-256 锁定同一份原厂文件。ASUS 公布的下载摘要对应各自原 ZIP。",
+  "flash_channels_reference": "docs/FLASH_CHANNELS.json",
+  "algorithm": {
+    "scheme": "RSASSA-PSS",
+    "rsa_modulus_bits": 2048,
+    "public_exponent": 65537,
+    "message_hash": "SHA-256",
+    "mgf": "MGF1-SHA-256",
+    "salt_bytes": 8,
+    "verification_spec": "https://www.rfc-editor.org/rfc/rfc8017.html#section-8.1.2"
+  },
+  "measurement_notes": {
+    "coordinates": "CAP 首字节为 0。所有范围都是以字节计的左闭右开区间 [start, end)，记录索引从 0 起算。",
+    "payload_message": "依 ROM 布局表的存储顺序拼接 attributes 位 0x200 置位的载荷片段，再拼入从布局表起始至全零 24 字节终止记录末尾的原始表字节。selected_records 给出参与摘要的顺序与 CAP 区间。",
+    "payload_coverage": "所列片段已检查互不重叠。payload_bytes_outside_this_message 统计本条载荷签名消息未纳入的 SPI 载荷字节数。其他固件内部认证机制和板上执行需要各自的证据。",
+    "key_message": "两种候选对象均以第二把内嵌公钥验证。七份 flags=0x10001 原件匹配 first_certificate_record，两个 W890 0603 flags=0x10005 原件匹配 first_public_modulus。此分组只描述表中的固定原件。",
+    "fingerprints": "modulus_sha256 对 CAP 内按大端排列的 256 字节模数取 SHA-256。public_key_spki_der_sha256 对该模数和指数 65537 的 DER SubjectPublicKeyInfo 取 SHA-256。",
+    "negative_controls": "每份原件保留三个替代消息的复算结果。false 仅描述该签名和该候选消息的数学关系。",
+    "trust": "独立 OEM 信任锚、设备密钥配置、更新通道接收、冷启动及恢复效果均待硬件或厂商证据。定制镜像发布状态见通道表。"
+  },
+  "replay": {
+    "minimum_python": "3.10",
+    "dependencies": "Python standard library",
+    "script": "scripts/verify_capsule_signatures.py",
+    "all": "python -B scripts/verify_capsule_signatures.py",
+    "one": "python -B scripts/verify_capsule_signatures.py --board asus-pro-ws-w890-sage --cap bios_raw/asus-pro-ws-w890-sage/Pro-WS-W890-SAGE-ASUS-0603.CAP --json"
+  },
+  "summary": {
+    "boards": 9,
+    "verified_payload_signatures": 9,
+    "verified_key_signatures": 9,
+    "verified_first_certificate_records": 7,
+    "verified_first_public_moduli": 2,
+    "rejected_alternate_message_controls": 27,
+    "physical_board_tests": 0
+  },
+  "boards": [
+    {
+      "board_slug": "asus-rog-maximus-z790-hero",
+      "model": "ROG MAXIMUS Z790 HERO",
+      "version": "3301",
+      "cap_sha256": "c93788ae4d460be219ba8d2c3fd13b39ac997252c3d2fb7ffbc3b96b656f6f96",
+      "cap_bytes": 33558528,
+      "capsule_flags": 65537,
+      "payload_cap_range": [
+        4096,
+        33558528
+      ],
+      "payload_signature": {
+        "verified": true,
+        "message_sha256": "f6bf06972a6aed79b22fc9d7a8d77376e2a06d60e223681f6d0ffb2f40e1f941",
+        "modulus_cap_range": [
+          72,
+          328
+        ],
+        "modulus_sha256": "6801630fd2632d23722922e95e02eceba7dfff816867ab44146ea2dd91b284a9",
+        "public_key_spki_der_sha256": "f3346f173297fcb5e71c282b940f0846fa47f4f7c9b3428b1b68f5dd7b1171e6",
+        "signature_cap_range": [
+          328,
+          584
+        ],
+        "signature_sha256": "efeb73650c868e2fdf566b01f163b9d9f8b3039bd3623872748150545f7501b0",
+        "selected_records": [
+          {
+            "record_index": 0,
+            "cap_range": [
+              32966012,
+              33558528
+            ]
+          },
+          {
+            "record_index": 2,
+            "cap_range": [
+              32509952,
+              32965963
+            ]
+          },
+          {
+            "record_index": 3,
+            "cap_range": [
+              32444416,
+              32509952
+            ]
+          },
+          {
+            "record_index": 4,
+            "cap_range": [
+              31526912,
+              32444416
+            ]
+          },
+          {
+            "record_index": 5,
+            "cap_range": [
+              31002624,
+              31526912
+            ]
+          },
+          {
+            "record_index": 6,
+            "cap_range": [
+              30216192,
+              31002624
+            ]
+          },
+          {
+            "record_index": 8,
+            "cap_range": [
+              19730432,
+              30150656
+            ]
+          },
+          {
+            "record_index": 13,
+            "cap_range": [
+              16977920,
+              17174528
+            ]
+          },
+          {
+            "record_index": 14,
+            "cap_range": [
+              16781312,
+              16977920
+            ]
+          }
+        ],
+        "selected_record_count": 9,
+        "selected_payload_bytes": 14155727,
+        "payload_bytes_outside_this_message": 19398705,
+        "layout_cap_range_including_terminator": [
+          1112,
+          1568
+        ],
+        "layout_sha256": "2a25aa8eedca2140885caac685602553636d61173e2245a9d5030f4aa8b6e769",
+        "layout_nonterminal_records": 18,
+        "message_bytes": 14156183
+      },
+      "key_signature": {
+        "message_kind": "first_certificate_record",
+        "message_cap_range": [
+          32,
+          584
+        ],
+        "verified": true,
+        "message_sha256": "808bd55bc9704089a2abfce27642d5f40f5776b03ab0d3657fa9a04dc8073e20",
+        "modulus_cap_range": [
+          600,
+          856
+        ],
+        "modulus_sha256": "e97e6f459f85092d9781eefed174660782f36a9766170d4b6910e451a22099f9",
+        "public_key_spki_der_sha256": "c0b577b6a22316a402d7f4e53eabe90e77f156c07341469f836554d6f0b3f0a6",
+        "signature_cap_range": [
+          856,
+          1112
+        ],
+        "signature_sha256": "5f301c3ed72778060f7c7da2160832e692c0d4ffedf72a7b255ea6f61c948ab2"
+      },
+      "negative_controls": {
+        "payload_signature": [
+          {
+            "message_kind": "selected_payload_without_layout",
+            "message_sha256": "8d567a157dc5b07d84f7ae27f4b34c309261986e6d52616b7b5f7e75f68d668a",
+            "verified": false
+          },
+          {
+            "message_kind": "whole_contiguous_payload",
+            "message_sha256": "e45525fa4b7afec36f3bd8f3751ebfe7f1627a1bb2d1945a39b73e0fad1fae3f",
+            "verified": false
+          }
+        ],
+        "key_signature": {
+          "message_kind": "first_public_modulus",
+          "message_cap_range": [
+            72,
+            328
+          ],
+          "message_sha256": "6801630fd2632d23722922e95e02eceba7dfff816867ab44146ea2dd91b284a9",
+          "verified": false
+        }
+      },
+      "independent_oem_trust_anchor": null,
+      "hardware_acceptance": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-proart-z790-creator-wifi",
+      "model": "ProArt Z790-CREATOR WIFI",
+      "version": "3301",
+      "cap_sha256": "c11780ee2af92c46358371f42f8ba4cf0542cd0ad135743c9eac7af4be5e1e43",
+      "cap_bytes": 33558528,
+      "capsule_flags": 65537,
+      "payload_cap_range": [
+        4096,
+        33558528
+      ],
+      "payload_signature": {
+        "verified": true,
+        "message_sha256": "71299e52a32985d78ea97182945a1f27ff118cf21fa499058d7c7146e9508124",
+        "modulus_cap_range": [
+          72,
+          328
+        ],
+        "modulus_sha256": "6801630fd2632d23722922e95e02eceba7dfff816867ab44146ea2dd91b284a9",
+        "public_key_spki_der_sha256": "f3346f173297fcb5e71c282b940f0846fa47f4f7c9b3428b1b68f5dd7b1171e6",
+        "signature_cap_range": [
+          328,
+          584
+        ],
+        "signature_sha256": "1f1bb838ef3a6b15f896942d4e1cce318dde2082dce6974a70f876426bb94dd0",
+        "selected_records": [
+          {
+            "record_index": 0,
+            "cap_range": [
+              32964444,
+              33558528
+            ]
+          },
+          {
+            "record_index": 2,
+            "cap_range": [
+              32509952,
+              32964395
+            ]
+          },
+          {
+            "record_index": 3,
+            "cap_range": [
+              32444416,
+              32509952
+            ]
+          },
+          {
+            "record_index": 4,
+            "cap_range": [
+              31526912,
+              32444416
+            ]
+          },
+          {
+            "record_index": 5,
+            "cap_range": [
+              31002624,
+              31526912
+            ]
+          },
+          {
+            "record_index": 6,
+            "cap_range": [
+              30216192,
+              31002624
+            ]
+          },
+          {
+            "record_index": 8,
+            "cap_range": [
+              19730432,
+              30150656
+            ]
+          },
+          {
+            "record_index": 13,
+            "cap_range": [
+              16977920,
+              17174528
+            ]
+          },
+          {
+            "record_index": 14,
+            "cap_range": [
+              16781312,
+              16977920
+            ]
+          }
+        ],
+        "selected_record_count": 9,
+        "selected_payload_bytes": 14155727,
+        "payload_bytes_outside_this_message": 19398705,
+        "layout_cap_range_including_terminator": [
+          1112,
+          1568
+        ],
+        "layout_sha256": "7cecd681f47d600171e11cd17c61b1f55b195280f772edc786d344cb1e0cd007",
+        "layout_nonterminal_records": 18,
+        "message_bytes": 14156183
+      },
+      "key_signature": {
+        "message_kind": "first_certificate_record",
+        "message_cap_range": [
+          32,
+          584
+        ],
+        "verified": true,
+        "message_sha256": "f99bb29bbbce90500daaed947f10cbd6d7e5a0a2f3aefc49b96ef1c31c9886db",
+        "modulus_cap_range": [
+          600,
+          856
+        ],
+        "modulus_sha256": "e97e6f459f85092d9781eefed174660782f36a9766170d4b6910e451a22099f9",
+        "public_key_spki_der_sha256": "c0b577b6a22316a402d7f4e53eabe90e77f156c07341469f836554d6f0b3f0a6",
+        "signature_cap_range": [
+          856,
+          1112
+        ],
+        "signature_sha256": "8e9b257b638fa2fa0771ff4af2e628a2390e66273365f2900c80196cee332bba"
+      },
+      "negative_controls": {
+        "payload_signature": [
+          {
+            "message_kind": "selected_payload_without_layout",
+            "message_sha256": "d4bea2a501de67502e7b7b52afb8437f78b6071b53050c8e757d3efcb353c6c5",
+            "verified": false
+          },
+          {
+            "message_kind": "whole_contiguous_payload",
+            "message_sha256": "fe0da5c149107f66e64d3e43ae325fd9722fa5baaa86d73195b1474d8aeb264f",
+            "verified": false
+          }
+        ],
+        "key_signature": {
+          "message_kind": "first_public_modulus",
+          "message_cap_range": [
+            72,
+            328
+          ],
+          "message_sha256": "6801630fd2632d23722922e95e02eceba7dfff816867ab44146ea2dd91b284a9",
+          "verified": false
+        }
+      },
+      "independent_oem_trust_anchor": null,
+      "hardware_acceptance": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-w790e-sage-se",
+      "model": "Pro WS W790E-SAGE SE",
+      "version": "2003",
+      "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+      "cap_bytes": 67112960,
+      "capsule_flags": 65537,
+      "payload_cap_range": [
+        4096,
+        67112960
+      ],
+      "payload_signature": {
+        "verified": true,
+        "message_sha256": "964474f4e1f4e25788c4ac437c6fca989023b464eaf54cb9fc7afaa3caa219e0",
+        "modulus_cap_range": [
+          72,
+          328
+        ],
+        "modulus_sha256": "3348ecaa745c711af57fac7ca6b580406fe0bbbe5045c3d6c37cf596ff933b14",
+        "public_key_spki_der_sha256": "df76259c25b9ffeb436221c6dda68ecd5b125c5049f375793f8d6aa450ea5270",
+        "signature_cap_range": [
+          328,
+          584
+        ],
+        "signature_sha256": "50b6717734fad85fa1db6f555189d3a2efffa9dadc4efa7cd092c94041fb846c",
+        "selected_records": [
+          {
+            "record_index": 0,
+            "cap_range": [
+              65885340,
+              67112960
+            ]
+          },
+          {
+            "record_index": 2,
+            "cap_range": [
+              65540096,
+              65885291
+            ]
+          },
+          {
+            "record_index": 3,
+            "cap_range": [
+              65507328,
+              65540096
+            ]
+          },
+          {
+            "record_index": 4,
+            "cap_range": [
+              63442944,
+              65507328
+            ]
+          },
+          {
+            "record_index": 5,
+            "cap_range": [
+              62918656,
+              63442944
+            ]
+          },
+          {
+            "record_index": 6,
+            "cap_range": [
+              62394368,
+              62918656
+            ]
+          },
+          {
+            "record_index": 11,
+            "cap_range": [
+              57868288,
+              58916864
+            ]
+          },
+          {
+            "record_index": 13,
+            "cap_range": [
+              51908608,
+              57802752
+            ]
+          },
+          {
+            "record_index": 18,
+            "cap_range": [
+              50925568,
+              51449856
+            ]
+          },
+          {
+            "record_index": 19,
+            "cap_range": [
+              50401280,
+              50925568
+            ]
+          }
+        ],
+        "selected_record_count": 10,
+        "selected_payload_bytes": 12709839,
+        "payload_bytes_outside_this_message": 54399025,
+        "layout_cap_range_including_terminator": [
+          1112,
+          1664
+        ],
+        "layout_sha256": "7e04eb60a9037c95101d28c2b181961cccb2d1ce2816ae6caeeadb50a1989340",
+        "layout_nonterminal_records": 22,
+        "message_bytes": 12710391
+      },
+      "key_signature": {
+        "message_kind": "first_certificate_record",
+        "message_cap_range": [
+          32,
+          584
+        ],
+        "verified": true,
+        "message_sha256": "753993ac650668e3d928a360e735f83b68f548de70899f584a31e0bd12e900cb",
+        "modulus_cap_range": [
+          600,
+          856
+        ],
+        "modulus_sha256": "1184141882c1afa97a82d768ba34bbffe8002bd5724736c6dc643c045b2eea8c",
+        "public_key_spki_der_sha256": "922da87acf6ee1556724fe44636f97563149408a3acf82577e8780a335a9b2ce",
+        "signature_cap_range": [
+          856,
+          1112
+        ],
+        "signature_sha256": "41943b0e57b48a3dcfa94f69f68ddf16c3776f123716a41ad17bd54ad557f328"
+      },
+      "negative_controls": {
+        "payload_signature": [
+          {
+            "message_kind": "selected_payload_without_layout",
+            "message_sha256": "678372ed461e2864d0c1309614f4b455928caf37c73596e46cf921b3d20bc94e",
+            "verified": false
+          },
+          {
+            "message_kind": "whole_contiguous_payload",
+            "message_sha256": "934724f1398003b5b142e28bc4ac4d2e994713d93081d1f996c61f152a9e198e",
+            "verified": false
+          }
+        ],
+        "key_signature": {
+          "message_kind": "first_public_modulus",
+          "message_cap_range": [
+            72,
+            328
+          ],
+          "message_sha256": "3348ecaa745c711af57fac7ca6b580406fe0bbbe5045c3d6c37cf596ff933b14",
+          "verified": false
+        }
+      },
+      "independent_oem_trust_anchor": null,
+      "hardware_acceptance": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-w790-ace",
+      "model": "Pro WS W790-ACE",
+      "version": "2003",
+      "cap_sha256": "e9798691e66903f9106b04f2ac1d7da329776442cbc703571a4200f4a3ab9c8c",
+      "cap_bytes": 67112960,
+      "capsule_flags": 65537,
+      "payload_cap_range": [
+        4096,
+        67112960
+      ],
+      "payload_signature": {
+        "verified": true,
+        "message_sha256": "3f90b2a6ac9367708340fffcbafaae0c02e4a5707f34c2e8a288b12929755ecf",
+        "modulus_cap_range": [
+          72,
+          328
+        ],
+        "modulus_sha256": "3348ecaa745c711af57fac7ca6b580406fe0bbbe5045c3d6c37cf596ff933b14",
+        "public_key_spki_der_sha256": "df76259c25b9ffeb436221c6dda68ecd5b125c5049f375793f8d6aa450ea5270",
+        "signature_cap_range": [
+          328,
+          584
+        ],
+        "signature_sha256": "85f43fea06e6cae64b976c79e357064e63bd2eeea63563729b079a1e7320da9b",
+        "selected_records": [
+          {
+            "record_index": 0,
+            "cap_range": [
+              65883892,
+              67112960
+            ]
+          },
+          {
+            "record_index": 2,
+            "cap_range": [
+              65540096,
+              65883843
+            ]
+          },
+          {
+            "record_index": 3,
+            "cap_range": [
+              65507328,
+              65540096
+            ]
+          },
+          {
+            "record_index": 4,
+            "cap_range": [
+              63442944,
+              65507328
+            ]
+          },
+          {
+            "record_index": 5,
+            "cap_range": [
+              62918656,
+              63442944
+            ]
+          },
+          {
+            "record_index": 6,
+            "cap_range": [
+              62394368,
+              62918656
+            ]
+          },
+          {
+            "record_index": 11,
+            "cap_range": [
+              57868288,
+              58916864
+            ]
+          },
+          {
+            "record_index": 13,
+            "cap_range": [
+              51908608,
+              57802752
+            ]
+          },
+          {
+            "record_index": 18,
+            "cap_range": [
+              50925568,
+              51449856
+            ]
+          },
+          {
+            "record_index": 19,
+            "cap_range": [
+              50401280,
+              50925568
+            ]
+          }
+        ],
+        "selected_record_count": 10,
+        "selected_payload_bytes": 12709839,
+        "payload_bytes_outside_this_message": 54399025,
+        "layout_cap_range_including_terminator": [
+          1112,
+          1664
+        ],
+        "layout_sha256": "2b5619fb5c20c84b2fb6967abae28bf80731c212dd6f67144d9b3654d1af59f2",
+        "layout_nonterminal_records": 22,
+        "message_bytes": 12710391
+      },
+      "key_signature": {
+        "message_kind": "first_certificate_record",
+        "message_cap_range": [
+          32,
+          584
+        ],
+        "verified": true,
+        "message_sha256": "e8510a76a0bc91c877caf70ace8fa68c797e77e6ed7269746c444225200cb688",
+        "modulus_cap_range": [
+          600,
+          856
+        ],
+        "modulus_sha256": "1184141882c1afa97a82d768ba34bbffe8002bd5724736c6dc643c045b2eea8c",
+        "public_key_spki_der_sha256": "922da87acf6ee1556724fe44636f97563149408a3acf82577e8780a335a9b2ce",
+        "signature_cap_range": [
+          856,
+          1112
+        ],
+        "signature_sha256": "40783cc971532c9c1bfdedac03da5f266bfa7aaf84fa0fa3d54173baab567eb5"
+      },
+      "negative_controls": {
+        "payload_signature": [
+          {
+            "message_kind": "selected_payload_without_layout",
+            "message_sha256": "6c12066d979ad424dd0ce4f63e5bcb125549e2e2deb91934598d5e0fb723bb3d",
+            "verified": false
+          },
+          {
+            "message_kind": "whole_contiguous_payload",
+            "message_sha256": "85fabea01554e257277688f928a56cb74373c855b496dd3a0e9c45f728c34623",
+            "verified": false
+          }
+        ],
+        "key_signature": {
+          "message_kind": "first_public_modulus",
+          "message_cap_range": [
+            72,
+            328
+          ],
+          "message_sha256": "3348ecaa745c711af57fac7ca6b580406fe0bbbe5045c3d6c37cf596ff933b14",
+          "verified": false
+        }
+      },
+      "independent_oem_trust_anchor": null,
+      "hardware_acceptance": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-w890e-sage-se",
+      "model": "Pro WS W890E-SAGE SE",
+      "version": "0603",
+      "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+      "cap_bytes": 67112960,
+      "capsule_flags": 65541,
+      "payload_cap_range": [
+        4096,
+        67112960
+      ],
+      "payload_signature": {
+        "verified": true,
+        "message_sha256": "00e772a6fe879938e972f34ccc6d47cdbf98eac57ac84e9825251813fece37e6",
+        "modulus_cap_range": [
+          72,
+          328
+        ],
+        "modulus_sha256": "44f163934b42284c9a646a6ac5d59f6798b98170cd6b20c2ed483c96567ffa1e",
+        "public_key_spki_der_sha256": "4c3bedf9af35eeb71fc719b900bf10fa5c5c74efbc7b344724e330c905a83054",
+        "signature_cap_range": [
+          328,
+          584
+        ],
+        "signature_sha256": "0848b95c2c8a4cc5bc49a62e9112102327d7398d4952abb4b4cacdb3cb95b416",
+        "selected_records": [
+          {
+            "record_index": 0,
+            "cap_range": [
+              65617620,
+              67112960
+            ]
+          },
+          {
+            "record_index": 2,
+            "cap_range": [
+              65269760,
+              65617571
+            ]
+          },
+          {
+            "record_index": 5,
+            "cap_range": [
+              65163264,
+              65196032
+            ]
+          },
+          {
+            "record_index": 6,
+            "cap_range": [
+              65130496,
+              65163264
+            ]
+          },
+          {
+            "record_index": 7,
+            "cap_range": [
+              61870080,
+              65130496
+            ]
+          },
+          {
+            "record_index": 8,
+            "cap_range": [
+              61083648,
+              61870080
+            ]
+          },
+          {
+            "record_index": 9,
+            "cap_range": [
+              61059072,
+              61083648
+            ]
+          },
+          {
+            "record_index": 10,
+            "cap_range": [
+              60731392,
+              61059072
+            ]
+          },
+          {
+            "record_index": 11,
+            "cap_range": [
+              59248640,
+              60731392
+            ]
+          },
+          {
+            "record_index": 16,
+            "cap_range": [
+              57413632,
+              58331136
+            ]
+          },
+          {
+            "record_index": 17,
+            "cap_range": [
+              56496128,
+              57413632
+            ]
+          },
+          {
+            "record_index": 19,
+            "cap_range": [
+              54857728,
+              56430592
+            ]
+          },
+          {
+            "record_index": 28,
+            "cap_range": [
+              25432064,
+              31920128
+            ]
+          },
+          {
+            "record_index": 30,
+            "cap_range": [
+              16781312,
+              25169920
+            ]
+          }
+        ],
+        "selected_record_count": 14,
+        "selected_payload_bytes": 26075087,
+        "payload_bytes_outside_this_message": 41033777,
+        "layout_cap_range_including_terminator": [
+          1112,
+          1904
+        ],
+        "layout_sha256": "2073e72792f96d0787589964adbdef67af87254e3ae1c08a8ada45885bebbac7",
+        "layout_nonterminal_records": 32,
+        "message_bytes": 26075879
+      },
+      "key_signature": {
+        "message_kind": "first_public_modulus",
+        "message_cap_range": [
+          72,
+          328
+        ],
+        "verified": true,
+        "message_sha256": "44f163934b42284c9a646a6ac5d59f6798b98170cd6b20c2ed483c96567ffa1e",
+        "modulus_cap_range": [
+          600,
+          856
+        ],
+        "modulus_sha256": "9d6f3acabb2aa73885209894db1a06242206a3c51226b01fd88a2270723dc104",
+        "public_key_spki_der_sha256": "e65470ea7e32a181298391fa28887119f48da260a7ba11e5440990cda11cf6b6",
+        "signature_cap_range": [
+          856,
+          1112
+        ],
+        "signature_sha256": "b39ca2927d96b8865e79bc6df0453e60402797f59db6c9addd3f3c5885a3fef6"
+      },
+      "negative_controls": {
+        "payload_signature": [
+          {
+            "message_kind": "selected_payload_without_layout",
+            "message_sha256": "3d42d018825d12a0707a0577f08ec5dbb5e38629d5372e7fe370d3cce6442abd",
+            "verified": false
+          },
+          {
+            "message_kind": "whole_contiguous_payload",
+            "message_sha256": "3cf839481486bd030e95546418b843d95535f597b06e694199daeb0ba65b2cee",
+            "verified": false
+          }
+        ],
+        "key_signature": {
+          "message_kind": "first_certificate_record",
+          "message_cap_range": [
+            32,
+            584
+          ],
+          "message_sha256": "c20b683f0e4160a0e026d71843157c7ea5a2d6683ec56374dd5e3ccff8ec56c2",
+          "verified": false
+        }
+      },
+      "independent_oem_trust_anchor": null,
+      "hardware_acceptance": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-w890-sage",
+      "model": "Pro WS W890-SAGE",
+      "version": "0603",
+      "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+      "cap_bytes": 67112960,
+      "capsule_flags": 65541,
+      "payload_cap_range": [
+        4096,
+        67112960
+      ],
+      "payload_signature": {
+        "verified": true,
+        "message_sha256": "8673e7c1bce69df01a0587e9cd484c0842c0f11476c270aa28a0773ef54f5c94",
+        "modulus_cap_range": [
+          72,
+          328
+        ],
+        "modulus_sha256": "44f163934b42284c9a646a6ac5d59f6798b98170cd6b20c2ed483c96567ffa1e",
+        "public_key_spki_der_sha256": "4c3bedf9af35eeb71fc719b900bf10fa5c5c74efbc7b344724e330c905a83054",
+        "signature_cap_range": [
+          328,
+          584
+        ],
+        "signature_sha256": "747a2f6e292bfada72a80086d1e215e8aacf5880b6b0699415dddfec6992b09d",
+        "selected_records": [
+          {
+            "record_index": 0,
+            "cap_range": [
+              65638660,
+              67112960
+            ]
+          },
+          {
+            "record_index": 2,
+            "cap_range": [
+              65269760,
+              65638611
+            ]
+          },
+          {
+            "record_index": 5,
+            "cap_range": [
+              65163264,
+              65196032
+            ]
+          },
+          {
+            "record_index": 6,
+            "cap_range": [
+              65130496,
+              65163264
+            ]
+          },
+          {
+            "record_index": 7,
+            "cap_range": [
+              61870080,
+              65130496
+            ]
+          },
+          {
+            "record_index": 8,
+            "cap_range": [
+              61083648,
+              61870080
+            ]
+          },
+          {
+            "record_index": 9,
+            "cap_range": [
+              61059072,
+              61083648
+            ]
+          },
+          {
+            "record_index": 10,
+            "cap_range": [
+              60731392,
+              61059072
+            ]
+          },
+          {
+            "record_index": 11,
+            "cap_range": [
+              59248640,
+              60731392
+            ]
+          },
+          {
+            "record_index": 16,
+            "cap_range": [
+              57413632,
+              58331136
+            ]
+          },
+          {
+            "record_index": 17,
+            "cap_range": [
+              56496128,
+              57413632
+            ]
+          },
+          {
+            "record_index": 19,
+            "cap_range": [
+              54857728,
+              56430592
+            ]
+          },
+          {
+            "record_index": 28,
+            "cap_range": [
+              25432064,
+              31920128
+            ]
+          },
+          {
+            "record_index": 30,
+            "cap_range": [
+              16781312,
+              25169920
+            ]
+          }
+        ],
+        "selected_record_count": 14,
+        "selected_payload_bytes": 26075087,
+        "payload_bytes_outside_this_message": 41033777,
+        "layout_cap_range_including_terminator": [
+          1112,
+          1904
+        ],
+        "layout_sha256": "708cca999e6394f89728a5c880c81d9abb62ad35fb7219cff1e058629d55b708",
+        "layout_nonterminal_records": 32,
+        "message_bytes": 26075879
+      },
+      "key_signature": {
+        "message_kind": "first_public_modulus",
+        "message_cap_range": [
+          72,
+          328
+        ],
+        "verified": true,
+        "message_sha256": "44f163934b42284c9a646a6ac5d59f6798b98170cd6b20c2ed483c96567ffa1e",
+        "modulus_cap_range": [
+          600,
+          856
+        ],
+        "modulus_sha256": "9d6f3acabb2aa73885209894db1a06242206a3c51226b01fd88a2270723dc104",
+        "public_key_spki_der_sha256": "e65470ea7e32a181298391fa28887119f48da260a7ba11e5440990cda11cf6b6",
+        "signature_cap_range": [
+          856,
+          1112
+        ],
+        "signature_sha256": "b39ca2927d96b8865e79bc6df0453e60402797f59db6c9addd3f3c5885a3fef6"
+      },
+      "negative_controls": {
+        "payload_signature": [
+          {
+            "message_kind": "selected_payload_without_layout",
+            "message_sha256": "e4705abd48ab77614e77e82b8a4c8e8cab1c74d0dc19052812124ee1b031682c",
+            "verified": false
+          },
+          {
+            "message_kind": "whole_contiguous_payload",
+            "message_sha256": "62853df5bfd8e3d993443e683c55e0e1aaf24680a9f32d24a301302aeb037131",
+            "verified": false
+          }
+        ],
+        "key_signature": {
+          "message_kind": "first_certificate_record",
+          "message_cap_range": [
+            32,
+            584
+          ],
+          "message_sha256": "8970904f663397afc1d22ddf038f7753bb3bae0d90e9c5f616342358449ccf35",
+          "verified": false
+        }
+      },
+      "independent_oem_trust_anchor": null,
+      "hardware_acceptance": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-wrx90e-sage-se",
+      "model": "Pro WS WRX90E-SAGE SE",
+      "version": "1405",
+      "cap_sha256": "79bc86dfae16f33be8184dd09325d3372c4209e217ae04c30bc1204f0cc9f5db",
+      "cap_bytes": 33558528,
+      "capsule_flags": 65537,
+      "payload_cap_range": [
+        4096,
+        33558528
+      ],
+      "payload_signature": {
+        "verified": true,
+        "message_sha256": "d86c1c81c3b5c46d9d90045d034957ac1ec04bdabee369a7cef315f8d1f0fe66",
+        "modulus_cap_range": [
+          72,
+          328
+        ],
+        "modulus_sha256": "d4acdb2b2d7ed7f6b904e970fb78d6d3f7589dd313e76a133350e73455f4143e",
+        "public_key_spki_der_sha256": "f5c05c3262752322ee5a0f312e41367ec98dc359af3000a4be806c40d2f1df89",
+        "signature_cap_range": [
+          328,
+          584
+        ],
+        "signature_sha256": "d40457d8aaad65b6696ea265fe55e739b3a59187e7a5b411231faca63a626225",
+        "selected_records": [
+          {
+            "record_index": 0,
+            "cap_range": [
+              31462572,
+              33558528
+            ]
+          },
+          {
+            "record_index": 2,
+            "cap_range": [
+              31461376,
+              31462523
+            ]
+          },
+          {
+            "record_index": 3,
+            "cap_range": [
+              29365420,
+              31461376
+            ]
+          },
+          {
+            "record_index": 5,
+            "cap_range": [
+              29364224,
+              29365371
+            ]
+          },
+          {
+            "record_index": 6,
+            "cap_range": [
+              29233152,
+              29364224
+            ]
+          },
+          {
+            "record_index": 7,
+            "cap_range": [
+              29102080,
+              29233152
+            ]
+          },
+          {
+            "record_index": 14,
+            "cap_range": [
+              16781312,
+              28573696
+            ]
+          },
+          {
+            "record_index": 15,
+            "cap_range": [
+              1244052,
+              16781312
+            ]
+          },
+          {
+            "record_index": 17,
+            "cap_range": [
+              139264,
+              1244003
+            ]
+          }
+        ],
+        "selected_record_count": 9,
+        "selected_payload_bytes": 32890733,
+        "payload_bytes_outside_this_message": 663699,
+        "layout_cap_range_including_terminator": [
+          1112,
+          1616
+        ],
+        "layout_sha256": "8a932c75efbdf3ffb0795288d2179e8f0967335b81aa318336ba5e7779fce6d0",
+        "layout_nonterminal_records": 20,
+        "message_bytes": 32891237
+      },
+      "key_signature": {
+        "message_kind": "first_certificate_record",
+        "message_cap_range": [
+          32,
+          584
+        ],
+        "verified": true,
+        "message_sha256": "62ae0ec77fc04843efa55d39126f8036247453c154040e1135461b100e5a8584",
+        "modulus_cap_range": [
+          600,
+          856
+        ],
+        "modulus_sha256": "536a4335b3e2ab0efb20d84f69cafb4b6a03375f2ea5e631329e17a48ba89f19",
+        "public_key_spki_der_sha256": "6c3f50921ab69b96fa18234b501e308955972bc2f522dc73347a6eb37c65b63b",
+        "signature_cap_range": [
+          856,
+          1112
+        ],
+        "signature_sha256": "ae644d44a5cfcfa1dd16e5feb56a4b976b8f8b296e622acecc70aa6b0bf8f550"
+      },
+      "negative_controls": {
+        "payload_signature": [
+          {
+            "message_kind": "selected_payload_without_layout",
+            "message_sha256": "b4fd7a91538ab23ea38d0d47c1ec85d6f1ca5a1bfe816d7f7353d27d322025bf",
+            "verified": false
+          },
+          {
+            "message_kind": "whole_contiguous_payload",
+            "message_sha256": "abb80d540aed3ecbdb12e9583d240573ad0d2cf93cf7c89c60fab57422de1c02",
+            "verified": false
+          }
+        ],
+        "key_signature": {
+          "message_kind": "first_public_modulus",
+          "message_cap_range": [
+            72,
+            328
+          ],
+          "message_sha256": "d4acdb2b2d7ed7f6b904e970fb78d6d3f7589dd313e76a133350e73455f4143e",
+          "verified": false
+        }
+      },
+      "independent_oem_trust_anchor": null,
+      "hardware_acceptance": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-trx50-sage-wifi",
+      "model": "Pro WS TRX50-SAGE WIFI",
+      "version": "1405",
+      "cap_sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
+      "cap_bytes": 33558528,
+      "capsule_flags": 65537,
+      "payload_cap_range": [
+        4096,
+        33558528
+      ],
+      "payload_signature": {
+        "verified": true,
+        "message_sha256": "c64a48c071893adb02b6450f7f84a4e4beaa1b44d4ba532b3be0f3ee58da68b1",
+        "modulus_cap_range": [
+          72,
+          328
+        ],
+        "modulus_sha256": "d4acdb2b2d7ed7f6b904e970fb78d6d3f7589dd313e76a133350e73455f4143e",
+        "public_key_spki_der_sha256": "f5c05c3262752322ee5a0f312e41367ec98dc359af3000a4be806c40d2f1df89",
+        "signature_cap_range": [
+          328,
+          584
+        ],
+        "signature_sha256": "e20852efa336f82bdc1559754c943f06cf3f964152548bf9f749963e1e1189bf",
+        "selected_records": [
+          {
+            "record_index": 0,
+            "cap_range": [
+              31462572,
+              33558528
+            ]
+          },
+          {
+            "record_index": 2,
+            "cap_range": [
+              31461376,
+              31462523
+            ]
+          },
+          {
+            "record_index": 3,
+            "cap_range": [
+              29365420,
+              31461376
+            ]
+          },
+          {
+            "record_index": 5,
+            "cap_range": [
+              29364224,
+              29365371
+            ]
+          },
+          {
+            "record_index": 6,
+            "cap_range": [
+              29233152,
+              29364224
+            ]
+          },
+          {
+            "record_index": 7,
+            "cap_range": [
+              29102080,
+              29233152
+            ]
+          },
+          {
+            "record_index": 14,
+            "cap_range": [
+              16781312,
+              28573696
+            ]
+          },
+          {
+            "record_index": 15,
+            "cap_range": [
+              1244156,
+              16781312
+            ]
+          },
+          {
+            "record_index": 17,
+            "cap_range": [
+              139264,
+              1244107
+            ]
+          }
+        ],
+        "selected_record_count": 9,
+        "selected_payload_bytes": 32890733,
+        "payload_bytes_outside_this_message": 663699,
+        "layout_cap_range_including_terminator": [
+          1112,
+          1616
+        ],
+        "layout_sha256": "513e4247c17063062fa11bde234d4e66257fcea7e1ead712c110fa6655cfd7df",
+        "layout_nonterminal_records": 20,
+        "message_bytes": 32891237
+      },
+      "key_signature": {
+        "message_kind": "first_certificate_record",
+        "message_cap_range": [
+          32,
+          584
+        ],
+        "verified": true,
+        "message_sha256": "256be95122458a4ea6e4487f2005df7d31c0bb9112323bfbcd034b15f44dae5d",
+        "modulus_cap_range": [
+          600,
+          856
+        ],
+        "modulus_sha256": "536a4335b3e2ab0efb20d84f69cafb4b6a03375f2ea5e631329e17a48ba89f19",
+        "public_key_spki_der_sha256": "6c3f50921ab69b96fa18234b501e308955972bc2f522dc73347a6eb37c65b63b",
+        "signature_cap_range": [
+          856,
+          1112
+        ],
+        "signature_sha256": "f98c6e0cf635206541d1cb64afc39bfaf9d9369cd02289e3f4a919fd5b12fda6"
+      },
+      "negative_controls": {
+        "payload_signature": [
+          {
+            "message_kind": "selected_payload_without_layout",
+            "message_sha256": "64eb16484d6d8e18e68ce6b1b4cda6dd9ace02109d3a16189594193bedda9254",
+            "verified": false
+          },
+          {
+            "message_kind": "whole_contiguous_payload",
+            "message_sha256": "657d226b98ead47484a5313c4e6cb995ee14a77ad82aee82e71bb626376ddb8f",
+            "verified": false
+          }
+        ],
+        "key_signature": {
+          "message_kind": "first_public_modulus",
+          "message_cap_range": [
+            72,
+            328
+          ],
+          "message_sha256": "d4acdb2b2d7ed7f6b904e970fb78d6d3f7589dd313e76a133350e73455f4143e",
+          "verified": false
+        }
+      },
+      "independent_oem_trust_anchor": null,
+      "hardware_acceptance": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-trx50-sage-wifi-a",
+      "model": "Pro WS TRX50-SAGE WIFI A",
+      "version": "0705",
+      "cap_sha256": "43b27263ad8a07aeed6a8285f7ddf40e33e51ecef45c5676db1f14d60a94019b",
+      "cap_bytes": 33558528,
+      "capsule_flags": 65537,
+      "payload_cap_range": [
+        4096,
+        33558528
+      ],
+      "payload_signature": {
+        "verified": true,
+        "message_sha256": "e0f134b98324bcd9e7ebb635dfd61ebcfd93d5c49ccdfcee582b42609b9d514d",
+        "modulus_cap_range": [
+          72,
+          328
+        ],
+        "modulus_sha256": "d4acdb2b2d7ed7f6b904e970fb78d6d3f7589dd313e76a133350e73455f4143e",
+        "public_key_spki_der_sha256": "f5c05c3262752322ee5a0f312e41367ec98dc359af3000a4be806c40d2f1df89",
+        "signature_cap_range": [
+          328,
+          584
+        ],
+        "signature_sha256": "cc4df8cb52f648dd53f9fccf9534e117bce9a2bd5775b5369c1bfc703f39a9bc",
+        "selected_records": [
+          {
+            "record_index": 0,
+            "cap_range": [
+              31462572,
+              33558528
+            ]
+          },
+          {
+            "record_index": 2,
+            "cap_range": [
+              31461376,
+              31462523
+            ]
+          },
+          {
+            "record_index": 3,
+            "cap_range": [
+              29365420,
+              31461376
+            ]
+          },
+          {
+            "record_index": 5,
+            "cap_range": [
+              29364224,
+              29365371
+            ]
+          },
+          {
+            "record_index": 6,
+            "cap_range": [
+              29233152,
+              29364224
+            ]
+          },
+          {
+            "record_index": 7,
+            "cap_range": [
+              29102080,
+              29233152
+            ]
+          },
+          {
+            "record_index": 14,
+            "cap_range": [
+              16781312,
+              28573696
+            ]
+          },
+          {
+            "record_index": 15,
+            "cap_range": [
+              1245420,
+              16781312
+            ]
+          },
+          {
+            "record_index": 17,
+            "cap_range": [
+              139264,
+              1245371
+            ]
+          }
+        ],
+        "selected_record_count": 9,
+        "selected_payload_bytes": 32890733,
+        "payload_bytes_outside_this_message": 663699,
+        "layout_cap_range_including_terminator": [
+          1112,
+          1616
+        ],
+        "layout_sha256": "cdf36d34ea5eae12de6b57e075a2dba320d70241d60baa47b62a56faaca6dade",
+        "layout_nonterminal_records": 20,
+        "message_bytes": 32891237
+      },
+      "key_signature": {
+        "message_kind": "first_certificate_record",
+        "message_cap_range": [
+          32,
+          584
+        ],
+        "verified": true,
+        "message_sha256": "36e02eae087e0d031457385d9337212e7465f398ae5f862c519fcd3863422541",
+        "modulus_cap_range": [
+          600,
+          856
+        ],
+        "modulus_sha256": "536a4335b3e2ab0efb20d84f69cafb4b6a03375f2ea5e631329e17a48ba89f19",
+        "public_key_spki_der_sha256": "6c3f50921ab69b96fa18234b501e308955972bc2f522dc73347a6eb37c65b63b",
+        "signature_cap_range": [
+          856,
+          1112
+        ],
+        "signature_sha256": "5baab9d352212d32f7e3ec4ae3af755b011186db12489f5b0a72d8cd15bfe189"
+      },
+      "negative_controls": {
+        "payload_signature": [
+          {
+            "message_kind": "selected_payload_without_layout",
+            "message_sha256": "ec1dbcbd71bf618e354b84512b2d6fe0030b65a0b64a71268f217e4413c02723",
+            "verified": false
+          },
+          {
+            "message_kind": "whole_contiguous_payload",
+            "message_sha256": "33bafb6b51fa510ce6700553f2e6cc1bf61eed022b88296afe96611147b3988b",
+            "verified": false
+          }
+        ],
+        "key_signature": {
+          "message_kind": "first_public_modulus",
+          "message_cap_range": [
+            72,
+            328
+          ],
+          "message_sha256": "d4acdb2b2d7ed7f6b904e970fb78d6d3f7589dd313e76a133350e73455f4143e",
+          "verified": false
+        }
+      },
+      "independent_oem_trust_anchor": null,
+      "hardware_acceptance": "UNVERIFIED_ON_HW"
+    }
+  ]
+}

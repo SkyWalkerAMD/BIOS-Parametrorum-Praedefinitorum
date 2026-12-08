@@ -1,0 +1,26 @@
+# OEM downloads, extraction trees (including unpacked/ and ifr/), local reports
+# and the detailed orchestration ledger stay on the evidence workstation.
+/bios_raw/
+/work/
+/tools/
+
+# Firmware, third-party executables, archives and disks may be release assets,
+# but are never source files in this repository.
+*.[Cc][Aa][Pp]
+*.[Rr][Oo][Mm]
+*.[Ff][Dd]
+*.[Bb][Ii][Nn]
+*.[Ee][Xx][Ee]
+*.efi
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.img
+*.qcow2
+*.vhdx
+*.dump/
+*.tmp
+*.part
+__pycache__/
+*.py[cod]

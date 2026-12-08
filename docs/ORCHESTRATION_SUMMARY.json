@@ -1,0 +1,239 @@
+{
+  "local_date": "2026-12-08",
+  "standard_roles": 110,
+  "actual_child_dispatches": 122,
+  "accepted_with_ledger_row": 122,
+  "reports_on_disk": 122,
+  "finished_child_turns": 122,
+  "actual_rework_agents": 12,
+  "rework": [
+    {
+      "task": "hero_r01",
+      "board_slug": "asus-rog-maximus-z790-hero",
+      "source_tasks": [
+        "hero_s04",
+        "hero_s08",
+        "hero_s10"
+      ],
+      "status": "PASS"
+    },
+    {
+      "task": "creator_r01",
+      "board_slug": "asus-proart-z790-creator-wifi",
+      "source_tasks": [
+        "creator_s03"
+      ],
+      "status": "completed_static_registration_rework"
+    },
+    {
+      "task": "w790e_r01",
+      "board_slug": "asus-pro-ws-w790e-sage-se",
+      "source_tasks": [
+        "w790e_s05",
+        "w790e_s06"
+      ],
+      "status": "PASS_STATIC_R01"
+    },
+    {
+      "task": "w890_r01",
+      "board_slug": "asus-pro-ws-w890-sage",
+      "source_tasks": [
+        "w890_s08",
+        "w890_s10"
+      ],
+      "status": "completed_static_rework"
+    },
+    {
+      "task": "w790ace_r01",
+      "board_slug": "asus-pro-ws-w790-ace",
+      "source_tasks": [
+        "w790ace_s09"
+      ],
+      "status": "PASS_STATIC_R01"
+    },
+    {
+      "task": "w890e_r01",
+      "board_slug": "asus-pro-ws-w890e-sage-se",
+      "source_tasks": [
+        "w890e_s10"
+      ],
+      "status": "PASS_STATIC_R01"
+    },
+    {
+      "task": "wrx90_r01",
+      "board_slug": "asus-pro-ws-wrx90e-sage-se",
+      "source_tasks": [
+        "wrx90_s05",
+        "wrx90_s08"
+      ],
+      "status": "PASS_STATIC_R01"
+    },
+    {
+      "task": "trx50a_r01",
+      "board_slug": "asus-pro-ws-trx50-sage-wifi-a",
+      "source_tasks": [
+        "trx50a_s05",
+        "trx50a_s08"
+      ],
+      "status": "STATIC_REWORK_VERIFIED"
+    },
+    {
+      "task": "trx50_r01",
+      "board_slug": "asus-pro-ws-trx50-sage-wifi",
+      "source_tasks": [
+        "trx50_s05",
+        "trx50_s08"
+      ],
+      "status": "PASS_STATIC_R01"
+    },
+    {
+      "task": "global_r01",
+      "board_slug": null,
+      "source_tasks": [
+        "g01"
+      ],
+      "status": "PASS_STATIC_R01"
+    },
+    {
+      "task": "global_r02",
+      "board_slug": null,
+      "source_tasks": [
+        "g05",
+        "g09"
+      ],
+      "status": "PASS_STATIC_R02"
+    },
+    {
+      "task": "global_r03",
+      "board_slug": null,
+      "source_tasks": [
+        "g09"
+      ],
+      "status": "PASS_STATIC_METADATA_RECONCILED"
+    }
+  ],
+  "child_model_and_effort_verified": 122,
+  "coordinator_turn_configuration": [
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "max"
+    }
+  ],
+  "observed_peak_active_child_turns": 16,
+  "execution_by_wave": {
+    "0": 1,
+    "1": 27,
+    "2": 63,
+    "3": 19,
+    "4": 6,
+    "5": 6
+  },
+  "boards": [
+    {
+      "board_slug": "asus-rog-maximus-z790-hero",
+      "dispatched": 12,
+      "board_qa_status": "PASS",
+      "public_map_records": 1091,
+      "new_supplemental_records": 0,
+      "unique_public_questions": 1091,
+      "board_qa_sha256": "2a067fa8119a3b12fa0a830db928772004e4e8a16c9b5e67c446833e4f944943"
+    },
+    {
+      "board_slug": "asus-proart-z790-creator-wifi",
+      "dispatched": 12,
+      "board_qa_status": "PASS_STATIC_WITH_OEM_FINDINGS",
+      "public_map_records": 962,
+      "new_supplemental_records": 0,
+      "unique_public_questions": 962,
+      "board_qa_sha256": "a55792582ba42b4d458b51c553e70da39c7903d22e1ff463f147a9a4e6fbc57a"
+    },
+    {
+      "board_slug": "asus-pro-ws-w790e-sage-se",
+      "dispatched": 12,
+      "board_qa_status": "PASS_STATIC",
+      "public_map_records": 515,
+      "new_supplemental_records": 0,
+      "unique_public_questions": 515,
+      "board_qa_sha256": "01af41821c6fad49709f9d766b45d87b43ae144507f5530179b7cefd1b3425be"
+    },
+    {
+      "board_slug": "asus-pro-ws-w790-ace",
+      "dispatched": 12,
+      "board_qa_status": "PASS_STATIC",
+      "public_map_records": 601,
+      "new_supplemental_records": 0,
+      "unique_public_questions": 601,
+      "board_qa_sha256": "dbd2f5982ecfa49516759d757ea0f2a84dab6e12b93e954681189005dfc32d56"
+    },
+    {
+      "board_slug": "asus-pro-ws-w890e-sage-se",
+      "dispatched": 12,
+      "board_qa_status": "PASS_STATIC_AFTER_R01",
+      "public_map_records": 1981,
+      "new_supplemental_records": 5,
+      "unique_public_questions": 1986,
+      "board_qa_sha256": "828204b63f85a9e1873ec1a91082ad9895e12516809f2ab070b668aad2689e36"
+    },
+    {
+      "board_slug": "asus-pro-ws-w890-sage",
+      "dispatched": 12,
+      "board_qa_status": "PASS_STATIC",
+      "public_map_records": 868,
+      "new_supplemental_records": 0,
+      "unique_public_questions": 868,
+      "board_qa_sha256": "ac238b27c9d02df7188f90033d2abcde6c9c17d21d65824ac0b36ec9659c65ea"
+    },
+    {
+      "board_slug": "asus-pro-ws-wrx90e-sage-se",
+      "dispatched": 12,
+      "board_qa_status": "PASS_STATIC",
+      "public_map_records": 1183,
+      "new_supplemental_records": 0,
+      "unique_public_questions": 1183,
+      "board_qa_sha256": "29c3767038fa29f35af621d6d27ad14f67a4676b560483ff1c925595d2d9a80e"
+    },
+    {
+      "board_slug": "asus-pro-ws-trx50-sage-wifi",
+      "dispatched": 12,
+      "board_qa_status": "PASS_STATIC",
+      "public_map_records": 1413,
+      "new_supplemental_records": 0,
+      "unique_public_questions": 1413,
+      "board_qa_sha256": "b80a422c6cbcd6c76d9ad9abf4e78ea06c907dd05354d674f144adf2f4af2d68"
+    },
+    {
+      "board_slug": "asus-pro-ws-trx50-sage-wifi-a",
+      "dispatched": 12,
+      "board_qa_status": "PASS_STATIC_ONLY",
+      "public_map_records": 1578,
+      "new_supplemental_records": 0,
+      "unique_public_questions": 1578,
+      "board_qa_sha256": "a8a6d7fe77a0e6b8b238affb1d3d219d4b3311e165c71754bca6ff50e3481bb7"
+    }
+  ],
+  "total_published_map_rows": 10192,
+  "total_supplemental_records": 5,
+  "total_unique_public_questions": 10197,
+  "locked_extractor_coverage": {
+    "report_nodes": 30572,
+    "form_packages": 152,
+    "string_packages": 943,
+    "text_renderings": 419,
+    "failed_tree_nodes": 0
+  },
+  "tiano_label_audit": {
+    "total": 578,
+    "match": 1,
+    "mismatch": 577,
+    "unrendered": 0
+  },
+  "verified_embedded_capsule_signatures": 18,
+  "verified_oem_zips": 9,
+  "verified_oem_caps": 9,
+  "oem_zip_bytes": 140439675,
+  "oem_cap_bytes": 436244480,
+  "ledger_sha256": "5cae56e71c5e0f679a020cec32e78430b624d8d81cb55ee4bccba24e509ba76f",
+  "runtime_receipt_sha256": "398901c813ccc806e8837f5add4bac612933332b00bd60264b42e3354116cf06",
+  "full_ledger": "work/orchestration_ledger.json",
+  "hardware": "UNVERIFIED_ON_HW"
+}

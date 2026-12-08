@@ -1,0 +1,380 @@
+{
+  "board_slug": "asus-pro-ws-w890-sage",
+  "model": "Pro WS W890-SAGE",
+  "prefix": "ASUS-W890-SAGE",
+  "chipset": "Intel W890",
+  "socket": "LGA4710-2",
+  "support_url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE",
+  "baseline": {
+    "version": "0603",
+    "date": "2026-08-21",
+    "is_beta": false,
+    "download_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-W890-SAGE-ASUS-0603.ZIP",
+    "zip_path": "bios_raw/asus-pro-ws-w890-sage/Pro-WS-W890-SAGE-ASUS-0603.ZIP",
+    "cap_path": "bios_raw/asus-pro-ws-w890-sage/Pro-WS-W890-SAGE-ASUS-0603.CAP",
+    "zip_sha256": "4a09919476a7bc8502dc49602751814b986a53697a15a60dfd1581ead5c0c346",
+    "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+    "vendor_sha256": "4a09919476a7bc8502dc49602751814b986a53697a15a60dfd1581ead5c0c346",
+    "vendor_sha256_object": "zip"
+  },
+  "flashback_name": "A5710.CAP",
+  "automatic_flashback_rename_allowed": true,
+  "flashback_conflict": null,
+  "channels": {
+    "EZ_Flash": {
+      "documented": true,
+      "stock_baseline": "0603",
+      "hardware_acceptance": null,
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/techspec/",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE"
+      ],
+      "note": "本型号规格列出 EzFlash。0507 官方发布说明明确要求通过 EzFlash 传入下载的 ZIP 来自动更新 ME；0603 官方单独列出 ME 19.10.6.1494。"
+    },
+    "USB_BIOS_FlashBack": {
+      "documented": true,
+      "oem_filename": "A5710.CAP",
+      "hardware_acceptance": null,
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/techspec/"
+      ],
+      "note": "0603 发布说明指定 A5710.CAP，S01 已核 CAP 中同名字符串。0507 发布说明指出 FlashBack 不会自动更新 ME；0603 发布说明未单独重述 ME 通道行为。"
+    },
+    "ASUS_CrashFree_BIOS_3": {
+      "documented": true,
+      "service": "OEM recovery",
+      "hardware_acceptance": null,
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/techspec/"
+      ]
+    },
+    "BMC_IPMI": {
+      "oem_management_hardware": "另购 ASUS IPMI 扩展卡，主板带 BMC 接口。",
+      "ipmi_card_documented": true,
+      "card_installed": null,
+      "host_bios_oob_update_documented_for_exact_model": null,
+      "hardware_acceptance": null,
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/techspec/",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/",
+        "https://dlcdnets.asus.com/pub/ASUS/mb/Add-on_card/IPMI_EXPANSION_CARD/Compatible_Model_List.pdf",
+        "https://dlcdnets.asus.com/pub/ASUS/mb/Add-on_card/IPMI_EXPANSION_CARD/IPMI_Expansion_Card_FAQ_EN.pdf"
+      ],
+      "note": "官网支持此卡的远程管理。ASUS 卡说明区分远程管理和视主板而异的主 BIOS 写入功能；所查 Remote BIOS Forced Update 表无 W890-SAGE 行。"
+    },
+    "AMI_AFU": {
+      "board_specific_oem_route": null,
+      "hardware_acceptance": null,
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/techspec/"
+      ],
+      "note": "所查 ASUS 板级规格、BIOS 下载页及原包未列 AFU 为本型号官方更新渠道。"
+    },
+    "Intel_FPT": {
+      "board_specific_oem_route": null,
+      "hardware_acceptance": null,
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/techspec/"
+      ],
+      "note": "所查 ASUS 板级资料未列 FPT 为本型号官方更新渠道，当前板的 SPI/ME 写权限未知。"
+    },
+    "external_programmer": {
+      "board_specific_oem_route": null,
+      "hardware_acceptance": null,
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/techspec/"
+      ],
+      "note": "所查 ASUS 板级资料未列外部编程器为面向用户的更新通道，板上芯片配置及设备个体数据未经实机读取。"
+    }
+  },
+  "security_summary": [
+    "原厂 CAP 的两份 RSA-2048-PSS/SHA-256 签名均通过离线验证。第一份签署 ROM 布局表按记录顺序选定的 14 段载荷（共 26,075,087 字节），随后纳入含终止项的完整布局表。第二份签署第一把公钥的 256 字节模数。OEM 信任锚、签名私钥归属及实板更新接受性仍待核实。",
+    "FIT 共 9 项，包含启动 ACM、KM 和 BPM。镜像内两份 RSA-3072-PSS/SHA-256 签名和 KM 对 BPM 公钥的 SHA-384 引用均通过离线复核。BPM 声明的 3 段 IBB 共 5,920,384 字节，按序重算的 SHA-1、SHA-256、SHA-384 与 SM3 全部匹配。",
+    "IFD 区表分配 Descriptor、ME、BIOS 和全 0xFF 的 FLREG9。GbE 区槽未分配。22 个可定位的 FV 头部校验通过，另有 5 个解压后嵌套卷。",
+    "原始 CAP 及 ZIP 成员中未发现有完整边界的 AMI PFAT 包。解压所得的两个驱动含 PFAT 标记，目标机器的 BIOS Guard 更新策略仍为未知。"
+  ],
+  "evidence": [
+    {
+      "path": "bios_raw/asus-pro-ws-w890-sage/Pro-WS-W890-SAGE-ASUS-0603.CAP",
+      "sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+      "role": "原始 CAP 坐标和证书"
+    },
+    {
+      "path": "bios_raw/asus-pro-ws-w890-sage/GetPDBIOS.json",
+      "role": "0603 发布说明、ZIP SHA-256 与 A5710.CAP"
+    },
+    {
+      "path": "work/asus-pro-ws-w890-sage/ifr/index.json",
+      "role": "38 个 HII 载荷及英语渲染的哈希索引"
+    },
+    {
+      "path": "work/asus-pro-ws-w890-sage/ifr/varstores.json",
+      "role": "137 个 IFR VarStore 声明"
+    },
+    {
+      "path": "work/asus-pro-ws-w890-sage/ifr/nvar_defaults_index.json",
+      "role": "三份 StdDefaults，树行 1730、2422、3169"
+    },
+    {
+      "path": "work/asus-pro-ws-w890-sage/reports/S02_security.json",
+      "role": "FIT、KM、BPM、外层证书和通道"
+    },
+    {
+      "path": "work/asus-pro-ws-w890-sage/reports/S10_dxe_behavior.json",
+      "role": "预设、User Profile、复位行为和分层消费者，结合 R01 勘误查阅"
+    },
+    {
+      "path": "work/asus-pro-ws-w890-sage/reports/S11_evidence/verify.py",
+      "role": "独立复算 CAP、IBB、NVAR、HII 与已发布映射"
+    },
+    {
+      "path": "work/asus-pro-ws-w890-sage/reports/S11_evidence/binary_review.json",
+      "role": "逐角色行号、字节与字段复核"
+    },
+    {
+      "url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE",
+      "role": "本板原厂固件发布记录"
+    },
+    {
+      "url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/techspec/",
+      "role": "原厂硬件配置、EZ Flash、CrashFree、FlashBack、IPMI 扩展卡"
+    },
+    {
+      "path": "work/asus-pro-ws-w890-sage/reports/R01.json",
+      "role": "S08 与 S10 原始报告勘误"
+    }
+  ],
+  "limitations": [
+    "芯片安全熔丝、实际 Verified/Measured Boot 策略、SPI 写保护、OEM 升级认证和个别更新通道的硬件接受性均为 UNVERIFIED_ON_HW。",
+    "采信的表单位于 0603 的已绑定英语 HII 包。CPU 型号、DIMM、选装 IPMI 卡、回调换算、动态菜单、最终寄存器或训练结果及断电持久性尚待实板测量。",
+    "主机 BIOS 的 IPMI 带外更新、AFU、FPT 和外部编程器均缺少此型号的验证依据。正常更新与恢复按华硕相应版号的说明执行。"
+  ],
+  "hardware": "UNVERIFIED_ON_HW",
+  "custom_image_release": "HOLD",
+  "security_checks": {
+    "coordinates": "原 CAP 首字节为 0，区间采用半开区间。",
+    "outer_certificate_type": "A7717414-C616-4977-9420-844712A735BF",
+    "outer_signature_verification": true,
+    "fit_cap": "0x3e2d980",
+    "fit_entries": 9,
+    "manifest_signatures": {
+      "KM": {
+        "start": 65860224,
+        "end": 65861093,
+        "key": 65860308,
+        "modulus_sha384": "877b5928aeacc431d97878db27604675e1fe1f96c1e039ee219dbad916de9c36792d43cd4e844728958a2f9c97decbe9"
+      },
+      "BPM": {
+        "start": 65858944,
+        "end": 65860133,
+        "key": 65859348,
+        "modulus_sha384": "bc38535ad62ff662b239da234ad4471b4c8e2d2b64f66616d3f94df764e36aa23a20468ca1c21f355a9d25d027ebc9ec"
+      }
+    },
+    "km_to_bpm_key_digest_verified": true,
+    "ibb": [
+      {
+        "descriptor": "0x3ecee78",
+        "cap_start": "0x3a41000",
+        "cap_end_exclusive": "0x3e25000",
+        "bytes": 4079616
+      },
+      {
+        "descriptor": "0x3ecee84",
+        "cap_start": "0x3e3f000",
+        "cap_end_exclusive": "0x3eced40",
+        "bytes": 589120
+      },
+      {
+        "descriptor": "0x3ecee90",
+        "cap_start": "0x3ecf6c0",
+        "cap_end_exclusive": "0x4001000",
+        "bytes": 1251648
+      }
+    ],
+    "ibb_bytes": 5920384,
+    "ibb_digests": {
+      "sha384": {
+        "cap_offset": "0x3ecede0",
+        "digest": "0d6deee0a0427e96a909b16b8eb7aba42d98bf7fe48211f402cc9b45968edc94af5e066137ea65fa95224beaaaeea881"
+      },
+      "sha1": {
+        "cap_offset": "0x3ecee14",
+        "digest": "0f1f99b7d8d9f00e1900ce63d67593497ae51d06"
+      },
+      "sha256": {
+        "cap_offset": "0x3ecee2c",
+        "digest": "d28c72e2810f68afddc0b73490fecc528f4ca9d53e240359d74c703a07f13349"
+      },
+      "sm3": {
+        "cap_offset": "0x3ecee50",
+        "digest": "2bad22aa3693c4a6886e0d75493b70980db9cf1d42374ac70e4473918db4dea3"
+      }
+    },
+    "hardware_fused_root": null,
+    "hardware_boot_guard_policy": null,
+    "bios_guard_enforcement": null
+  },
+  "factory_defaults": {
+    "tree_lines": [
+      1730,
+      2422,
+      3169
+    ],
+    "direct_cap_header_offsets": [
+      "0x35e1090",
+      "0x3f11cfc"
+    ],
+    "nested_lzma": {
+      "outer_section_cap": "0x1841090",
+      "outer_decoded_sha256": "1d1211567e7dea37ea912b3475661a3bdafccd87a7155248947fb8aea6f0a62d",
+      "inner_ffs_in_first_decoded_stream": "0xe04738",
+      "inner_decoded_sha256": "cf8649a2f09d84569e2c3726a86d068d99a9090fca19ec913ef9a39aad066a0a",
+      "nvar_in_inner_decoded_stream": 4
+    },
+    "named_stddefaults_copies": 3,
+    "members_per_copy": 49,
+    "record_sha256": "2ab622edb87e63f1189e050d3abf44c4671a78d67d63824d62968f1510a4e6ba",
+    "header_bytes": 23,
+    "value_bytes": 44076,
+    "physical_size_exceptions": [
+      {
+        "form_package_key": 3,
+        "module_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+        "opcode_offset": 354033,
+        "store": "PlatformLang",
+        "guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+        "ifr_bytes": 2,
+        "physical": 6
+      },
+      {
+        "form_package_key": 7,
+        "module_sha256": "9171bea2ca25c3cf6882f75ebdf05d1af3ebf1d98285ff865e9a2cb685ef827d",
+        "opcode_offset": 32222,
+        "store": "Setup",
+        "guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "ifr_bytes": 891,
+        "physical": 413
+      }
+    ],
+    "ifr": {
+      "declarations_by_default_id": {
+        "0": 22,
+        "1": 22
+      },
+      "explicit_default_opcodes_by_id": {
+        "0": 1124,
+        "1": 152
+      },
+      "oneof_option_opcodes_with_default_bits": 953,
+      "evidence": [
+        "ifr-defaults",
+        "socket-default-classes",
+        "safe-boot-interface"
+      ]
+    },
+    "named_mfgdefaults_records": 0,
+    "physical_mfgdefaults": null,
+    "profile_slots": [
+      1,
+      8
+    ],
+    "profile_slot_payload_layout": null,
+    "live_reset_precedence": null
+  },
+  "raw_prompt_variants": [
+    {
+      "module_sha256": "5fe7dec2136afb0f543efb07ea4ed52196104c209b4bf744ebd8f042f0515162",
+      "module_offset": 292467,
+      "line": 2803,
+      "source": "work/asus-pro-ws-w890-sage/ifr/405a62348e8cba33-wn55kf32/5fe7dec2136afb0f543efb07/body.bin.0.0.en-US.uefi.ifr.txt",
+      "raw_prompt": "Uncore Freq Control\r\n(COMPUTE)",
+      "display_prompt": "Uncore Freq Control (COMPUTE)",
+      "prompt_token": 2820,
+      "english_string_module_offset": 643112,
+      "embedded_line_break_utf16le": "0d000a00"
+    },
+    {
+      "module_sha256": "5fe7dec2136afb0f543efb07ea4ed52196104c209b4bf744ebd8f042f0515162",
+      "module_offset": 292509,
+      "line": 2813,
+      "source": "work/asus-pro-ws-w890-sage/ifr/405a62348e8cba33-wn55kf32/5fe7dec2136afb0f543efb07/body.bin.0.0.en-US.uefi.ifr.txt",
+      "raw_prompt": "Uncore Freq Ratio\r\n(COMPUTE)",
+      "display_prompt": "Uncore Freq Ratio (COMPUTE)",
+      "prompt_token": 2822,
+      "english_string_module_offset": 643228,
+      "embedded_line_break_utf16le": "0d000a00"
+    },
+    {
+      "module_sha256": "5fe7dec2136afb0f543efb07ea4ed52196104c209b4bf744ebd8f042f0515162",
+      "module_offset": 292537,
+      "line": 2818,
+      "source": "work/asus-pro-ws-w890-sage/ifr/405a62348e8cba33-wn55kf32/5fe7dec2136afb0f543efb07/body.bin.0.0.en-US.uefi.ifr.txt",
+      "raw_prompt": "Uncore Freq Control\r\n(IO)",
+      "display_prompt": "Uncore Freq Control (IO)",
+      "prompt_token": 2821,
+      "english_string_module_offset": 643175,
+      "embedded_line_break_utf16le": "0d000a00"
+    },
+    {
+      "module_sha256": "5fe7dec2136afb0f543efb07ea4ed52196104c209b4bf744ebd8f042f0515162",
+      "module_offset": 292579,
+      "line": 2828,
+      "source": "work/asus-pro-ws-w890-sage/ifr/405a62348e8cba33-wn55kf32/5fe7dec2136afb0f543efb07/body.bin.0.0.en-US.uefi.ifr.txt",
+      "raw_prompt": "Uncore Freq Ratio\r\n(IO)",
+      "display_prompt": "Uncore Freq Ratio (IO)",
+      "prompt_token": 2823,
+      "english_string_module_offset": 643287,
+      "embedded_line_break_utf16le": "0d000a00"
+    }
+  ],
+  "menu_scope": {
+    "basis": "每个问题与各个选项有自己的局部条件。进入表单还会经过 Ref 及其守卫。",
+    "cpu_refs": "work/asus-pro-ws-w890-sage/reports/S04_cpu_freq.json#/menu_references",
+    "voltage_refs": "work/asus-pro-ws-w890-sage/reports/S05_cpu_volt_vrm.json#/menu_links",
+    "mesh_refs": "work/asus-pro-ws-w890-sage/reports/S08_cache_mesh.json#/navigation_findings",
+    "platform_refs": "work/asus-pro-ws-w890-sage/reports/S09_func_platform.json#/incoming_form_navigation"
+  },
+  "unresolved_parameters": {
+    "cpu_bclk_control": null,
+    "p_e_core_split": null,
+    "vf_individual_frequency_points": null,
+    "continuous_ac_loadline": null,
+    "continuous_dc_loadline": null,
+    "vccin_aux": null,
+    "dram_gear_control": null,
+    "expo_selector": null,
+    "vdd2_vccsa_tx_vddq_named_values": null,
+    "iod_north_south_dedicated_mesh_voltage": null,
+    "named_vtd_master": null,
+    "csm_master": null,
+    "effective_secure_boot": null,
+    "installed_ipmi_card": null
+  },
+  "capsule_verification": {
+    "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+    "algorithm": "RSA-2048-PSS/SHA-256",
+    "payload_signature": {
+      "verified": true,
+      "signed_object": "按 ROM 布局表顺序选定的载荷片段，随后为包含终止项的完整布局表",
+      "selected_record_count": 14,
+      "selected_payload_bytes": 26075087,
+      "message_bytes": 26075879,
+      "message_sha256": "8673e7c1bce69df01a0587e9cd484c0842c0f11476c270aa28a0773ef54f5c94"
+    },
+    "secondary_signature": {
+      "verified": true,
+      "signed_object": "第一把公钥的 256 字节模数",
+      "message_kind": "first_public_modulus",
+      "message_bytes": 256,
+      "message_sha256": "44f163934b42284c9a646a6ac5d59f6798b98170cd6b20c2ed483c96567ffa1e"
+    },
+    "hardware": "UNVERIFIED_ON_HW",
+    "evidence": "docs/CAPSULE_SIGNATURES.json"
+  }
+}

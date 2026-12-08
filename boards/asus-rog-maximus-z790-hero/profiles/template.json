@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "board_slug": "asus-rog-maximus-z790-hero",
+  "bios_version": "3301",
+  "cap_sha256": "c93788ae4d460be219ba8d2c3fd13b39ac997252c3d2fb7ffbc3b96b656f6f96",
+  "profile": "OEM-Review",
+  "mode": "review-only",
+  "settings": []
+}

@@ -1,0 +1,504 @@
+{
+  "board_slug": "asus-pro-ws-trx50-sage-wifi-a",
+  "model": "Pro WS TRX50-SAGE WIFI A",
+  "prefix": "ASUS-TRX50-SAGE-WIFI-A",
+  "chipset": "AMD TRX50",
+  "socket": "sTR5",
+  "support_url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi-a/helpdesk_bios?model2Name=Pro-WS-TRX50-SAGE-WIFI-A",
+  "baseline": {
+    "version": "0705",
+    "date": "2026-10-28",
+    "is_beta": false,
+    "download_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-TRX50-SAGE-WIFI-A-ASUS-0705.zip?model=Pro%20WS%20TRX50-SAGE%20WIFI%20A",
+    "zip_path": "bios_raw/asus-pro-ws-trx50-sage-wifi-a/Pro-WS-TRX50-SAGE-WIFI-A-ASUS-0705.zip",
+    "cap_path": "bios_raw/asus-pro-ws-trx50-sage-wifi-a/Pro-WS-TRX50-SAGE-WIFI-A-ASUS-0705.CAP",
+    "zip_sha256": "2cf78c846af6fa9b67edb928d8d14770428acdaf24ee1b4a0d0599044bedb833",
+    "cap_sha256": "43b27263ad8a07aeed6a8285f7ddf40e33e51ecef45c5676db1f14d60a94019b",
+    "vendor_sha256": "2cf78c846af6fa9b67edb928d8d14770428acdaf24ee1b4a0d0599044bedb833",
+    "vendor_sha256_object": "zip"
+  },
+  "flashback_name": null,
+  "automatic_flashback_rename_allowed": false,
+  "flashback_conflict": {
+    "release_notes": "A5492.CAP",
+    "oem_cap_and_manual": "A5692.CAP",
+    "decision": "BLOCK_AUTOMATIC_RENAME",
+    "official_model_manual": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_TRX50-SAGE_WIFI_A/E26245_Pro_WS_TRX50-SAGE_WIFI_A_EM_WEB.pdf",
+    "manual_page": 13,
+    "cap_filename_offsets": [
+      "0x1C01F55",
+      "0x1E01F55"
+    ],
+    "official_oem_model": "Pro-WS-TRX50-SAGE-WIFI-A",
+    "vendor_clarification": null
+  },
+  "channels": [
+    {
+      "name": "ASUS EZ Flash Utility",
+      "role": "Documented normal update with the unchanged A-model OEM CAP when Setup is available.",
+      "model_manual_section": "3.2, p.64",
+      "oem_support": "DOCUMENTED",
+      "hardware_acceptance": "UNVERIFIED_ON_HW"
+    },
+    {
+      "name": "USB BIOS FlashBack",
+      "role": "Documented button and recovery port.",
+      "model_manual_section": "p.13 and 2.9, p.60",
+      "status": "BLOCKED_SHORT_NAME_CONFLICT",
+      "flashback_name": null,
+      "automatic_rename_allowed": false,
+      "release_0705": "A5492.CAP",
+      "cap_and_manual": "A5692.CAP",
+      "release_0617": "A5692.CAP",
+      "cap_filename_offsets": [
+        "0x1c01f55",
+        "0x1e01f55"
+      ],
+      "reason": "0705 publication, package and manual disagree. OEM clarification is required to select the canonical filename.",
+      "hardware_acceptance": "UNVERIFIED_ON_HW"
+    },
+    {
+      "name": "ASUS CrashFree BIOS 3",
+      "role": "Documented recovery into EZ Flash when the firmware recovery environment executes.",
+      "model_manual_section": "3.3, p.65",
+      "oem_support": "DOCUMENTED",
+      "hardware_acceptance": "UNVERIFIED_ON_HW",
+      "note": "The manual's generic ASUS.CAP alias is scoped to CrashFree."
+    },
+    {
+      "name": "ASUS IPMI Expansion Card / BMC",
+      "role": "Optional add-in card and BMC header.",
+      "model_manual_section": "pp.13 and 29",
+      "card_installed": null,
+      "card_installed_reason": "No physical inventory.",
+      "oem_support_for_realtime_board_sensors": true,
+      "oem_support_for_remote_forced_bios_update": false,
+      "status": "REMOTE_BIOS_FORCED_UPDATE_UNSUPPORTED_IN_ASUS_MATRIX",
+      "evidence_id": "ASUS IPMI matrix, AMD Platform / Pro WS TRX50-SAGE WIFI A, p.1"
+    },
+    {
+      "name": "AFU",
+      "model_specific_oem_route": null,
+      "reason": "No board-specific AFU update procedure appears in the 0705 package or the model manual."
+    },
+    {
+      "name": "Intel FPT",
+      "applicability": "NOT_APPLICABLE_AMD_PLATFORM"
+    },
+    {
+      "name": "External SPI programmer",
+      "model_specific_oem_route": null,
+      "reason": "The model manual p.60 directs failed recovery to ASUS service. The reviewed sources supply no model-specific programmer procedure."
+    }
+  ],
+  "security_summary": [
+    "0705 发布说明写 A5492.CAP，包内改名工具按 CAP 的板号记录得到 A5692.CAP，A 型号手册也写 A5692.CAP。FlashBack 短名留空，自动重命名已禁用。",
+    "AMI Aptio 胶囊头为 0x1000 字节，后接 32 MiB AMD 载荷。第一把内嵌公钥的 RSA-PSS/SHA-256 签名覆盖按布局表顺序拼接的 9 个片段（32,890,733 字节）及含终止记录的 504 字节布局表。第二把内嵌公钥的签名覆盖第一条证书记录，CAP 范围为 [0x20, 0x248)。两项均通过离线数学验签。",
+    "原 CAP 中 11 张相连的 AMD 目录通过 Fletcher-32 校验，18 个 APCB 引用的声明内容通过 sum8。PSB 启用状态、CPU 熔丝及启动时实际执行的硬件认证范围需读取真机证据。",
+    "A 型手册列出 EZ Flash 和 CrashFree BIOS 3。ASUS 兼容表仅为本板的选配 IPMI 卡列出传感器监控，远程强制更新列为不支持。定制镜像发布保持 HOLD。"
+  ],
+  "evidence": [
+    "work/asus-pro-ws-trx50-sage-wifi-a/reports/S01_fetch.json",
+    "work/asus-pro-ws-trx50-sage-wifi-a/reports/S02_security.json",
+    "work/asus-pro-ws-trx50-sage-wifi-a/reports/S03_hii_index.json",
+    "work/asus-pro-ws-trx50-sage-wifi-a/reports/S04_cpu_freq.json",
+    "work/asus-pro-ws-trx50-sage-wifi-a/reports/S05_cpu_volt_vrm.json",
+    "work/asus-pro-ws-trx50-sage-wifi-a/reports/S06_dram_freq_volt.json",
+    "work/asus-pro-ws-trx50-sage-wifi-a/reports/S07_dram_timings.json",
+    "work/asus-pro-ws-trx50-sage-wifi-a/reports/S08_cache_mesh.json",
+    "work/asus-pro-ws-trx50-sage-wifi-a/reports/S09_func_platform.json",
+    "work/asus-pro-ws-trx50-sage-wifi-a/reports/S10_dxe_behavior.json",
+    "work/asus-pro-ws-trx50-sage-wifi-a/reports/R01.json"
+  ],
+  "limitations": [
+    "硬件验证状态 UNVERIFIED_ON_HW。所装处理器、实际启用的 STP/SHP 分支、内存训练、SMU/VRM 生效值、冷暖启动持久性均待实测。",
+    "IFR 的标准和制造类别分别为 0 和 1。AMITSE 有两个默认变量读取点；独立 MfgDefaults 存储块、F5 实际取值顺序和工厂模板在首启时的优先级未知。",
+    "Setup 有 8 个 User Profile 槽的选择器及 Load/Save 机器码分派。槽的持久化格式、校验范围、跨版本兼容、Clear CMOS 后保留及 POST 失败回退阈值未知。",
+    "AMD CBS、AMD Overclocking 和 Ai Tweaker 使用不同变量。动态题号、回调换算、跨入口写回顺序须按真机固件和处理器确认。"
+  ],
+  "hardware": "UNVERIFIED_ON_HW",
+  "custom_image_release": "HOLD",
+  "branch_identity": {
+    "independent_model_branch": true,
+    "non_a_model": "Pro WS TRX50-SAGE WIFI",
+    "non_a_support_url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/helpdesk_bios?model2Name=Pro-WS-TRX50-SAGE-WIFI",
+    "non_a_download_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.zip",
+    "non_a_version": "1405",
+    "non_a_cap_sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
+    "non_a_cap_path": "bios_raw/asus-pro-ws-trx50-sage-wifi/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP",
+    "non_a_usbflash_model": "Pro-WS-TRX50-SAGE-WIFI",
+    "non_a_embedded_filename": "A5497.CAP",
+    "a_usbflash_model": "Pro-WS-TRX50-SAGE-WIFI-A",
+    "a_cap_path": "bios_raw/asus-pro-ws-trx50-sage-wifi-a/Pro-WS-TRX50-SAGE-WIFI-A-ASUS-0705.CAP",
+    "a_embedded_filename": "A5692.CAP",
+    "interchangeable": false
+  },
+  "scope_counts": {
+    "unique_module_questions": 1578,
+    "categories": {
+      "CPU 频率与功耗": 415,
+      "CPU 电压与供电": 472,
+      "内存频率与分频": 20,
+      "内存与 IMC 电压": 107,
+      "内存时序": 362,
+      "缓存、网格与 Fabric": 34,
+      "VRM 与防掉压": 54,
+      "VCCIN / FIVR": 0,
+      "平台功能": 138
+    },
+    "rows_with_static_code_binding": 434,
+    "static_sources": 9
+  },
+  "capsule": {
+    "capsule_guid": "4A3CA68B-7723-48FB-803D-578CC1FEC44D",
+    "header_size_bytes": 4096,
+    "payload_bytes": 33554432,
+    "payload_sha256": "33bafb6b51fa510ce6700553f2e6cc1bf61eed022b88296afe96611147b3988b",
+    "authenticated_payload_ranges": [
+      [
+        31462572,
+        33558528
+      ],
+      [
+        31461376,
+        31462523
+      ],
+      [
+        29365420,
+        31461376
+      ],
+      [
+        29364224,
+        29365371
+      ],
+      [
+        29233152,
+        29364224
+      ],
+      [
+        29102080,
+        29233152
+      ],
+      [
+        16781312,
+        28573696
+      ],
+      [
+        1245420,
+        16781312
+      ],
+      [
+        139264,
+        1245371
+      ]
+    ],
+    "oem_hardware_trust_anchor_match": null
+  },
+  "amd_security": {
+    "directory_count": 11,
+    "apcb_checksums": 18,
+    "psb_enabled": null,
+    "oem_key_fused": null,
+    "hardware_authenticated_ranges": null
+  },
+  "factory_defaults": {
+    "serialized_stddefaults_copies": 6,
+    "distinct_serialized_stddefaults": 1,
+    "direct_cap_offset": 29233296,
+    "entry_size_bytes": 20943,
+    "entry_sha256": "2aa719726242d6131ce8e61e07f342118ce2f1edc5f66f66a7eabe6eeb7a82dd",
+    "body_size_bytes": 20920,
+    "body_sha256": "dfc4739279f2c625c2a86afe2c47493abed16a652164595eccf9ce8df6f0575c",
+    "physical_nvar_children": [
+      {
+        "report_line": 2846,
+        "name": "Setup",
+        "variable_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "cap_offset": 29233319,
+        "body_bytes": 438,
+        "body_sha256": "25e9fd1dbf8b454c9f347ef9b6774875edb44af758ab2c0a7124ef67b5d8e6af",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2847,
+        "name": "PlatformLang",
+        "variable_guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+        "cap_offset": 29233774,
+        "body_bytes": 6,
+        "body_sha256": "8f180e8eb56eb34fc37481110a73f7205f34abe32ea1249ead41d5dd22fa6195",
+        "matches_ifr_name_guid_body_size": false
+      },
+      {
+        "report_line": 2848,
+        "name": "Timeout",
+        "variable_guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+        "cap_offset": 29233804,
+        "body_bytes": 2,
+        "body_sha256": "47dc540c94ceb704a23875c11273e16bb0b8a87aed84de911f2133568115f254",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2849,
+        "name": "AMITSESetup",
+        "variable_guid": "C811FA38-42C8-4579-A9BB-60E94EDDFB34",
+        "cap_offset": 29233825,
+        "body_bytes": 81,
+        "body_sha256": "c65549a4a3a83fb3086b09f1ea2e8431861ae229cb00d3233088c46eb82f987a",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2850,
+        "name": "PcieSataModVar",
+        "variable_guid": "5E9A565F-CDC0-413B-AD13-1FE8713FFDCD",
+        "cap_offset": 29233929,
+        "body_bytes": 3,
+        "body_sha256": "970bec7483984728e413a0ff65986310f4bbe8fff5f02c58e6064856262d8476",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2851,
+        "name": "RefreshAttribRegistry",
+        "variable_guid": "8E31482A-72EA-4E08-AE30-232472BE3DD9",
+        "cap_offset": 29233958,
+        "body_bytes": 1,
+        "body_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2852,
+        "name": "AsusHwmSetupOneof",
+        "variable_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "cap_offset": 29233992,
+        "body_bytes": 44,
+        "body_sha256": "42ff58d57180c0de6d5d45523ff31ac629f063e8f8d9c674d6742f34c0e5cafd",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2853,
+        "name": "AsusQFanSetupData",
+        "variable_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "cap_offset": 29234065,
+        "body_bytes": 384,
+        "body_sha256": "50e691bf349919f7726931b0e2a4d66b460cf89a6ad53fb70009ed06dee51d00",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2854,
+        "name": "UsbSupport",
+        "variable_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "cap_offset": 29234478,
+        "body_bytes": 49,
+        "body_sha256": "48e04bcd890732c45fbd1883e7e41f627ec77b9d7d686189b4fa784e01466439",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2855,
+        "name": "NetworkStackVar",
+        "variable_guid": "D1405D16-7AFC-4695-BB12-41459D3695A2",
+        "cap_offset": 29234549,
+        "body_bytes": 8,
+        "body_sha256": "be58233c8b1c33d2911eccf0f47364922b872acca2e95e4423bc21820b59ddf6",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2856,
+        "name": "SecureBootSetup",
+        "variable_guid": "7B59104A-C00D-4158-87FF-F04D6396A915",
+        "cap_offset": 29234584,
+        "body_bytes": 7,
+        "body_sha256": "5eca68044c0ca7b2769bcba7a0720c8312d20007f9967bd38643bd07f8de6edd",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2857,
+        "name": "SetupLedData",
+        "variable_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "cap_offset": 29234618,
+        "body_bytes": 11,
+        "body_sha256": "5563cc1568e244183804e0db3cec6ff9bf577f4a403924096177bf4a586160da",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2858,
+        "name": "AsusHddSmartInfo",
+        "variable_guid": "A6F44860-B2E8-4FDA-BD45-78368994B6AE",
+        "cap_offset": 29234653,
+        "body_bytes": 2,
+        "body_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2859,
+        "name": "NV_SIO0_LD2",
+        "variable_guid": "560BF58A-1E0D-4D7E-953F-2980A261E031",
+        "cap_offset": 29234683,
+        "body_bytes": 3,
+        "body_sha256": "d7b3d4012540102c40a23acdeee417e06a42a74a5d66c7efe59f4e4aa0537c5c",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2860,
+        "name": "RAD",
+        "variable_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "cap_offset": 29234709,
+        "body_bytes": 8,
+        "body_sha256": "adc15f1761285af5afd5572e127b885b92abd283eac41eaba2c7fd4157357a48",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2861,
+        "name": "ImageRollbackSetting",
+        "variable_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+        "cap_offset": 29234732,
+        "body_bytes": 1,
+        "body_sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2862,
+        "name": "SIBoardItemControl",
+        "variable_guid": "0024FD50-3BC1-436C-BDDD-2C92515C1285",
+        "cap_offset": 29234765,
+        "body_bytes": 31,
+        "body_sha256": "fccf3c75b608102815d1646259585406a2ac4c8f30282ce04ade135c16b0da8e",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2863,
+        "name": "VARSTORE_OCMR_SETTINGS_NAME",
+        "variable_guid": "A3A3B874-7636-4182-BA1E-F52C584494E3",
+        "cap_offset": 29234826,
+        "body_bytes": 13906,
+        "body_sha256": "e2ca776d5ff15686c9ec11af9ea98eb29b14fcf5500a6cc56467bb056e4b2bb9",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2864,
+        "name": "SetupAiFeatures",
+        "variable_guid": "5E4CA5E2-C07F-455A-A4EB-D28550884E47",
+        "cap_offset": 29248771,
+        "body_bytes": 7,
+        "body_sha256": "616f0003fc1f722be660349381864777ea253e3d472d0748ae51a837d808f154",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2865,
+        "name": "AMD_PBS_SETUP",
+        "variable_guid": "A339D746-F678-49B3-9FC7-54CE0F9DF226",
+        "cap_offset": 29248805,
+        "body_bytes": 256,
+        "body_sha256": "646d00a263c31e31f6c5bbfb9927c7a146b09508bdb4b3c2fad682005be0192f",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2866,
+        "name": "AmdSetupSHP",
+        "variable_guid": "3A997502-647A-4C82-998E-52EF9486A247",
+        "cap_offset": 29249086,
+        "body_bytes": 2438,
+        "body_sha256": "bfb61afbcd5cbc2a1e67efc09f348ed599857226a44f5d4a5c85cc3d430923fb",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2867,
+        "name": "AmdSetupSTP",
+        "variable_guid": "3A997502-647A-4C82-998E-52EF9486A247",
+        "cap_offset": 29251547,
+        "body_bytes": 1771,
+        "body_sha256": "36775181372aaccbe3ce1de8cd79f7867ff168b46d4afdd16e2ffcaef0574acf",
+        "matches_ifr_name_guid_body_size": true
+      },
+      {
+        "report_line": 2868,
+        "name": "ServerSetup",
+        "variable_guid": "01239999-FC0E-4B6E-9E79-D54D5DB6CD20",
+        "cap_offset": 29253341,
+        "body_bytes": 619,
+        "body_sha256": "03f13eaea1c3fe092936d906e08026f58fdf8dad4edc08a6fde4da5200d537ee",
+        "matches_ifr_name_guid_body_size": true
+      }
+    ],
+    "other_recovery_setup": {
+      "guid": "80E1202E-2697-4264-9CC9-80762C3E5863",
+      "size": 7
+    },
+    "aod_serialized_stores": {
+      "AodSetupStp": null,
+      "AodSetupShp": null
+    },
+    "serialized_mfgdefaults": null,
+    "profile_slot_range": [
+      1,
+      8
+    ],
+    "profile_storage_format": null,
+    "f5_precedence": null,
+    "post_failure_threshold": null,
+    "training_outcome": null
+  },
+  "hii_binding": {
+    "registered_aod_branches": [
+      "STP",
+      "SHP"
+    ],
+    "sites": 4,
+    "different_payloads": 3,
+    "physical_cpu_branch": null,
+    "precedence": null
+  },
+  "r01_label_correction": {
+    "tool": "IFRExtractor-RS v1.6.1",
+    "all_form_wire_labels": 158,
+    "aod_form_occurrences": 4,
+    "aod_labels_replayed": 64,
+    "affected_co_vddg_labels": 32,
+    "wire_word": "little-endian UINT16 at IFR GUID opcode +19",
+    "co_per_core": [
+      "0x211D",
+      "0x211E"
+    ],
+    "co_per_ccd": [
+      "0x2127",
+      "0x2128"
+    ],
+    "vddg_before_selector": [
+      "0x2125",
+      "0x2126"
+    ],
+    "vddg_mode_2": [
+      "0x2121",
+      "0x2122"
+    ],
+    "dynamic_qid": null,
+    "dynamic_store_offset": null,
+    "visibility_scope": "这些条件是静态表单路径上的表达式。能力值、所装处理器、注册次序及实板可见菜单均未知。"
+  },
+  "capsule_verification": {
+    "cap_sha256": "43b27263ad8a07aeed6a8285f7ddf40e33e51ecef45c5676db1f14d60a94019b",
+    "payload_signature": {
+      "verified": true,
+      "message_kind": "selected_payload_segments_plus_layout",
+      "signed_object": "按 ROM 布局表记录顺序拼接所选原厂载荷，再附上布局表起点至全零终止记录末尾的原始字节。",
+      "selected_record_count": 9,
+      "selected_payload_bytes": 32890733,
+      "layout_cap_range_including_terminator": [
+        1112,
+        1616
+      ],
+      "message_bytes": 32891237,
+      "message_sha256": "e0f134b98324bcd9e7ebb635dfd61ebcfd93d5c49ccdfcee582b42609b9d514d"
+    },
+    "secondary_signature": {
+      "verified": true,
+      "message_kind": "first_certificate_record",
+      "signed_object": "第一条证书记录，含该记录的公钥、载荷签名和证书头。",
+      "message_cap_range": [
+        32,
+        584
+      ],
+      "message_sha256": "36e02eae087e0d031457385d9337212e7465f398ae5f862c519fcd3863422541"
+    },
+    "hardware": "UNVERIFIED_ON_HW",
+    "evidence": "docs/CAPSULE_SIGNATURES.json"
+  }
+}

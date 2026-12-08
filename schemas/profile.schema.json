@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ASUS per-board offline profile plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "board_slug", "bios_version", "cap_sha256", "profile", "mode", "settings"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "board_slug": {"type": "string", "pattern": "^asus-[a-z0-9-]+$"},
+    "bios_version": {"type": "string", "pattern": "^[0-9]+$"},
+    "cap_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "profile": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,47}$"},
+    "mode": {"const": "review-only"},
+    "settings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["module_sha256", "module_offset", "value_encoded"],
+        "properties": {
+          "module_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "module_offset": {"type": "integer", "minimum": 0},
+          "value_encoded": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

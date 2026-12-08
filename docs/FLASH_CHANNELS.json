@@ -1,0 +1,1958 @@
+{
+  "schema_version": 1,
+  "agent_id": "G05",
+  "title": "九款 ASUS 主板的原厂更新、恢复通道与签名门禁",
+  "checked_on": "2026-12-08",
+  "scope": "原厂固定基线与公开 OEM 文档的只读核查。所有九板均无本项目的物理刷写验收。",
+  "reading_guide": {
+    "oem_support": "true 表示 OEM 对该行所指的目标和范围给出文件依据。false 表示原厂明确排除该功能或工具不适用于该平台。null 表示未取得型号级依据。",
+    "evidence_level": "OEM_MODEL 对应精确型号的手册或公告。OEM_MATRIX 对应兼容表的明确行。OEM_MODEL_AND_GUIDE 对应具体型号列出的适用共用指南。OEM_COMPONENT 仅覆盖控制器或扩展卡自身。OEM_CONFLICT 表示已确认功能但该版本的必要材料矛盾。UNESTABLISHED 表示当前资料不足。PLATFORM_NA 表示平台不适用。",
+    "baseline_gate": "OEM_MATCHED_MEDIA 仅指进入原厂正常流程的资料条件。CONDITIONAL_OEM_ROUTE 和 RECOVERY_CODE_REQUIRED 仍需列明的硬件或恢复环境。HOLD、OEM_EXCLUDED、SEPARATE_TARGET、AUTHORIZED_SERVICE_ONLY 和 NOT_APPLICABLE 均不能作为本基线的普通主 BIOS 更新许可。",
+    "source_reference_format": "例如 manual_hero#page=79 表示在 sources.manual_hero.url 后加 PDF 页码片段。release_* 为 ASUS 精确型号发布页。board_record 对应本仓库的板级签收证据。",
+    "hardware": "UNVERIFIED_ON_HW 表示本项目未观察板端执行、签名接收或恢复结果。现有板级签收属于静态检查。NOT_APPLICABLE 表示工具不适用该平台。",
+    "short_name": "automatic_rename_allowed 只表示可从已核实的证据确定原厂介质文件名。操作者仍须核对板上型号、版本分支和原包完整性。",
+    "signing_evidence": "outer_evidence_level 标明两项通过原包内嵌公钥数学验签的消息。EMBEDDED_PAYLOAD_AND_CERT_RECORD 的第二项覆盖证书记录。EMBEDDED_PAYLOAD_AND_FIRST_KEY_MODULUS 的第二项覆盖第一把公钥的模数。verified_outer_objects 给出实际签名消息的 SHA-256。public_signature_evidence 链接到同一 CAP 的公开记录。平台内部 KM/BPM/IBB 或 AMD 目录校验分别记录。"
+  },
+  "decision_summary": {
+    "boards": 9,
+    "ez_flash_documented": 9,
+    "crashfree_documented": 9,
+    "flashback_feature_documented": 9,
+    "flashback_names_verified": 8,
+    "flashback_name_conflicts": 1,
+    "native_bmc_boards": 3,
+    "optional_card_boards": 6,
+    "optional_card_exact_matrix_rows": 5,
+    "optional_forced_host_update_yes": 2,
+    "optional_forced_host_update_no": 3,
+    "optional_host_update_unlisted": 1,
+    "native_host_update_documented_or_model_listed_guide": 2,
+    "native_host_update_unestablished": 1,
+    "hardware_acceptance_demonstrated": 0,
+    "custom_image_release": "HOLD",
+    "embedded_outer_signatures_verified": 18,
+    "layout_payload_signatures_verified": 9,
+    "second_signatures_over_first_certificate_record": 7,
+    "second_signatures_over_first_public_modulus": 2
+  },
+  "common_gates": {
+    "provenance": "ASUS 发布页提供 SHA-256 的对象为原 ZIP。每行同时记录从 ZIP 提取并与本地 CAP 逐字节摘要核对的独立 SHA-256。版本号相同也须匹配精确型号、板上丝印及该型号的原包。",
+    "capsule": "九个固定 CAP 均有 4096 字节 AMI Aptio 头，CAP 0x28 的证书类型是 EFI_CERT_TYPE_RSA2048_SHA256_GUID（a7717414-c616-4977-9420-844712a735bf）。不同层的片段证书或 Secure Boot PK/KEK 不证明外层由目标板信任，也不能据名称判定外层是 PKCS#7。",
+    "channel_acceptance": "持有原包、通过离线散列、通道有原厂文件及主板实际验签/执行是四件须分别记录的事。当前各通道仅评估适用的原厂包。改变内容后的任何通道接收结果、厂商签名授权和板端信任锚均未知。",
+    "release_gate": "定制镜像维持 HOLD。只有取得覆盖该映像、板型和通道的 OEM 授权与签名依据，并完成该板原厂恢复与目标版本的物理验收后才可重新评估。",
+    "optional_card": "兼容表中五个已列型号须使用 ASUS 专用 IPMI BIOS。厂商明确专用版本无法用 BIOS 更新工具回到正式分支。实时传感器须连 BMC 排针，缺少该连接时只采集开机一次的信息。带外强制更新仅对该列打勾型号开放，并须同时连接 BMC 与 TPM/SPI 排针。",
+    "service": "AFU、Intel FPT 与外部编程器均缺少本批板型的 OEM 面向终端用户配套更新流程。CAP 文件核查和调查工具只读取已有文件。恢复失败交由 ASUS 授权维修。",
+    "oem_rollback": "主 BIOS 版本回退、IPMI 特殊分支回到正式分支、ME 或 EC 版本回退是不同条件。已发布的旧包和同一短名不能证明允许任意降级。",
+    "outer_signature_proof": "九份 CAP 各有两项 RSA-2048/PSS-SHA256 签名可由内嵌公钥验证。第一项覆盖所选载荷段及其布局表。第二项在七份 CAP 覆盖证书记录，在两款 W890 覆盖第一把公钥模数。W890 双板的模数摘要相同，各自的载荷签名消息、型号和 CAP 摘要不同。板端信任锚、通道实际接收和修改后的映像授权另需证据。"
+  },
+  "channel_definitions": {
+    "ez_flash": {
+      "name": "ASUS EZ Flash / EZ Flash 3",
+      "target": "host_bios",
+      "role": "主板可进入 UEFI Setup 时的常规原厂更新。介质形态和配套组件按当前精确型号与版本公告复核。"
+    },
+    "usb_bios_flashback": {
+      "name": "USB BIOS FlashBack",
+      "target": "host_bios",
+      "role": "板型规定的专用 USB 端口与按钮可独立于现有 Setup 使用。短名、板号、介质和稳定待机供电均按本板手册核对。"
+    },
+    "crashfree_bios_3": {
+      "name": "ASUS CrashFree BIOS 3",
+      "target": "host_bios",
+      "role": "恢复代码能够执行并识别介质时查找匹配 BIOS，再交给 EZ Flash。只有明确写在 CrashFree 章节中的别名可用于这个入口。"
+    },
+    "bmc_host_bios_update": {
+      "name": "BMC/IPMI 主机 BIOS 更新",
+      "target": "host_bios",
+      "role": "更新对象是主板 BIOS。板载 BMC 的 BIOS OOB 功能与选配卡的 Remote BIOS Forced Update 分别依各自型号文档判定。"
+    },
+    "bmc_management": {
+      "name": "BMC/IPMI 管理",
+      "target": "management",
+      "role": "监测、电源控制、远程控制台等分别受型号、固件与接线条件约束。"
+    },
+    "bmc_firmware_update": {
+      "name": "BMC 自身固件更新",
+      "target": "management_controller_firmware",
+      "role": "板载控制器和选配卡按各自型号取得专用 BMC Firmware 包。此栏只记录该管理控制器。"
+    },
+    "ami_afu": {
+      "name": "AMI Firmware Update (AFU)",
+      "target": "host_bios",
+      "role": "需要 ASUS 为精确型号、包与操作环境明确指定的用户更新流程。"
+    },
+    "intel_fpt": {
+      "name": "Intel Flash Programming Tool (FPT)",
+      "target": "intel_flash",
+      "role": "Intel 平台专用工具。固件中的 Intel Flash Partition Table（$FPT）是数据表，不能据此认定工具权限。"
+    },
+    "external_programmer": {
+      "name": "外部 SPI 编程器与授权维修",
+      "target": "service",
+      "role": "常规原厂恢复失败时联系 ASUS 授权维修。具体芯片和厂商维修程序由服务方核定。"
+    }
+  },
+  "sources": {
+    "card_matrix": {
+      "title": "ASUS IPMI Expansion Card Compatible Model List",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/Add-on_card/IPMI_EXPANSION_CARD/Compatible_Model_List.pdf",
+      "sha256": "fbe654abeafea1e3cbe0d9e748bca29e8e22323a0093812ba835f42554de424a",
+      "locator": "PDF 第 1 页，Intel 和 AMD 区按精确板型查两列，表下注 1–3"
+    },
+    "card_faq": {
+      "title": "ASUS IPMI Expansion Card FAQ，E21604",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/Add-on_card/IPMI_EXPANSION_CARD/IPMI_Expansion_Card_FAQ_EN.pdf?model=IPMI+EXPANSION+CARD",
+      "locator": "PDF 第 3 页，主板支持范围、IPMI BIOS 回切限制"
+    },
+    "card_fw": {
+      "title": "ASUS IPMI EXPANSION CARD 独立固件下载",
+      "url": "https://www.asus.com/supportonly/ipmi%20expansion%20card/helpdesk_bios/",
+      "locator": "Firmware 分类，IPMI EXPANSION CARD BMC Firmware"
+    },
+    "bmc_fw_faq": {
+      "title": "ASUS 更新主板 BMC 或扩展卡自身固件",
+      "url": "https://www.asus.com/support/faq/1047906/",
+      "locator": "适用名单含 W790E-SAGE SE 和 WRX90E-SAGE SE，按设备取得 BMC Firmware"
+    },
+    "ipmi_guide": {
+      "title": "ASUS IPMI Expansion Card User's Manual，E26328 V3",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/Add-on_card/IPMI_EXPANSION_CARD/E26328_IPMI_Card_EM_V3_WEB.pdf",
+      "sha256": "107a73c0cc5344486d95556fec104c1195f83710f732da70474b4b1cb91eb98f",
+      "locator": "PDF 第 125 页，§3.12.9 BIOS OOB Update。在主机复位后由主机处理通过虚拟介质提供的 CAP"
+    },
+    "wrx_manual_index": {
+      "title": "ASUS WRX90E-SAGE SE 型号手册目录",
+      "url": "https://www.asus.com/uk/supportonly/pro%20ws%20wrx90e-sage%20se/helpdesk_manual/",
+      "locator": "2025-07-29 的 IPMI 扩展卡英文手册条目注明适用带板载 BMC 的型号"
+    },
+    "wrx_product": {
+      "title": "ASUS Pro WS WRX90E-SAGE SE 技术说明",
+      "url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-wrx90e-sage-se/",
+      "locator": "Server-grade IPMI remote management and onboard BMC，AST2600 与独立管理口"
+    },
+    "w790_press": {
+      "title": "ASUS W790 工作站系列发布说明",
+      "url": "https://press.asus.com/news/press-releases/3384/",
+      "locator": "Server-grade remote management 段，W790E-SAGE SE 板载 AST2600 的 Web BIOS 更新与 W790-ACE 选配卡"
+    },
+    "w890e_product": {
+      "title": "ASUS Pro WS W890E-SAGE SE 技术说明",
+      "url": "https://www.asus.com/us/motherboards-components/motherboards/workstation/pro-ws-w890e-sage-se/",
+      "locator": "Server-grade IPMI remote management and onboard BMC 及 On Board BMC 小节"
+    },
+    "w890_product": {
+      "title": "ASUS Pro WS W890-SAGE 技术说明",
+      "url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/",
+      "locator": "ASUS IPMI Expansion Card 小节，远程复位及电源控制"
+    },
+    "w890_specs": {
+      "title": "ASUS Pro WS W890-SAGE 型号规格",
+      "url": "https://www.asus.com/us/motherboards-components/motherboards/workstation/pro-ws-w890-sage/techspec/",
+      "locator": "Remote Management Features，选配卡另售"
+    },
+    "flashback_faq": {
+      "title": "ASUS USB BIOS FlashBack 官方说明",
+      "url": "https://www.asus.com/support/faq/1038568/",
+      "locator": "专用端口和按钮、指示灯与供电。排除所述原因后仍失败时联系 ASUS 服务中心"
+    },
+    "service": {
+      "title": "ASUS 授权服务中心查询",
+      "url": "https://www.asus.com/support/service-center-location/",
+      "locator": "按地区和产品类别查询送修入口"
+    },
+    "manual_hero": {
+      "title": "ASUS ROG MAXIMUS Z790 HERO 英文主板手册 E21512",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21512_ROG_MAXIMUS_Z790_HERO_UM_V3_WEB.pdf",
+      "sha256": "9f08f1cf7d963c2f29e12e56823a01cf9ec75fdcddb5428d6f783af67e37888f",
+      "pages": 100,
+      "locator": "PDF 第 79 页 EZ Flash，第 70 页 USB BIOS FlashBack，第 80 页 CrashFree BIOS 3"
+    },
+    "release_hero": {
+      "title": "ASUS ROG MAXIMUS Z790 HERO BIOS 与固件下载",
+      "url": "https://rog.asus.com/motherboards/rog-maximus/rog-maximus-z790-hero-model/helpdesk_bios/",
+      "locator": "BIOS 3301 版本说明与 ZIP 摘要"
+    },
+    "manual_proart": {
+      "title": "ASUS ProArt Z790-CREATOR WIFI 英文主板手册 E20704",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ProArt_Z790-CREATOR_WIFI/E20704_ProArt_Z790-CREATOR_WIFI_UM_WEB.pdf",
+      "sha256": "0be4d3d33149320f758ec019a08b9b52bea8766d4d0674ed7d5f435392357af6",
+      "pages": 90,
+      "locator": "PDF 第 73 页 EZ Flash，第 63 页 USB BIOS FlashBack，第 74 页 CrashFree BIOS 3"
+    },
+    "release_proart": {
+      "title": "ASUS ProArt Z790-CREATOR WIFI BIOS 与固件下载",
+      "url": "https://www.asus.com/motherboards-components/motherboards/proart/proart-z790-creator-wifi/helpdesk_bios/?model2Name=ProArt-Z790-CREATOR-WIFI",
+      "locator": "BIOS 3301 版本说明与 ZIP 摘要"
+    },
+    "manual_w790e": {
+      "title": "ASUS Pro WS W790E-SAGE SE 英文主板手册 E22125",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790E-SAGE_SE/E22125_Pro_WS_W790E_SAGE_SE_UM_V2_WEB.pdf",
+      "sha256": "d3c278e992d3015bcf617c3249168eda1e52eb243a80d1a0b52192ca6bf577ed",
+      "pages": 96,
+      "locator": "PDF 第 79 页 EZ Flash，第 69 页 USB BIOS FlashBack，第 80 页 CrashFree BIOS 3"
+    },
+    "release_w790e": {
+      "title": "ASUS Pro WS W790E-SAGE SE BIOS 与固件下载",
+      "url": "https://www.asus.com/supportonly/pro%20ws%20w790e-sage%20se/helpdesk_bios/",
+      "locator": "BIOS 2003 版本说明与 ZIP 摘要"
+    },
+    "manual_w790": {
+      "title": "ASUS Pro WS W790-ACE 英文主板手册 E22143",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790-ACE/E22143_Pro_WS_W790-ACE_UM_V3_WEB.pdf",
+      "sha256": "5f7d566a19bccf10eea395986e9439ebf1f7a9f576b2e56b0d9b08fd76f2a4d3",
+      "pages": 82,
+      "locator": "PDF 第 65 页 EZ Flash，第 55 页 USB BIOS FlashBack，第 66 页 CrashFree BIOS 3"
+    },
+    "release_w790": {
+      "title": "ASUS Pro WS W790-ACE BIOS 与固件下载",
+      "url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790-ace/helpdesk_bios?model2Name=Pro-WS-W790-ACE",
+      "locator": "BIOS 2003 版本说明与 ZIP 摘要"
+    },
+    "manual_w890e": {
+      "title": "ASUS Pro WS W890E-SAGE SE 英文主板手册 E26993",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4710/Pro_WS_W890E-SAGE_SE/E26993_Pro_WS_W890E-SAGE_SE_EM_WEB.pdf",
+      "sha256": "a68b0d931009a25e4f363ccb31146b386cb23afd2ddeecac613e90f1ca0689d1",
+      "pages": 89,
+      "locator": "PDF 第 73 页 EZ Flash，第 69 页 USB BIOS FlashBack，第 74 页 CrashFree BIOS 3"
+    },
+    "release_w890e": {
+      "title": "ASUS Pro WS W890E-SAGE SE BIOS 与固件下载",
+      "url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890e-sage-se/helpdesk_bios?model2Name=Pro-WS-W890E-SAGE-SE",
+      "locator": "BIOS 0603 版本说明与 ZIP 摘要"
+    },
+    "manual_w890": {
+      "title": "ASUS Pro WS W890-SAGE 英文主板手册 E27874",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4710/Pro_WS_W890-SAGE/E27874_Pro_WS_W890-SAGE_EM_V2_WEB.pdf",
+      "sha256": "f68d1fbded761842a4d82d1510ae02aca08c2fcc2579c42dbe4286cbe4c39f5a",
+      "pages": 80,
+      "locator": "PDF 第 64 页 EZ Flash，第 60 页 USB BIOS FlashBack，第 65 页 CrashFree BIOS 3"
+    },
+    "release_w890": {
+      "title": "ASUS Pro WS W890-SAGE BIOS 与固件下载",
+      "url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE",
+      "locator": "BIOS 0603 版本说明与 ZIP 摘要"
+    },
+    "manual_wrx": {
+      "title": "ASUS Pro WS WRX90E-SAGE SE 英文主板手册 E27563",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_WRX90E-SAGE_SE/E27563_Pro_WS_WRX90E-SAGE_SE_EM_V4_WEB.pdf",
+      "sha256": "d8d9f9644000a948ec87728ad74875699fdc3b1568fb48a5f024329b02f8a7f9",
+      "pages": 82,
+      "locator": "PDF 第 66 页 EZ Flash，第 61 页 USB BIOS FlashBack，第 67 页 CrashFree BIOS 3"
+    },
+    "release_wrx": {
+      "title": "ASUS Pro WS WRX90E-SAGE SE BIOS 与固件下载",
+      "url": "https://www.asus.com/uk/motherboards-components/motherboards/workstation/pro-ws-wrx90e-sage-se/helpdesk_bios?model2Name=Pro-WS-WRX90E-SAGE-SE",
+      "locator": "BIOS 1405 版本说明与 ZIP 摘要"
+    },
+    "manual_trx": {
+      "title": "ASUS Pro WS TRX50-SAGE WIFI 英文主板手册 E23017",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_TRX50-SAGE_WIFI/E23017_Pro_WS_TRX50-SAGE_WIFI_EM_V2_WEB.pdf",
+      "sha256": "fb615b21ab3426dc794b6c84fab4cb55ed68d42e430254a9c8555a2cce675ff5",
+      "pages": 68,
+      "locator": "PDF 第 50 页 EZ Flash，第 46 页 USB BIOS FlashBack，第 51 页 CrashFree BIOS 3"
+    },
+    "release_trx": {
+      "title": "ASUS Pro WS TRX50-SAGE WIFI BIOS 与固件下载",
+      "url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/helpdesk_bios?model2Name=Pro-WS-TRX50-SAGE-WIFI",
+      "locator": "BIOS 1405 版本说明与 ZIP 摘要"
+    },
+    "manual_trxa": {
+      "title": "ASUS Pro WS TRX50-SAGE WIFI A 英文主板手册 E26245",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_TRX50-SAGE_WIFI_A/E26245_Pro_WS_TRX50-SAGE_WIFI_A_EM_WEB.pdf",
+      "sha256": "e0ab7e2d0a1a4fca415b4df082942aab2bde445412f0084dac931b95ec28dce8",
+      "pages": 86,
+      "locator": "PDF 第 64 页 EZ Flash，第 60 页 USB BIOS FlashBack，第 65 页 CrashFree BIOS 3"
+    },
+    "release_trxa": {
+      "title": "ASUS Pro WS TRX50-SAGE WIFI A BIOS 与固件下载",
+      "url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi-a/helpdesk_bios?model2Name=Pro-WS-TRX50-SAGE-WIFI-A",
+      "locator": "BIOS 0705 版本说明与 ZIP 摘要"
+    }
+  },
+  "boards": [
+    {
+      "board_slug": "asus-rog-maximus-z790-hero",
+      "model": "ROG MAXIMUS Z790 HERO",
+      "prefix": "ASUS-Z790-HERO",
+      "chipset": "Intel Z790",
+      "board_record": "boards/asus-rog-maximus-z790-hero/board.yaml",
+      "baseline": {
+        "version": "3301",
+        "date": "2026-11-06",
+        "oem_support_url": "https://rog.asus.com/motherboards/rog-maximus/rog-maximus-z790-hero-model/helpdesk_bios/",
+        "zip_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/ROG-MAXIMUS-Z790-HERO-ASUS-3301.zip?model=ROG%20MAXIMUS%20Z790%20HERO",
+        "zip_name": "ROG-MAXIMUS-Z790-HERO-ASUS-3301.zip",
+        "zip_sha256": "f02719e079535224e9c2589a76ee827a26efe49e83a1990c61307e1ae667ff3f",
+        "cap_name": "ROG-MAXIMUS-Z790-HERO-ASUS-3301.CAP",
+        "cap_sha256": "c93788ae4d460be219ba8d2c3fd13b39ac997252c3d2fb7ffbc3b96b656f6f96",
+        "vendor_digest_object": "zip"
+      },
+      "flashback": {
+        "short_name": "MZ790H.CAP",
+        "automatic_rename_allowed": true,
+        "status": "VERIFIED_OEM_NAME",
+        "release_note_name": "MZ790H.CAP",
+        "cap_name_record": "MZ790H.CAP",
+        "cap_record_offsets": [
+          "0x1F8BB35"
+        ],
+        "conflict": null
+      },
+      "recommendation": {
+        "primary": "ez_flash",
+        "normal_oem_image_only": true,
+        "recovery_if_setup_unavailable": [
+          "usb_bios_flashback",
+          "crashfree_bios_3"
+        ],
+        "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
+        "service_source_if_recovery_fails": "service"
+      },
+      "bmc_configuration": {
+        "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
+        "target_inventory_observed": null,
+        "optional_card_matrix_row": "LISTED",
+        "matrix_realtime_board_sensors": true,
+        "matrix_remote_forced_host_bios_update": false,
+        "board_special_ipmi_bios_required": true,
+        "public_baseline_confirmed_ipmi_special_build": null,
+        "special_bios_to_formal_via_bios_update_tools_supported": false,
+        "required_headers_for_matrix_forced_update": null,
+        "note": "专用 IPMI BIOS 条件取自该表脚注 1。公开基线是否属于该特殊构建尚无证据。"
+      },
+      "cofirmware": {
+        "component": "Intel ME",
+        "version": "16.1.40.2765",
+        "current_release_documents_retained_after_host_bios_rollback": true,
+        "full_host_downgrade_acceptance": null,
+        "note": "BIOS 公告说明 ME 更新至 16.1.40.2765，回退主 BIOS 后仍保留该 ME 版本。",
+        "source_refs": [
+          "release_hero"
+        ]
+      },
+      "channels": {
+        "ez_flash": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "Setup 可用时选择当前精确型号的原始 CAP，并核对原厂版本要求。",
+          "source_refs": [
+            "manual_hero#page=79",
+            "release_hero"
+          ]
+        },
+        "usb_bios_flashback": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "使用本板手册指明的专用 USB 端口和按钮，按本版原包已核实的短名识别。",
+          "source_refs": [
+            "manual_hero#page=70",
+            "release_hero",
+            "flashback_faq"
+          ]
+        },
+        "crashfree_bios_3": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "RECOVERY_CODE_REQUIRED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
+          "source_refs": [
+            "manual_hero#page=80"
+          ]
+        },
+        "bmc_host_bios_update": {
+          "oem_support": false,
+          "evidence_level": "OEM_MATRIX",
+          "baseline_gate": "OEM_EXCLUDED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "ASUS 在本型号的 Remote BIOS Forced Update 栏标为横线。监测或 KVM 能力不能作为主机 BIOS 远程强制更新的准入证据。",
+          "source_refs": [
+            "card_matrix#page=1",
+            "card_faq#page=3"
+          ]
+        },
+        "bmc_management": {
+          "oem_support": true,
+          "evidence_level": "OEM_MATRIX",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "选配卡实时监测在本板行打勾。须使用对应该板的专用 BIOS 并连接 BMC 排针，未接该针座时仅有开机一次的传感器信息。",
+          "source_refs": [
+            "card_matrix#page=1",
+            "card_faq#page=3"
+          ]
+        },
+        "bmc_firmware_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_COMPONENT",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "已安装的 ASUS 扩展卡使用卡自身的 BMC Firmware 发布项，版本与介质须匹配卡硬件。",
+          "source_refs": [
+            "card_fw",
+            "card_faq#page=3"
+          ]
+        },
+        "ami_afu": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号手册、发布项和已核原包未确立由 ASUS 支持的终端用户 AFU 主 BIOS 更新程序。",
+          "source_refs": [
+            "manual_hero",
+            "release_hero"
+          ]
+        },
+        "intel_fpt": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号没有查到 ASUS 用户 FPT 更新流程。Intel 固件描述符只提供文件布局，实际控制器权限和锁状态待证。",
+          "source_refs": [
+            "manual_hero",
+            "release_hero"
+          ]
+        },
+        "external_programmer": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "AUTHORIZED_SERVICE_ONLY",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "未有可供本板终端用户执行的外部编程器程序。原厂恢复失败可联系 ASUS 授权维修，服务中心决定维修方式。",
+          "source_refs": [
+            "manual_hero#page=70",
+            "flashback_faq",
+            "service"
+          ]
+        }
+      },
+      "signing_gate": {
+        "outer_evidence_level": "EMBEDDED_PAYLOAD_AND_CERT_RECORD",
+        "outer_signature_scope": "首项签名覆盖本版布局选定的 9 段载荷及布局表。第二项签名覆盖由 WIN_CERTIFICATE 头部与首个 RSA 块组成的 552 字节证书记录。两项均通过文件内公钥验证。",
+        "platform_static_evidence": "复位指针所引 FIT 有 8 项，含 6 条微码和 TXT 策略，未列启动 ACM、KM、BPM。已解码的 BIOS Guard 诊断文字不确定运行时策略。",
+        "independent_oem_trust_anchor_match": null,
+        "on_device_boot_policy": null,
+        "modified_image_accepted_by_any_channel": null,
+        "release": "HOLD",
+        "evidence": "boards/asus-rog-maximus-z790-hero/board.yaml#/security_summary",
+        "verified_outer_objects": {
+          "algorithm": "RSA-2048-PSS/SHA-256",
+          "payload_signature_verified": true,
+          "selected_layout_record_count": 9,
+          "payload_message_sha256": "f6bf06972a6aed79b22fc9d7a8d77376e2a06d60e223681f6d0ffb2f40e1f941",
+          "second_signature_verified": true,
+          "second_signature_message_kind": "first_certificate_record",
+          "second_message_sha256": "808bd55bc9704089a2abfce27642d5f40f5776b03ab0d3657fa9a04dc8073e20"
+        },
+        "public_signature_evidence": "docs/CAPSULE_SIGNATURES.json#/boards/0"
+      },
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-proart-z790-creator-wifi",
+      "model": "ProArt Z790-CREATOR WIFI",
+      "prefix": "ASUS-Z790-CREATOR",
+      "chipset": "Intel Z790",
+      "board_record": "boards/asus-proart-z790-creator-wifi/board.yaml",
+      "baseline": {
+        "version": "3301",
+        "date": "2026-11-04",
+        "oem_support_url": "https://www.asus.com/motherboards-components/motherboards/proart/proart-z790-creator-wifi/helpdesk_bios/?model2Name=ProArt-Z790-CREATOR-WIFI",
+        "zip_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/ProArt-Z790-CREATOR-WIFI-ASUS-3301.zip?model=ProArt%20Z790-CREATOR%20WIFI",
+        "zip_name": "ProArt-Z790-CREATOR-WIFI-ASUS-3301.zip",
+        "zip_sha256": "eb3409b96a2113417497dd52b3fa17cdf9c6265b03755b16b66d0306066873ae",
+        "cap_name": "ProArt-Z790-CREATOR-WIFI-ASUS-3301.CAP",
+        "cap_sha256": "c11780ee2af92c46358371f42f8ba4cf0542cd0ad135743c9eac7af4be5e1e43",
+        "vendor_digest_object": "zip"
+      },
+      "flashback": {
+        "short_name": "PAZ790CW.CAP",
+        "automatic_rename_allowed": true,
+        "status": "VERIFIED_OEM_NAME",
+        "release_note_name": "PAZ790CW.CAP",
+        "cap_name_record": "PAZ790CW.CAP",
+        "cap_record_offsets": [
+          "0x1F8B155"
+        ],
+        "conflict": null
+      },
+      "recommendation": {
+        "primary": "ez_flash",
+        "normal_oem_image_only": true,
+        "recovery_if_setup_unavailable": [
+          "usb_bios_flashback",
+          "crashfree_bios_3"
+        ],
+        "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
+        "service_source_if_recovery_fails": "service"
+      },
+      "bmc_configuration": {
+        "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
+        "target_inventory_observed": null,
+        "optional_card_matrix_row": "LISTED",
+        "matrix_realtime_board_sensors": true,
+        "matrix_remote_forced_host_bios_update": true,
+        "board_special_ipmi_bios_required": true,
+        "public_baseline_confirmed_ipmi_special_build": null,
+        "special_bios_to_formal_via_bios_update_tools_supported": false,
+        "required_headers_for_matrix_forced_update": [
+          "BMC",
+          "TPM/SPI"
+        ],
+        "note": "专用 IPMI BIOS 条件取自该表脚注 1。公开基线是否属于该特殊构建尚无证据。"
+      },
+      "cofirmware": {
+        "component": "Intel ME",
+        "version": "16.1.40.2765",
+        "current_release_documents_retained_after_host_bios_rollback": true,
+        "full_host_downgrade_acceptance": null,
+        "note": "BIOS 公告说明 ME 更新至 16.1.40.2765，回退主 BIOS 后仍保留该 ME 版本。",
+        "source_refs": [
+          "release_proart"
+        ]
+      },
+      "channels": {
+        "ez_flash": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "Setup 可用时选择当前精确型号的原始 CAP，并核对原厂版本要求。",
+          "source_refs": [
+            "manual_proart#page=73",
+            "release_proart"
+          ]
+        },
+        "usb_bios_flashback": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "使用本板手册指明的专用 USB 端口和按钮，按本版原包已核实的短名识别。",
+          "source_refs": [
+            "manual_proart#page=63",
+            "release_proart",
+            "flashback_faq"
+          ]
+        },
+        "crashfree_bios_3": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "RECOVERY_CODE_REQUIRED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
+          "source_refs": [
+            "manual_proart#page=74"
+          ]
+        },
+        "bmc_host_bios_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_MATRIX",
+          "baseline_gate": "CONDITIONAL_OEM_ROUTE",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "兼容表在本板的远程强制更新列打勾。实际须有对应型号的扩展卡及特殊 BIOS，且同时接好 BMC 和 TPM/SPI 排针。已核公开基线的这项准入未获证实。",
+          "source_refs": [
+            "card_matrix#page=1",
+            "card_faq#page=3"
+          ]
+        },
+        "bmc_management": {
+          "oem_support": true,
+          "evidence_level": "OEM_MATRIX",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "选配卡实时监测在本板行打勾。须使用对应该板的专用 BIOS 并连接 BMC 排针，未接该针座时仅有开机一次的传感器信息。",
+          "source_refs": [
+            "card_matrix#page=1",
+            "card_faq#page=3"
+          ]
+        },
+        "bmc_firmware_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_COMPONENT",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "已安装的 ASUS 扩展卡使用卡自身的 BMC Firmware 发布项，版本与介质须匹配卡硬件。",
+          "source_refs": [
+            "card_fw",
+            "card_faq#page=3"
+          ]
+        },
+        "ami_afu": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号手册、发布项和已核原包未确立由 ASUS 支持的终端用户 AFU 主 BIOS 更新程序。",
+          "source_refs": [
+            "manual_proart",
+            "release_proart"
+          ]
+        },
+        "intel_fpt": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号没有查到 ASUS 用户 FPT 更新流程。Intel 固件描述符只提供文件布局，实际控制器权限和锁状态待证。",
+          "source_refs": [
+            "manual_proart",
+            "release_proart"
+          ]
+        },
+        "external_programmer": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "AUTHORIZED_SERVICE_ONLY",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "未有可供本板终端用户执行的外部编程器程序。原厂恢复失败可联系 ASUS 授权维修，服务中心决定维修方式。",
+          "source_refs": [
+            "manual_proart#page=63",
+            "flashback_faq",
+            "service"
+          ]
+        }
+      },
+      "signing_gate": {
+        "outer_evidence_level": "EMBEDDED_PAYLOAD_AND_CERT_RECORD",
+        "outer_signature_scope": "首项签名覆盖本版布局选定的 9 段载荷及布局表。第二项签名覆盖由 WIN_CERTIFICATE 头部与首个 RSA 块组成的 552 字节证书记录。两项均通过文件内公钥验证。",
+        "platform_static_evidence": "FIT 包含 4 条微码及 TXT 策略，实际 Boot Guard、IBB 与 BIOS Guard 执行状态待证。",
+        "independent_oem_trust_anchor_match": null,
+        "on_device_boot_policy": null,
+        "modified_image_accepted_by_any_channel": null,
+        "release": "HOLD",
+        "evidence": "boards/asus-proart-z790-creator-wifi/board.yaml#/security_summary",
+        "verified_outer_objects": {
+          "algorithm": "RSA-2048-PSS/SHA-256",
+          "payload_signature_verified": true,
+          "selected_layout_record_count": 9,
+          "payload_message_sha256": "71299e52a32985d78ea97182945a1f27ff118cf21fa499058d7c7146e9508124",
+          "second_signature_verified": true,
+          "second_signature_message_kind": "first_certificate_record",
+          "second_message_sha256": "f99bb29bbbce90500daaed947f10cbd6d7e5a0a2f3aefc49b96ef1c31c9886db"
+        },
+        "public_signature_evidence": "docs/CAPSULE_SIGNATURES.json#/boards/1"
+      },
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-w790e-sage-se",
+      "model": "Pro WS W790E-SAGE SE",
+      "prefix": "ASUS-W790E-SAGE-SE",
+      "chipset": "Intel W790",
+      "board_record": "boards/asus-pro-ws-w790e-sage-se/board.yaml",
+      "baseline": {
+        "version": "2003",
+        "date": "2026-08-10",
+        "oem_support_url": "https://www.asus.com/supportonly/pro%20ws%20w790e-sage%20se/helpdesk_bios/",
+        "zip_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-W790E-SAGE-SE-ASUS-2003.zip?model=Pro%20WS%20W790E-SAGE%20SE",
+        "zip_name": "Pro-WS-W790E-SAGE-SE-ASUS-2003.zip",
+        "zip_sha256": "d093fb2a045633eb7285a45606ea1548d9250982e266f7480193296ed8231845",
+        "cap_name": "Pro-WS-W790E-SAGE-SE-ASUS-2003.CAP",
+        "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+        "vendor_digest_object": "zip"
+      },
+      "flashback": {
+        "short_name": "PWW790SG.CAP",
+        "automatic_rename_allowed": true,
+        "status": "VERIFIED_OEM_NAME",
+        "release_note_name": "PWW790SG.CAP",
+        "cap_name_record": "PWW790SG.CAP",
+        "cap_record_offsets": [
+          "0x3ECDE15"
+        ],
+        "conflict": null
+      },
+      "recommendation": {
+        "primary": "ez_flash",
+        "normal_oem_image_only": true,
+        "recovery_if_setup_unavailable": [
+          "usb_bios_flashback",
+          "crashfree_bios_3"
+        ],
+        "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
+        "service_source_if_recovery_fails": "service"
+      },
+      "bmc_configuration": {
+        "type": "ONBOARD_AST2600",
+        "target_inventory_observed": null,
+        "optional_card_matrix_row": "NOT_APPLICABLE_NATIVE",
+        "matrix_realtime_board_sensors": null,
+        "matrix_remote_forced_host_bios_update": null,
+        "board_special_ipmi_bios_required": null,
+        "public_baseline_confirmed_ipmi_special_build": null,
+        "special_bios_to_formal_via_bios_update_tools_supported": null,
+        "required_headers_for_matrix_forced_update": null,
+        "note": "板载 BMC 由型号资料确认。选配卡矩阵关于特殊 BIOS 的脚注不用于这块板的板载控制器。"
+      },
+      "cofirmware": {
+        "component": "Intel ME",
+        "version": "16.11.25.2028",
+        "current_release_documents_retained_after_host_bios_rollback": true,
+        "full_host_downgrade_acceptance": null,
+        "note": "2003 公告说明 ME 更新至 16.11.25.2028，回退主 BIOS 后仍保留该 ME 版本。1202 另有针对当时 ME 迁移的步骤。",
+        "source_refs": [
+          "release_w790e"
+        ]
+      },
+      "channels": {
+        "ez_flash": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "Setup 可用时选择当前精确型号的原始 CAP，并核对原厂版本要求。",
+          "source_refs": [
+            "manual_w790e#page=79",
+            "release_w790e"
+          ]
+        },
+        "usb_bios_flashback": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "使用本板手册指明的专用 USB 端口和按钮，按本版原包已核实的短名识别。",
+          "source_refs": [
+            "manual_w790e#page=69",
+            "release_w790e",
+            "flashback_faq"
+          ]
+        },
+        "crashfree_bios_3": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "RECOVERY_CODE_REQUIRED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
+          "source_refs": [
+            "manual_w790e#page=80"
+          ]
+        },
+        "bmc_host_bios_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "CONDITIONAL_OEM_ROUTE",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "ASUS 对本板载 AST2600 明述 Web 界面支持主机 BIOS 更新。历史 1202 公告亦注明 BIOS OOB。本机 2003 对具体控制器固件、版本回退与包的实际接受性待验证。",
+          "source_refs": [
+            "w790_press",
+            "release_w790e"
+          ]
+        },
+        "bmc_management": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号板载 AST2600，提供专用管理网口和远程管理。",
+          "source_refs": [
+            "w790_press",
+            "manual_w790e"
+          ]
+        },
+        "bmc_firmware_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本板下载页把 BMC Firmware 独立列于 Firmware 项，示例为 V1.1.57。主机 2003 CAP 与 BMC 固件须分别识别。",
+          "source_refs": [
+            "release_w790e",
+            "bmc_fw_faq"
+          ]
+        },
+        "ami_afu": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号手册、发布项和已核原包未确立由 ASUS 支持的终端用户 AFU 主 BIOS 更新程序。",
+          "source_refs": [
+            "manual_w790e",
+            "release_w790e"
+          ]
+        },
+        "intel_fpt": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号没有查到 ASUS 用户 FPT 更新流程。Intel 固件描述符只提供文件布局，实际控制器权限和锁状态待证。",
+          "source_refs": [
+            "manual_w790e",
+            "release_w790e"
+          ]
+        },
+        "external_programmer": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "AUTHORIZED_SERVICE_ONLY",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "未有可供本板终端用户执行的外部编程器程序。原厂恢复失败可联系 ASUS 授权维修，服务中心决定维修方式。",
+          "source_refs": [
+            "manual_w790e#page=69",
+            "flashback_faq",
+            "service"
+          ]
+        }
+      },
+      "signing_gate": {
+        "outer_evidence_level": "EMBEDDED_PAYLOAD_AND_CERT_RECORD",
+        "outer_signature_scope": "首项签名覆盖本版布局选定的 10 段载荷及布局表。第二项签名覆盖由 WIN_CERTIFICATE 头部与首个 RSA 块组成的 552 字节证书记录。两项均通过文件内公钥验证。",
+        "platform_static_evidence": "复位指针所引 FIT 为表头和两条微码，未列启动 ACM、KM、BPM。BIOS Guard 策略问题可定位，板端 Boot Guard、IBB 与受保护区待证。",
+        "independent_oem_trust_anchor_match": null,
+        "on_device_boot_policy": null,
+        "modified_image_accepted_by_any_channel": null,
+        "release": "HOLD",
+        "evidence": "boards/asus-pro-ws-w790e-sage-se/board.yaml#/security_summary",
+        "verified_outer_objects": {
+          "algorithm": "RSA-2048-PSS/SHA-256",
+          "payload_signature_verified": true,
+          "selected_layout_record_count": 10,
+          "payload_message_sha256": "964474f4e1f4e25788c4ac437c6fca989023b464eaf54cb9fc7afaa3caa219e0",
+          "second_signature_verified": true,
+          "second_signature_message_kind": "first_certificate_record",
+          "second_message_sha256": "753993ac650668e3d928a360e735f83b68f548de70899f584a31e0bd12e900cb"
+        },
+        "public_signature_evidence": "docs/CAPSULE_SIGNATURES.json#/boards/2"
+      },
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-w790-ace",
+      "model": "Pro WS W790-ACE",
+      "prefix": "ASUS-W790-ACE",
+      "chipset": "Intel W790",
+      "board_record": "boards/asus-pro-ws-w790-ace/board.yaml",
+      "baseline": {
+        "version": "2003",
+        "date": "2026-08-12",
+        "oem_support_url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790-ace/helpdesk_bios?model2Name=Pro-WS-W790-ACE",
+        "zip_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-W790-ACE-ASUS-2003.zip?model=Pro%20WS%20W790-ACE",
+        "zip_name": "Pro-WS-W790-ACE-ASUS-2003.zip",
+        "zip_sha256": "4ca36875d8c37310fe4e6eaddfd59e2433d3c2dbaf1d9551d3ade59f4a1ee47d",
+        "cap_name": "Pro-WS-W790-ACE-ASUS-2003.CAP",
+        "cap_sha256": "e9798691e66903f9106b04f2ac1d7da329776442cbc703571a4200f4a3ab9c8c",
+        "vendor_digest_object": "zip"
+      },
+      "flashback": {
+        "short_name": "PWW790A.CAP",
+        "automatic_rename_allowed": true,
+        "status": "VERIFIED_OEM_NAME",
+        "release_note_name": "PWW790A.CAP",
+        "cap_name_record": "PWW790A.CAP",
+        "cap_record_offsets": [
+          "0x3ECD7CD"
+        ],
+        "conflict": null
+      },
+      "recommendation": {
+        "primary": "ez_flash",
+        "normal_oem_image_only": true,
+        "recovery_if_setup_unavailable": [
+          "usb_bios_flashback",
+          "crashfree_bios_3"
+        ],
+        "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
+        "service_source_if_recovery_fails": "service"
+      },
+      "bmc_configuration": {
+        "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
+        "target_inventory_observed": null,
+        "optional_card_matrix_row": "LISTED",
+        "matrix_realtime_board_sensors": true,
+        "matrix_remote_forced_host_bios_update": true,
+        "board_special_ipmi_bios_required": true,
+        "public_baseline_confirmed_ipmi_special_build": null,
+        "special_bios_to_formal_via_bios_update_tools_supported": false,
+        "required_headers_for_matrix_forced_update": [
+          "BMC",
+          "TPM/SPI"
+        ],
+        "note": "专用 IPMI BIOS 条件取自该表脚注 1。公开基线是否属于该特殊构建尚无证据。"
+      },
+      "cofirmware": {
+        "component": "Intel ME",
+        "version": "16.11.25.2028",
+        "current_release_documents_retained_after_host_bios_rollback": null,
+        "full_host_downgrade_acceptance": null,
+        "note": "2003 说明列 ME 16.11.25.2028v3 及对应更新库，未说明该版主 BIOS 回退后 ME 的结果。",
+        "source_refs": [
+          "release_w790"
+        ]
+      },
+      "channels": {
+        "ez_flash": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "Setup 可用时选择当前精确型号的原始 CAP，并核对原厂版本要求。",
+          "source_refs": [
+            "manual_w790#page=65",
+            "release_w790"
+          ]
+        },
+        "usb_bios_flashback": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "使用本板手册指明的专用 USB 端口和按钮，按本版原包已核实的短名识别。",
+          "source_refs": [
+            "manual_w790#page=55",
+            "release_w790",
+            "flashback_faq"
+          ]
+        },
+        "crashfree_bios_3": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "RECOVERY_CODE_REQUIRED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
+          "source_refs": [
+            "manual_w790#page=66"
+          ]
+        },
+        "bmc_host_bios_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_MATRIX",
+          "baseline_gate": "CONDITIONAL_OEM_ROUTE",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "兼容表在本板的远程强制更新列打勾。实际须有对应型号的扩展卡及特殊 BIOS，且同时接好 BMC 和 TPM/SPI 排针。已核公开基线的这项准入未获证实。",
+          "source_refs": [
+            "card_matrix#page=1",
+            "card_faq#page=3",
+            "w790_press"
+          ]
+        },
+        "bmc_management": {
+          "oem_support": true,
+          "evidence_level": "OEM_MATRIX",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "选配卡实时监测在本板行打勾。须使用对应该板的专用 BIOS 并连接 BMC 排针，未接该针座时仅有开机一次的传感器信息。",
+          "source_refs": [
+            "card_matrix#page=1",
+            "card_faq#page=3"
+          ]
+        },
+        "bmc_firmware_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_COMPONENT",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "已安装的 ASUS 扩展卡使用卡自身的 BMC Firmware 发布项，版本与介质须匹配卡硬件。",
+          "source_refs": [
+            "card_fw",
+            "card_faq#page=3"
+          ]
+        },
+        "ami_afu": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号手册、发布项和已核原包未确立由 ASUS 支持的终端用户 AFU 主 BIOS 更新程序。",
+          "source_refs": [
+            "manual_w790",
+            "release_w790"
+          ]
+        },
+        "intel_fpt": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号没有查到 ASUS 用户 FPT 更新流程。Intel 固件描述符只提供文件布局，实际控制器权限和锁状态待证。",
+          "source_refs": [
+            "manual_w790",
+            "release_w790"
+          ]
+        },
+        "external_programmer": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "AUTHORIZED_SERVICE_ONLY",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "未有可供本板终端用户执行的外部编程器程序。原厂恢复失败可联系 ASUS 授权维修，服务中心决定维修方式。",
+          "source_refs": [
+            "manual_w790#page=55",
+            "flashback_faq",
+            "service"
+          ]
+        }
+      },
+      "signing_gate": {
+        "outer_evidence_level": "EMBEDDED_PAYLOAD_AND_CERT_RECORD",
+        "outer_signature_scope": "首项签名覆盖本版布局选定的 10 段载荷及布局表。第二项签名覆盖由 WIN_CERTIFICATE 头部与首个 RSA 块组成的 552 字节证书记录。两项均通过文件内公钥验证。",
+        "platform_static_evidence": "复位指针所引 FIT 为表头和两条微码，未列启动 ACM、KM、BPM。板端 Boot Guard 熔丝、IBB 与 BIOS Guard 执行状态待证。",
+        "independent_oem_trust_anchor_match": null,
+        "on_device_boot_policy": null,
+        "modified_image_accepted_by_any_channel": null,
+        "release": "HOLD",
+        "evidence": "boards/asus-pro-ws-w790-ace/board.yaml#/security_summary",
+        "verified_outer_objects": {
+          "algorithm": "RSA-2048-PSS/SHA-256",
+          "payload_signature_verified": true,
+          "selected_layout_record_count": 10,
+          "payload_message_sha256": "3f90b2a6ac9367708340fffcbafaae0c02e4a5707f34c2e8a288b12929755ecf",
+          "second_signature_verified": true,
+          "second_signature_message_kind": "first_certificate_record",
+          "second_message_sha256": "e8510a76a0bc91c877caf70ace8fa68c797e77e6ed7269746c444225200cb688"
+        },
+        "public_signature_evidence": "docs/CAPSULE_SIGNATURES.json#/boards/3"
+      },
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-w890e-sage-se",
+      "model": "Pro WS W890E-SAGE SE",
+      "prefix": "ASUS-W890E-SAGE-SE",
+      "chipset": "Intel W890",
+      "board_record": "boards/asus-pro-ws-w890e-sage-se/board.yaml",
+      "baseline": {
+        "version": "0603",
+        "date": "2026-08-21",
+        "oem_support_url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890e-sage-se/helpdesk_bios?model2Name=Pro-WS-W890E-SAGE-SE",
+        "zip_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-W890E-SAGE-SE-ASUS-0603.ZIP",
+        "zip_name": "Pro-WS-W890E-SAGE-SE-ASUS-0603.ZIP",
+        "zip_sha256": "5bad35967954afb2f10123828e3698c1f36b413b21ce127f15778ed424997df8",
+        "cap_name": "Pro-WS-W890E-SAGE-SE-ASUS-0603.CAP",
+        "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+        "vendor_digest_object": "zip"
+      },
+      "flashback": {
+        "short_name": "A5709.CAP",
+        "automatic_rename_allowed": true,
+        "status": "VERIFIED_OEM_NAME",
+        "release_note_name": "A5709.CAP",
+        "cap_name_record": "A5709.CAP",
+        "cap_record_offsets": [
+          "0x3E7FC2D"
+        ],
+        "conflict": null
+      },
+      "recommendation": {
+        "primary": "ez_flash",
+        "normal_oem_image_only": true,
+        "recovery_if_setup_unavailable": [
+          "usb_bios_flashback",
+          "crashfree_bios_3"
+        ],
+        "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
+        "service_source_if_recovery_fails": "service"
+      },
+      "bmc_configuration": {
+        "type": "ONBOARD_AST2600",
+        "target_inventory_observed": null,
+        "optional_card_matrix_row": "NOT_APPLICABLE_NATIVE",
+        "matrix_realtime_board_sensors": null,
+        "matrix_remote_forced_host_bios_update": null,
+        "board_special_ipmi_bios_required": null,
+        "public_baseline_confirmed_ipmi_special_build": null,
+        "special_bios_to_formal_via_bios_update_tools_supported": null,
+        "required_headers_for_matrix_forced_update": null,
+        "note": "板载 BMC 由型号资料确认。选配卡矩阵关于特殊 BIOS 的脚注不用于这块板的板载控制器。"
+      },
+      "cofirmware": {
+        "component": "Intel ME",
+        "version": "19.10.6.1494",
+        "current_release_documents_retained_after_host_bios_rollback": true,
+        "full_host_downgrade_acceptance": null,
+        "note": "0603 公告说明 ME 更新至 19.10.6.1494，回退主 BIOS 后仍保留该 ME 版本。0507 明订 EZ Flash 使用整个 ZIP 同步 ME，FlashBack 不自动升级 ME。该通道差异在 0603 录中未重述。",
+        "source_refs": [
+          "release_w890e"
+        ]
+      },
+      "channels": {
+        "ez_flash": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "Setup 可用时按本型号及当前版本说明选取 ASUS 原厂介质，保留下载 ZIP 内 CAP、CFG 和独立 ME 成员的配套关系。 0507 公告明确指定下载的 ZIP，0603 需依本版说明和兼容介质操作。",
+          "source_refs": [
+            "manual_w890e#page=73",
+            "release_w890e"
+          ]
+        },
+        "usb_bios_flashback": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "使用本板手册指明的专用 USB 端口和按钮，按本版原包已核实的短名识别。",
+          "source_refs": [
+            "manual_w890e#page=69",
+            "release_w890e",
+            "flashback_faq"
+          ]
+        },
+        "crashfree_bios_3": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "RECOVERY_CODE_REQUIRED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
+          "source_refs": [
+            "manual_w890e#page=74"
+          ]
+        },
+        "bmc_host_bios_update": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "型号资料确认板载 AST2600、有带外管理和独立 BMC 固件。0603 的主机 BIOS OOB 菜单、所需版本及包接收条件缺少本型号依据。",
+          "source_refs": [
+            "w890e_product",
+            "release_w890e",
+            "manual_w890e"
+          ]
+        },
+        "bmc_management": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号板载 AST2600，专用管理 LAN 和带内／带外管理有产品页依据。",
+          "source_refs": [
+            "w890e_product",
+            "manual_w890e"
+          ]
+        },
+        "bmc_firmware_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本板 Firmware 分类发布 BMC v2.1.13、v2.1.11，独立于主 BIOS 0603。这些下载只确立控制器固件路径。",
+          "source_refs": [
+            "release_w890e",
+            "w890e_product"
+          ]
+        },
+        "ami_afu": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号手册、发布项和已核原包未确立由 ASUS 支持的终端用户 AFU 主 BIOS 更新程序。",
+          "source_refs": [
+            "manual_w890e",
+            "release_w890e"
+          ]
+        },
+        "intel_fpt": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号没有查到 ASUS 用户 FPT 更新流程。Intel 固件描述符只提供文件布局，实际控制器权限和锁状态待证。",
+          "source_refs": [
+            "manual_w890e",
+            "release_w890e"
+          ]
+        },
+        "external_programmer": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "AUTHORIZED_SERVICE_ONLY",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "未有可供本板终端用户执行的外部编程器程序。原厂恢复失败可联系 ASUS 授权维修，服务中心决定维修方式。",
+          "source_refs": [
+            "manual_w890e#page=69",
+            "flashback_faq",
+            "service"
+          ]
+        }
+      },
+      "signing_gate": {
+        "outer_evidence_level": "EMBEDDED_PAYLOAD_AND_FIRST_KEY_MODULUS",
+        "outer_signature_scope": "首项签名覆盖本版布局选定的 14 段载荷及布局表。第二项签名覆盖第一把 RSA 公钥的 256 字节模数。两项均通过文件内公钥验证。",
+        "platform_static_evidence": "复位指针所引 FIT 共 5 项，含两条微码、平台启动与 TXT 策略，未列启动 ACM、KM、BPM。W890 非 E 板的 KM/BPM/IBB 证据不得移用于本板。",
+        "independent_oem_trust_anchor_match": null,
+        "on_device_boot_policy": null,
+        "modified_image_accepted_by_any_channel": null,
+        "release": "HOLD",
+        "evidence": "boards/asus-pro-ws-w890e-sage-se/board.yaml#/security_summary",
+        "verified_outer_objects": {
+          "algorithm": "RSA-2048-PSS/SHA-256",
+          "payload_signature_verified": true,
+          "selected_layout_record_count": 14,
+          "payload_message_sha256": "00e772a6fe879938e972f34ccc6d47cdbf98eac57ac84e9825251813fece37e6",
+          "second_signature_verified": true,
+          "second_signature_message_kind": "first_public_modulus",
+          "second_message_sha256": "44f163934b42284c9a646a6ac5d59f6798b98170cd6b20c2ed483c96567ffa1e"
+        },
+        "public_signature_evidence": "docs/CAPSULE_SIGNATURES.json#/boards/4"
+      },
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-w890-sage",
+      "model": "Pro WS W890-SAGE",
+      "prefix": "ASUS-W890-SAGE",
+      "chipset": "Intel W890",
+      "board_record": "boards/asus-pro-ws-w890-sage/board.yaml",
+      "baseline": {
+        "version": "0603",
+        "date": "2026-08-21",
+        "oem_support_url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE",
+        "zip_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-W890-SAGE-ASUS-0603.ZIP",
+        "zip_name": "Pro-WS-W890-SAGE-ASUS-0603.ZIP",
+        "zip_sha256": "4a09919476a7bc8502dc49602751814b986a53697a15a60dfd1581ead5c0c346",
+        "cap_name": "Pro-WS-W890-SAGE-ASUS-0603.CAP",
+        "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+        "vendor_digest_object": "zip"
+      },
+      "flashback": {
+        "short_name": "A5710.CAP",
+        "automatic_rename_allowed": true,
+        "status": "VERIFIED_OEM_NAME",
+        "release_note_name": "A5710.CAP",
+        "cap_name_record": "A5710.CAP",
+        "cap_record_offsets": [
+          "0x3E86EED"
+        ],
+        "conflict": null
+      },
+      "recommendation": {
+        "primary": "ez_flash",
+        "normal_oem_image_only": true,
+        "recovery_if_setup_unavailable": [
+          "usb_bios_flashback",
+          "crashfree_bios_3"
+        ],
+        "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
+        "service_source_if_recovery_fails": "service"
+      },
+      "bmc_configuration": {
+        "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
+        "target_inventory_observed": null,
+        "optional_card_matrix_row": "NO_EXACT_ROW",
+        "matrix_realtime_board_sensors": null,
+        "matrix_remote_forced_host_bios_update": null,
+        "board_special_ipmi_bios_required": null,
+        "public_baseline_confirmed_ipmi_special_build": null,
+        "special_bios_to_formal_via_bios_update_tools_supported": null,
+        "required_headers_for_matrix_forced_update": null,
+        "note": "W890-SAGE 的管理功能有该板的产品页依据。选配卡矩阵未列此型号，表内特殊分支条件在该型号仍待确认。"
+      },
+      "cofirmware": {
+        "component": "Intel ME",
+        "version": "19.10.6.1494",
+        "current_release_documents_retained_after_host_bios_rollback": null,
+        "full_host_downgrade_acceptance": null,
+        "note": "0603 公告列 ME 19.10.6.1494。0507 明订 EZ Flash 使用整个 ZIP 自动更新 ME，FlashBack 不自动升级 ME，回退 BIOS 不降 ME。0603 本板公告未重述这些通道及回退条件。",
+        "source_refs": [
+          "release_w890"
+        ]
+      },
+      "channels": {
+        "ez_flash": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "Setup 可用时按本型号及当前版本说明选取 ASUS 原厂介质，保留下载 ZIP 内 CAP、CFG 和独立 ME 成员的配套关系。 0507 公告明确指定下载的 ZIP，0603 需依本版说明和兼容介质操作。",
+          "source_refs": [
+            "manual_w890#page=64",
+            "release_w890"
+          ]
+        },
+        "usb_bios_flashback": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "使用本板手册指明的专用 USB 端口和按钮，按本版原包已核实的短名识别。",
+          "source_refs": [
+            "manual_w890#page=60",
+            "release_w890",
+            "flashback_faq"
+          ]
+        },
+        "crashfree_bios_3": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "RECOVERY_CODE_REQUIRED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
+          "source_refs": [
+            "manual_w890#page=65"
+          ]
+        },
+        "bmc_host_bios_update": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号支持选配卡进行管理，所核兼容表没有 W890-SAGE 行。远程强制更新及 0603 上的使用条件待厂商型号级资料确认。",
+          "source_refs": [
+            "w890_product",
+            "w890_specs",
+            "card_matrix#page=1",
+            "card_faq#page=3"
+          ]
+        },
+        "bmc_management": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "型号页列选配卡和带外复位／电源控制。该板在扩展卡兼容表中没有专行，不能单据其他主板推定其实时传感器、专用 BIOS 或回切条件。",
+          "source_refs": [
+            "w890_product",
+            "w890_specs",
+            "card_matrix#page=1"
+          ]
+        },
+        "bmc_firmware_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_COMPONENT",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "若安装型号页列出的 ASUS 扩展卡，控制器更新使用该卡的固件目录。该目录没有确认 0603 的主机 BIOS 远程更新。",
+          "source_refs": [
+            "w890_product",
+            "card_fw"
+          ]
+        },
+        "ami_afu": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号手册、发布项和已核原包未确立由 ASUS 支持的终端用户 AFU 主 BIOS 更新程序。",
+          "source_refs": [
+            "manual_w890",
+            "release_w890"
+          ]
+        },
+        "intel_fpt": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号没有查到 ASUS 用户 FPT 更新流程。Intel 固件描述符只提供文件布局，实际控制器权限和锁状态待证。",
+          "source_refs": [
+            "manual_w890",
+            "release_w890"
+          ]
+        },
+        "external_programmer": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "AUTHORIZED_SERVICE_ONLY",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "未有可供本板终端用户执行的外部编程器程序。原厂恢复失败可联系 ASUS 授权维修，服务中心决定维修方式。",
+          "source_refs": [
+            "manual_w890#page=60",
+            "flashback_faq",
+            "service"
+          ]
+        }
+      },
+      "signing_gate": {
+        "outer_evidence_level": "EMBEDDED_PAYLOAD_AND_FIRST_KEY_MODULUS",
+        "outer_signature_scope": "首项签名覆盖本版布局选定的 14 段载荷及布局表。第二项签名覆盖第一把 RSA 公钥的 256 字节模数。两项均通过文件内公钥验证。",
+        "platform_static_evidence": "9 项 FIT 含启动 ACM、KM、BPM。文件内两份 RSA-3072/PSS 签名、KM 对 BPM 公钥的 SHA-384 引用、三段 IBB 的四组摘要已离线复核。板上熔丝、Verified Boot 与通道接受仍待证。",
+        "independent_oem_trust_anchor_match": null,
+        "on_device_boot_policy": null,
+        "modified_image_accepted_by_any_channel": null,
+        "release": "HOLD",
+        "evidence": "boards/asus-pro-ws-w890-sage/board.yaml#/security_summary",
+        "verified_outer_objects": {
+          "algorithm": "RSA-2048-PSS/SHA-256",
+          "payload_signature_verified": true,
+          "selected_layout_record_count": 14,
+          "payload_message_sha256": "8673e7c1bce69df01a0587e9cd484c0842c0f11476c270aa28a0773ef54f5c94",
+          "second_signature_verified": true,
+          "second_signature_message_kind": "first_public_modulus",
+          "second_message_sha256": "44f163934b42284c9a646a6ac5d59f6798b98170cd6b20c2ed483c96567ffa1e"
+        },
+        "public_signature_evidence": "docs/CAPSULE_SIGNATURES.json#/boards/5"
+      },
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-wrx90e-sage-se",
+      "model": "Pro WS WRX90E-SAGE SE",
+      "prefix": "ASUS-WRX90E-SAGE-SE",
+      "chipset": "AMD WRX90",
+      "board_record": "boards/asus-pro-ws-wrx90e-sage-se/board.yaml",
+      "baseline": {
+        "version": "1405",
+        "date": "2026-10-28",
+        "oem_support_url": "https://www.asus.com/uk/motherboards-components/motherboards/workstation/pro-ws-wrx90e-sage-se/helpdesk_bios?model2Name=Pro-WS-WRX90E-SAGE-SE",
+        "zip_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-WRX90E-SAGE-SE-ASUS-1405.zip?model=Pro%20WS%20WRX90E-SAGE%20SE",
+        "zip_name": "Pro-WS-WRX90E-SAGE-SE-ASUS-1405.zip",
+        "zip_sha256": "0514289740a8f0acbced89bb574c86b1a392b1b118784ca97b3c7b511cfa77da",
+        "cap_name": "Pro-WS-WRX90E-SAGE-SE-ASUS-1405.CAP",
+        "cap_sha256": "79bc86dfae16f33be8184dd09325d3372c4209e217ae04c30bc1204f0cc9f5db",
+        "vendor_digest_object": "zip"
+      },
+      "flashback": {
+        "short_name": "A5496.CAP",
+        "automatic_rename_allowed": true,
+        "status": "VERIFIED_OEM_NAME",
+        "release_note_name": "A5496.CAP",
+        "cap_name_record": "A5496.CAP",
+        "cap_record_offsets": [
+          "0x1C01F55",
+          "0x1E01F55"
+        ],
+        "conflict": null
+      },
+      "recommendation": {
+        "primary": "ez_flash",
+        "normal_oem_image_only": true,
+        "recovery_if_setup_unavailable": [
+          "usb_bios_flashback",
+          "crashfree_bios_3"
+        ],
+        "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
+        "service_source_if_recovery_fails": "service"
+      },
+      "bmc_configuration": {
+        "type": "ONBOARD_AST2600",
+        "target_inventory_observed": null,
+        "optional_card_matrix_row": "NOT_APPLICABLE_NATIVE",
+        "matrix_realtime_board_sensors": null,
+        "matrix_remote_forced_host_bios_update": null,
+        "board_special_ipmi_bios_required": null,
+        "public_baseline_confirmed_ipmi_special_build": null,
+        "special_bios_to_formal_via_bios_update_tools_supported": null,
+        "required_headers_for_matrix_forced_update": null,
+        "note": "板载 BMC 由型号资料确认。选配卡矩阵关于特殊 BIOS 的脚注不用于这块板的板载控制器。"
+      },
+      "cofirmware": {
+        "component": "EC",
+        "version": "0139",
+        "current_release_documents_retained_after_host_bios_rollback": null,
+        "full_host_downgrade_acceptance": null,
+        "note": "1405 说明列 EC 0139。没有本基线 EC 回退或各更新通道同步行为的具体证据。",
+        "source_refs": [
+          "release_wrx"
+        ]
+      },
+      "channels": {
+        "ez_flash": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "Setup 可用时选择当前精确型号的原始 CAP，并核对原厂版本要求。",
+          "source_refs": [
+            "manual_wrx#page=66",
+            "release_wrx"
+          ]
+        },
+        "usb_bios_flashback": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "使用本板手册指明的专用 USB 端口和按钮，按本版原包已核实的短名识别。",
+          "source_refs": [
+            "manual_wrx#page=61",
+            "release_wrx",
+            "flashback_faq"
+          ]
+        },
+        "crashfree_bios_3": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "RECOVERY_CODE_REQUIRED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
+          "source_refs": [
+            "manual_wrx#page=67"
+          ]
+        },
+        "bmc_host_bios_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL_AND_GUIDE",
+          "baseline_gate": "CONDITIONAL_OEM_ROUTE",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "板载 AST2600。型号手册目录指定的 IPMI 指南说明 BMC 通过虚拟存储提供匹配型号的主 BIOS CAP，主机复位后执行。目标 BMC 固件是否显示该菜单及主机能否完成流程待实机确认。",
+          "source_refs": [
+            "wrx_product",
+            "wrx_manual_index",
+            "ipmi_guide#page=125"
+          ]
+        },
+        "bmc_management": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号板载 AST2600，配有独立管理网口。",
+          "source_refs": [
+            "wrx_product",
+            "manual_wrx"
+          ]
+        },
+        "bmc_firmware_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "ASUS 控制器固件说明明确列出本型号，按板载 BMC 的独立固件更新。",
+          "source_refs": [
+            "release_wrx",
+            "bmc_fw_faq"
+          ]
+        },
+        "ami_afu": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号手册、发布项和已核原包未确立由 ASUS 支持的终端用户 AFU 主 BIOS 更新程序。",
+          "source_refs": [
+            "manual_wrx",
+            "release_wrx"
+          ]
+        },
+        "intel_fpt": {
+          "oem_support": false,
+          "evidence_level": "PLATFORM_NA",
+          "baseline_gate": "NOT_APPLICABLE",
+          "hardware_status": "NOT_APPLICABLE",
+          "condition": "本板是 AMD sTR5 平台。Intel Flash Programming Tool 不适用。",
+          "source_refs": [
+            "manual_wrx"
+          ]
+        },
+        "external_programmer": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "AUTHORIZED_SERVICE_ONLY",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "未有可供本板终端用户执行的外部编程器程序。原厂恢复失败可联系 ASUS 授权维修，服务中心决定维修方式。",
+          "source_refs": [
+            "manual_wrx#page=61",
+            "flashback_faq",
+            "service"
+          ]
+        }
+      },
+      "signing_gate": {
+        "outer_evidence_level": "EMBEDDED_PAYLOAD_AND_CERT_RECORD",
+        "outer_signature_scope": "首项签名覆盖本版布局选定的 9 段载荷及布局表。第二项签名覆盖由 WIN_CERTIFICATE 头部与首个 RSA 块组成的 552 字节证书记录。两项均通过文件内公钥验证。",
+        "platform_static_evidence": "复算了 11 张 AMD 目录的 Fletcher-32 及 18 个 APCB 引用的字节和。AMD PSB 熔丝、CPU 密钥绑定及启动验证覆盖待证。",
+        "independent_oem_trust_anchor_match": null,
+        "on_device_boot_policy": null,
+        "modified_image_accepted_by_any_channel": null,
+        "release": "HOLD",
+        "evidence": "boards/asus-pro-ws-wrx90e-sage-se/board.yaml#/security_summary",
+        "verified_outer_objects": {
+          "algorithm": "RSA-2048-PSS/SHA-256",
+          "payload_signature_verified": true,
+          "selected_layout_record_count": 9,
+          "payload_message_sha256": "d86c1c81c3b5c46d9d90045d034957ac1ec04bdabee369a7cef315f8d1f0fe66",
+          "second_signature_verified": true,
+          "second_signature_message_kind": "first_certificate_record",
+          "second_message_sha256": "62ae0ec77fc04843efa55d39126f8036247453c154040e1135461b100e5a8584"
+        },
+        "public_signature_evidence": "docs/CAPSULE_SIGNATURES.json#/boards/6"
+      },
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-trx50-sage-wifi",
+      "model": "Pro WS TRX50-SAGE WIFI",
+      "prefix": "ASUS-TRX50-SAGE-WIFI",
+      "chipset": "AMD TRX50",
+      "board_record": "boards/asus-pro-ws-trx50-sage-wifi/board.yaml",
+      "baseline": {
+        "version": "1405",
+        "date": "2026-10-28",
+        "oem_support_url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/helpdesk_bios?model2Name=Pro-WS-TRX50-SAGE-WIFI",
+        "zip_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.zip",
+        "zip_name": "Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.zip",
+        "zip_sha256": "b3d5b1d89b532dbc05801b74f56d7c93c9607354d797c53030c754870869b6e0",
+        "cap_name": "Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP",
+        "cap_sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
+        "vendor_digest_object": "zip"
+      },
+      "flashback": {
+        "short_name": "A5497.CAP",
+        "automatic_rename_allowed": true,
+        "status": "VERIFIED_OEM_NAME",
+        "release_note_name": "A5497.CAP",
+        "cap_name_record": "A5497.CAP",
+        "cap_record_offsets": [
+          "0x1C01F55",
+          "0x1E01F55"
+        ],
+        "conflict": null
+      },
+      "recommendation": {
+        "primary": "ez_flash",
+        "normal_oem_image_only": true,
+        "recovery_if_setup_unavailable": [
+          "usb_bios_flashback",
+          "crashfree_bios_3"
+        ],
+        "note": "按是否还可运行恢复代码及本板手册选取适用入口。授权服务处理原厂恢复仍失败的情况。",
+        "service_source_if_recovery_fails": "service"
+      },
+      "bmc_configuration": {
+        "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
+        "target_inventory_observed": null,
+        "optional_card_matrix_row": "LISTED",
+        "matrix_realtime_board_sensors": true,
+        "matrix_remote_forced_host_bios_update": false,
+        "board_special_ipmi_bios_required": true,
+        "public_baseline_confirmed_ipmi_special_build": null,
+        "special_bios_to_formal_via_bios_update_tools_supported": false,
+        "required_headers_for_matrix_forced_update": null,
+        "note": "专用 IPMI BIOS 条件取自该表脚注 1。公开基线是否属于该特殊构建尚无证据。"
+      },
+      "cofirmware": {
+        "component": "EC",
+        "version": "0139",
+        "current_release_documents_retained_after_host_bios_rollback": null,
+        "full_host_downgrade_acceptance": null,
+        "note": "1405 说明列 EC 0139。该版与 WIFI A 0705 各有独立支持页及签名映像。",
+        "source_refs": [
+          "release_trx"
+        ]
+      },
+      "channels": {
+        "ez_flash": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "Setup 可用时选择当前精确型号的原始 CAP，并核对原厂版本要求。",
+          "source_refs": [
+            "manual_trx#page=50",
+            "release_trx"
+          ]
+        },
+        "usb_bios_flashback": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "使用本板手册指明的专用 USB 端口和按钮，按本版原包已核实的短名识别。",
+          "source_refs": [
+            "manual_trx#page=46",
+            "release_trx",
+            "flashback_faq"
+          ]
+        },
+        "crashfree_bios_3": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "RECOVERY_CODE_REQUIRED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "依赖恢复代码能够运行并识别匹配介质，手册指向 EZ Flash 处理原厂映像。",
+          "source_refs": [
+            "manual_trx#page=51"
+          ]
+        },
+        "bmc_host_bios_update": {
+          "oem_support": false,
+          "evidence_level": "OEM_MATRIX",
+          "baseline_gate": "OEM_EXCLUDED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "ASUS 在本型号的 Remote BIOS Forced Update 栏标为横线。监测或 KVM 能力不能作为主机 BIOS 远程强制更新的准入证据。",
+          "source_refs": [
+            "card_matrix#page=1",
+            "card_faq#page=3"
+          ]
+        },
+        "bmc_management": {
+          "oem_support": true,
+          "evidence_level": "OEM_MATRIX",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "选配卡实时监测在本板行打勾。须使用对应该板的专用 BIOS 并连接 BMC 排针，未接该针座时仅有开机一次的传感器信息。",
+          "source_refs": [
+            "card_matrix#page=1",
+            "card_faq#page=3"
+          ]
+        },
+        "bmc_firmware_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_COMPONENT",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "已安装的 ASUS 扩展卡使用卡自身的 BMC Firmware 发布项，版本与介质须匹配卡硬件。",
+          "source_refs": [
+            "card_fw",
+            "card_faq#page=3"
+          ]
+        },
+        "ami_afu": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号手册、发布项和已核原包未确立由 ASUS 支持的终端用户 AFU 主 BIOS 更新程序。",
+          "source_refs": [
+            "manual_trx",
+            "release_trx"
+          ]
+        },
+        "intel_fpt": {
+          "oem_support": false,
+          "evidence_level": "PLATFORM_NA",
+          "baseline_gate": "NOT_APPLICABLE",
+          "hardware_status": "NOT_APPLICABLE",
+          "condition": "本板是 AMD sTR5 平台。Intel Flash Programming Tool 不适用。",
+          "source_refs": [
+            "manual_trx"
+          ]
+        },
+        "external_programmer": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "AUTHORIZED_SERVICE_ONLY",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "未有可供本板终端用户执行的外部编程器程序。原厂恢复失败可联系 ASUS 授权维修，服务中心决定维修方式。",
+          "source_refs": [
+            "manual_trx#page=46",
+            "flashback_faq",
+            "service"
+          ]
+        }
+      },
+      "signing_gate": {
+        "outer_evidence_level": "EMBEDDED_PAYLOAD_AND_CERT_RECORD",
+        "outer_signature_scope": "首项签名覆盖本版布局选定的 9 段载荷及布局表。第二项签名覆盖由 WIN_CERTIFICATE 头部与首个 RSA 块组成的 552 字节证书记录。两项均通过文件内公钥验证。",
+        "platform_static_evidence": "复算了 11 张 AMD 目录及 18 个 APCB 引用的校验。AMD PSB 熔丝、CPU 密钥绑定及启动验证覆盖待证。",
+        "independent_oem_trust_anchor_match": null,
+        "on_device_boot_policy": null,
+        "modified_image_accepted_by_any_channel": null,
+        "release": "HOLD",
+        "evidence": "boards/asus-pro-ws-trx50-sage-wifi/board.yaml#/security_summary",
+        "verified_outer_objects": {
+          "algorithm": "RSA-2048-PSS/SHA-256",
+          "payload_signature_verified": true,
+          "selected_layout_record_count": 9,
+          "payload_message_sha256": "c64a48c071893adb02b6450f7f84a4e4beaa1b44d4ba532b3be0f3ee58da68b1",
+          "second_signature_verified": true,
+          "second_signature_message_kind": "first_certificate_record",
+          "second_message_sha256": "256be95122458a4ea6e4487f2005df7d31c0bb9112323bfbcd034b15f44dae5d"
+        },
+        "public_signature_evidence": "docs/CAPSULE_SIGNATURES.json#/boards/7"
+      },
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "board_slug": "asus-pro-ws-trx50-sage-wifi-a",
+      "model": "Pro WS TRX50-SAGE WIFI A",
+      "prefix": "ASUS-TRX50-SAGE-WIFI-A",
+      "chipset": "AMD TRX50",
+      "board_record": "boards/asus-pro-ws-trx50-sage-wifi-a/board.yaml",
+      "baseline": {
+        "version": "0705",
+        "date": "2026-10-28",
+        "oem_support_url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi-a/helpdesk_bios?model2Name=Pro-WS-TRX50-SAGE-WIFI-A",
+        "zip_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-TRX50-SAGE-WIFI-A-ASUS-0705.zip?model=Pro%20WS%20TRX50-SAGE%20WIFI%20A",
+        "zip_name": "Pro-WS-TRX50-SAGE-WIFI-A-ASUS-0705.zip",
+        "zip_sha256": "2cf78c846af6fa9b67edb928d8d14770428acdaf24ee1b4a0d0599044bedb833",
+        "cap_name": "Pro-WS-TRX50-SAGE-WIFI-A-ASUS-0705.CAP",
+        "cap_sha256": "43b27263ad8a07aeed6a8285f7ddf40e33e51ecef45c5676db1f14d60a94019b",
+        "vendor_digest_object": "zip"
+      },
+      "flashback": {
+        "short_name": null,
+        "automatic_rename_allowed": false,
+        "status": "HOLD_SHORT_NAME_CONFLICT",
+        "release_note_name": "A5492.CAP",
+        "cap_name_record": "A5692.CAP",
+        "cap_record_offsets": [
+          "0x1C01F55",
+          "0x1E01F55"
+        ],
+        "conflict": {
+          "manual_name": "A5692.CAP",
+          "previous_0617_release": "A5692.CAP",
+          "non_a_1405_name": "A5497.CAP",
+          "supplier_clarification": null,
+          "scope": "0705 的发布说明写 A5492.CAP。包内 Renamer 的静态取名记录、0705 CAP 两处记录及 A 型手册第 13 页均为 A5692.CAP。非 A 版是独立分支，仅用于排除错型。",
+          "source_refs": [
+            "release_trxa",
+            "manual_trxa#page=13",
+            "manual_trxa#page=60",
+            "release_trx"
+          ]
+        }
+      },
+      "recommendation": {
+        "primary": "ez_flash",
+        "normal_oem_image_only": true,
+        "recovery_if_setup_unavailable": [
+          "crashfree_bios_3"
+        ],
+        "note": "可执行的 CrashFree 按本板手册识别 OEM A 型 CAP。其余恢复条件不足时交由 ASUS。",
+        "service_source_if_recovery_fails": "service"
+      },
+      "bmc_configuration": {
+        "type": "OPTIONAL_ASUS_IPMI_EXPANSION_CARD",
+        "target_inventory_observed": null,
+        "optional_card_matrix_row": "LISTED",
+        "matrix_realtime_board_sensors": true,
+        "matrix_remote_forced_host_bios_update": false,
+        "board_special_ipmi_bios_required": true,
+        "public_baseline_confirmed_ipmi_special_build": null,
+        "special_bios_to_formal_via_bios_update_tools_supported": false,
+        "required_headers_for_matrix_forced_update": null,
+        "note": "专用 IPMI BIOS 条件取自该表脚注 1。公开基线是否属于该特殊构建尚无证据。"
+      },
+      "cofirmware": {
+        "component": "EC",
+        "version": "0139",
+        "current_release_documents_retained_after_host_bios_rollback": null,
+        "full_host_downgrade_acceptance": null,
+        "note": "0705 说明列 EC 0139。短名冲突单独拦截 USB BIOS FlashBack。常规 EZ Flash 只选精确 A 型号和原始 0705 文件。",
+        "source_refs": [
+          "release_trxa"
+        ]
+      },
+      "channels": {
+        "ez_flash": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "OEM_MATCHED_MEDIA",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "Setup 可用时选择当前精确型号的原始 CAP，并核对原厂版本要求。",
+          "source_refs": [
+            "manual_trxa#page=64",
+            "release_trxa"
+          ]
+        },
+        "usb_bios_flashback": {
+          "oem_support": true,
+          "evidence_level": "OEM_CONFLICT",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "板上端口与按钮有手册证据。0705 的发布短名与 CAP／本板手册不一致，等待 ASUS 对该版本书面澄清。",
+          "source_refs": [
+            "manual_trxa#page=60",
+            "release_trxa",
+            "flashback_faq"
+          ]
+        },
+        "crashfree_bios_3": {
+          "oem_support": true,
+          "evidence_level": "OEM_MODEL",
+          "baseline_gate": "RECOVERY_CODE_REQUIRED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "需本板可执行的恢复代码和 A 型原包。第 65 页的 ASUS.CAP 是 CrashFree 专用别名。USB FlashBack 的短名仍冻结。",
+          "source_refs": [
+            "manual_trxa#page=65"
+          ]
+        },
+        "bmc_host_bios_update": {
+          "oem_support": false,
+          "evidence_level": "OEM_MATRIX",
+          "baseline_gate": "OEM_EXCLUDED",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "ASUS 在本型号的 Remote BIOS Forced Update 栏标为横线。监测或 KVM 能力不能作为主机 BIOS 远程强制更新的准入证据。",
+          "source_refs": [
+            "card_matrix#page=1",
+            "card_faq#page=3"
+          ]
+        },
+        "bmc_management": {
+          "oem_support": true,
+          "evidence_level": "OEM_MATRIX",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "选配卡实时监测在本板行打勾。须使用对应该板的专用 BIOS 并连接 BMC 排针，未接该针座时仅有开机一次的传感器信息。",
+          "source_refs": [
+            "card_matrix#page=1",
+            "card_faq#page=3"
+          ]
+        },
+        "bmc_firmware_update": {
+          "oem_support": true,
+          "evidence_level": "OEM_COMPONENT",
+          "baseline_gate": "SEPARATE_TARGET",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "已安装的 ASUS 扩展卡使用卡自身的 BMC Firmware 发布项，版本与介质须匹配卡硬件。",
+          "source_refs": [
+            "card_fw",
+            "card_faq#page=3"
+          ]
+        },
+        "ami_afu": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "HOLD",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "本型号手册、发布项和已核原包未确立由 ASUS 支持的终端用户 AFU 主 BIOS 更新程序。",
+          "source_refs": [
+            "manual_trxa",
+            "release_trxa"
+          ]
+        },
+        "intel_fpt": {
+          "oem_support": false,
+          "evidence_level": "PLATFORM_NA",
+          "baseline_gate": "NOT_APPLICABLE",
+          "hardware_status": "NOT_APPLICABLE",
+          "condition": "本板是 AMD sTR5 平台。Intel Flash Programming Tool 不适用。",
+          "source_refs": [
+            "manual_trxa"
+          ]
+        },
+        "external_programmer": {
+          "oem_support": null,
+          "evidence_level": "UNESTABLISHED",
+          "baseline_gate": "AUTHORIZED_SERVICE_ONLY",
+          "hardware_status": "UNVERIFIED_ON_HW",
+          "condition": "未有可供本板终端用户执行的外部编程器程序。原厂恢复失败可联系 ASUS 授权维修，服务中心决定维修方式。",
+          "source_refs": [
+            "manual_trxa#page=60",
+            "flashback_faq",
+            "service"
+          ]
+        }
+      },
+      "signing_gate": {
+        "outer_evidence_level": "EMBEDDED_PAYLOAD_AND_CERT_RECORD",
+        "outer_signature_scope": "首项签名覆盖本版布局选定的 9 段载荷及布局表。第二项签名覆盖由 WIN_CERTIFICATE 头部与首个 RSA 块组成的 552 字节证书记录。两项均通过文件内公钥验证。",
+        "platform_static_evidence": "11 张 AMD 目录及 18 个 APCB 引用的校验已复核。板端 AMD PSB、CPU 密钥绑定和启动时实际验证范围待证。",
+        "independent_oem_trust_anchor_match": null,
+        "on_device_boot_policy": null,
+        "modified_image_accepted_by_any_channel": null,
+        "release": "HOLD",
+        "evidence": "boards/asus-pro-ws-trx50-sage-wifi-a/board.yaml#/security_summary",
+        "verified_outer_objects": {
+          "algorithm": "RSA-2048-PSS/SHA-256",
+          "payload_signature_verified": true,
+          "selected_layout_record_count": 9,
+          "payload_message_sha256": "e0f134b98324bcd9e7ebb635dfd61ebcfd93d5c49ccdfcee582b42609b9d514d",
+          "second_signature_verified": true,
+          "second_signature_message_kind": "first_certificate_record",
+          "second_message_sha256": "36e02eae087e0d031457385d9337212e7465f398ae5f862c519fcd3863422541"
+        },
+        "public_signature_evidence": "docs/CAPSULE_SIGNATURES.json#/boards/8"
+      },
+      "hardware_status": "UNVERIFIED_ON_HW"
+    }
+  ],
+  "public_signature_reference": {
+    "path": "docs/CAPSULE_SIGNATURES.json",
+    "replay": "scripts/verify_capsule_signatures.py",
+    "scope": "按 board_slug 与同一 cap_sha256 对齐。签名表可从原包复算全部十八项，通道准入与硬件验收见本表。"
+  }
+}

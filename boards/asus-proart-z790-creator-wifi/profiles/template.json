@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "board_slug": "asus-proart-z790-creator-wifi",
+  "bios_version": "3301",
+  "cap_sha256": "c11780ee2af92c46358371f42f8ba4cf0542cd0ad135743c9eac7af4be5e1e43",
+  "profile": "OEM-Review",
+  "mode": "review-only",
+  "settings": []
+}

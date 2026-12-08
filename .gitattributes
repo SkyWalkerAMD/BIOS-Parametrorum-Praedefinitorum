@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.CAP -text
+*.cap -text
+*.bin -text
+*.rom -text
+*.zip -text
+*.7z -text
+*.exe -text
+*.png -text
+*.jpg -text
+*.pdf -text

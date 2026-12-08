@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "board_slug": "asus-pro-ws-trx50-sage-wifi",
+  "bios_version": "1405",
+  "cap_sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
+  "profile": "OEM-Review",
+  "mode": "review-only",
+  "settings": []
+}

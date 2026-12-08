@@ -1,0 +1,1189 @@
+{
+  "board_slug": "asus-pro-ws-trx50-sage-wifi",
+  "model": "Pro WS TRX50-SAGE WIFI",
+  "prefix": "ASUS-TRX50-SAGE-WIFI",
+  "chipset": "AMD TRX50",
+  "socket": "sTR5",
+  "support_url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/helpdesk_bios?model2Name=Pro-WS-TRX50-SAGE-WIFI",
+  "baseline": {
+    "version": "1405",
+    "date": "2026-10-28",
+    "is_beta": false,
+    "download_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.zip",
+    "zip_path": "bios_raw/asus-pro-ws-trx50-sage-wifi/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.zip",
+    "cap_path": "bios_raw/asus-pro-ws-trx50-sage-wifi/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP",
+    "zip_sha256": "b3d5b1d89b532dbc05801b74f56d7c93c9607354d797c53030c754870869b6e0",
+    "cap_sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
+    "vendor_sha256": "b3d5b1d89b532dbc05801b74f56d7c93c9607354d797c53030c754870869b6e0",
+    "vendor_sha256_object": "zip"
+  },
+  "flashback_name": "A5497.CAP",
+  "automatic_flashback_rename_allowed": true,
+  "flashback_conflict": null,
+  "channels": {
+    "ASUS_EzFlash": {
+      "oem_documented": true,
+      "scope": "非 A 版匹配型号的原厂 CAP；UEFI Tool 菜单。",
+      "sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_TRX50-SAGE_WIFI/E23017_Pro_WS_TRX50-SAGE_WIFI_EM_V2_WEB.pdf#page=50"
+      ],
+      "hardware_acceptance": null
+    },
+    "USB_BIOS_FlashBack": {
+      "oem_documented": true,
+      "short_name": "A5497.CAP",
+      "scope": "后置专用 USB 端口和 FlashBack 按钮；CAP 板型与官网、非 A 版手册三方一致。",
+      "sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_TRX50-SAGE_WIFI/E23017_Pro_WS_TRX50-SAGE_WIFI_EM_V2_WEB.pdf#page=11",
+        "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_TRX50-SAGE_WIFI/E23017_Pro_WS_TRX50-SAGE_WIFI_EM_V2_WEB.pdf#page=46",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/helpdesk_bios?model2Name=Pro-WS-TRX50-SAGE-WIFI"
+      ],
+      "hardware_acceptance": null
+    },
+    "ASUS_CrashFree_BIOS_3": {
+      "oem_documented": true,
+      "scope": "依赖恢复代码检测 USB 介质并进入 EZ Flash。",
+      "sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_TRX50-SAGE_WIFI/E23017_Pro_WS_TRX50-SAGE_WIFI_EM_V2_WEB.pdf#page=51"
+      ],
+      "hardware_recovery": null
+    },
+    "BMC_IPMI": {
+      "optional_card": true,
+      "card_present": null,
+      "onboard_sensor_monitoring_listed": true,
+      "remote_host_bios_forced_update_listed": false,
+      "stock_1405_ipmi_enabled": null,
+      "host_bios_update_acceptance": null,
+      "sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/Add-on_card/IPMI_EXPANSION_CARD/Compatible_Model_List.pdf#page=1"
+      ],
+      "notes": "华硕兼容表脚注要求特殊 BIOS，提示其回刷正式 BIOS 受限。实时监控须连接 BMC 排针。"
+    },
+    "AFU": {
+      "model_specific_asus_support": null,
+      "hardware_acceptance": null,
+      "notes": "本型号原厂更新资料中未建立 AFU 更新路径。"
+    },
+    "FPT": {
+      "applicable": false,
+      "notes": "Intel 工具，非 A 版 TRX50 使用 AMD 平台。"
+    },
+    "external_programmer": {
+      "board_specific_service_path": null,
+      "physical_backup_verified": null,
+      "notes": "未采集板载闪存器件与完整备份；保留为待厂家服务确认的维修路径。"
+    }
+  },
+  "security_summary": [
+    "非 A 版 1405 CAP 的 4 KiB AMI 传输头后有 32 MiB AMD 映像。原厂 ZIP 摘要与官网一致。原厂 CAP 的两项 RSA-2048/PSS-SHA256 签名均通过内嵌公钥离线校验。第一项覆盖布局表指定的九段载荷和完整布局表，第二项覆盖第一份证书记录。板上信任根、版本回退策略及通道验收未知。",
+    "从 FET 的有效指针跟踪到 11 张 AMD 目录，含四张 $BL2。18 个 APCB 记录的声明长度和字节和通过复核；PSB 熔丝、密钥绑定、启动时选中的分支与 PSB 在板上的认证范围均待实板证据。",
+    "原厂 UEFI EZ Flash 和后置 USB BIOS FlashBack 见非 A 版手册。USB FlashBack 短名为 A5497.CAP，CAP 内两处板名记录与手册一致。CrashFree BIOS 3 依赖板上恢复程序运行。",
+    "华硕 IPMI 扩展卡兼容表在本型号的传感器监控列打勾，远程强制主 BIOS 更新列为横线。兼容表同时说明特殊 BIOS 及回退限制，板上安装情况待确认。"
+  ],
+  "evidence": [
+    {
+      "path": "bios_raw/asus-pro-ws-trx50-sage-wifi/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP",
+      "sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
+      "coordinates": [
+        "0x0 AMI capsule",
+        "0x20 certificate",
+        "0x1000 AMD payload",
+        "0x21000 FET",
+        "0x1C01F55 and 0x1E01F55 A5497.CAP"
+      ]
+    },
+    {
+      "path": "work/asus-pro-ws-trx50-sage-wifi/ifr/index.json",
+      "sha256": "4b71050733afb5606687335de06e0234f775ec255ef4f369f6707713492fce78",
+      "scope": "33 个 HII 载荷、22 个形式包及全部原始 SHA-256、偏移与导出文本。"
+    },
+    {
+      "path": "work/asus-pro-ws-trx50-sage-wifi/reports/S02_security.json",
+      "scope": "目录、出厂 APCB、固件卷及两项原厂签名验证。"
+    },
+    {
+      "path": "work/asus-pro-ws-trx50-sage-wifi/reports/S10_dxe_behavior.json",
+      "scope": "NVAR、IFR 默认类、Profile、CBS PEI/DXE 与三个入口的静态样本。"
+    },
+    {
+      "source": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_TRX50-SAGE_WIFI/E23017_Pro_WS_TRX50-SAGE_WIFI_EM_V2_WEB.pdf",
+      "sections": [
+        "规格表 xi",
+        "2.7",
+        "3.2",
+        "3.3"
+      ],
+      "scope": "USB FlashBack 短名与原厂更新路径。"
+    },
+    {
+      "source": "https://dlcdnets.asus.com/pub/ASUS/mb/Add-on_card/IPMI_EXPANSION_CARD/Compatible_Model_List.pdf",
+      "locator": "p. 1, AMD Platform, Pro WS TRX50-SAGE WIFI, footnotes 1–3",
+      "scope": "选配 IPMI 卡能力与特殊 BIOS 条件。"
+    },
+    {
+      "path": "work/asus-pro-ws-trx50-sage-wifi/reports/R01.json",
+      "sha256": "58eb3ef662dbb1117163658576777be8e088abbaff06f4554dda227f914ba382"
+    }
+  ],
+  "limitations": [
+    "本板档案仅绑定 Pro WS TRX50-SAGE WIFI 1405。独立型号 Pro WS TRX50-SAGE WIFI A 有自己的 CAP 和短名核验记录。",
+    "ASUS、CBS STP/SHP 与 AMD Overclocking 入口保留各自的存储、单位和编码。实际处理器分支、界面可达性、回调转换、跨入口同步和最终写入顺序均待实测。",
+    "隐藏 Numeric 与可编辑回调 String 分别记录。IFR 的 Step=0 保留原码；没有证据的 raw 到物理量换算、训练或 SMU 读回均保持未知。",
+    "硬件验证状态为 UNVERIFIED_ON_HW。出厂默认、用户 Profile 导入导出、冷启动持久性、安全启动及更新后 POST 均缺少这块板的实测。"
+  ],
+  "hardware": "UNVERIFIED_ON_HW",
+  "custom_image_release": "HOLD",
+  "branch_identity": {
+    "model": "Pro WS TRX50-SAGE WIFI",
+    "bios_version": "1405",
+    "cap_sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
+    "sibling": {
+      "board_slug": "asus-pro-ws-trx50-sage-wifi-a",
+      "model": "Pro WS TRX50-SAGE WIFI A",
+      "bios_version": "0705",
+      "cap_sha256": "43b27263ad8a07aeed6a8285f7ddf40e33e51ecef45c5676db1f14d60a94019b"
+    },
+    "scope": "官网分别提供型号和原包，两个 CAP 的完整 SHA-256 已分别复核。"
+  },
+  "mapping_scope": {
+    "unique_questions": 1413,
+    "specialist_role_assignments": 1454,
+    "by_role": {
+      "S04": 411,
+      "S05": 500,
+      "S06": 125,
+      "S07": 268,
+      "S08": 32,
+      "S09": 118
+    },
+    "by_topic": {
+      "cpu.bclk": 5,
+      "cpu.control_mode": 19,
+      "cpu.power_limits": 58,
+      "cpu.ratio": 34,
+      "cpu.turbo_pbo": 295,
+      "cpu.vf_curve_co": 387,
+      "cpu.voltage_mode_value": 47,
+      "function.ac_loss_f1": 4,
+      "function.boot": 3,
+      "function.core_idle": 13,
+      "function.fan": 46,
+      "function.pcie_link": 20,
+      "function.pcie_resources": 5,
+      "function.serial_bmc": 18,
+      "function.virtualization": 9,
+      "memory.dimm_voltage": 80,
+      "memory.frequency": 9,
+      "memory.gear_uclk_fclk": 8,
+      "memory.imc_soc_voltage": 25,
+      "memory.profile": 3,
+      "timing.secondary_tertiary": 178,
+      "timing.tcl": 10,
+      "timing.tras": 10,
+      "timing.trc": 10,
+      "timing.trcd_trp": 25,
+      "timing.trefi": 5,
+      "timing.trfc": 30,
+      "uncore.fabric": 32,
+      "vrm.llc": 6,
+      "vrm.switch_current_phase": 60
+    },
+    "by_binding": {
+      "same_declared_list": 1146,
+      "paired_x64_call": 267
+    },
+    "distinct_modules": 8,
+    "distinct_form_string_pairs": 9,
+    "by_kind": {
+      "OneOf": 555,
+      "Numeric": 618,
+      "String": 237,
+      "CheckBox": 3
+    },
+    "callback_flagged_questions": 310,
+    "conditional_questions": 1206,
+    "question_unit_documents": {
+      "%": 8,
+      "A": 12,
+      "CO count": 162,
+      "MHz": 267,
+      "MT/s": 4,
+      "P-state index": 2,
+      "W": 4,
+      "kHz": 5,
+      "mA": 12,
+      "mV": 23,
+      "mW": 6,
+      "memory clock cycles": 2,
+      "microseconds": 3,
+      "°C": 9
+    },
+    "hardware_readback": null,
+    "source_packages": "maps/verified.json#source_packages",
+    "coordinates": "同一模块偏移只收一次。同 CPU 家族的 AOD 独立与合并模块各有物理副本。1,413 按物理问题位置计数。"
+  },
+  "parameter_matrix": [
+    {
+      "category": "CPU 频率与功耗",
+      "topics": [
+        "cpu.ratio",
+        "cpu.bclk",
+        "cpu.turbo_pbo",
+        "cpu.power_limits",
+        "cpu.control_mode"
+      ],
+      "verified_count": 411,
+      "finding": "ASUS 全局 Ratio、16 个 CCD/CCX 倍频槽及 128 个每核 Boost 上限可定位。BCLK1/BCLK2 的文本回调到隐藏数值的倍率未知。CBS STP 将 PPT/TDP 标为 W，CBS SHP 标为 mW。ASUS PBO 帮助采用 W/A，AOD 两支为 mW/mA，SHP 电流再分 VDD0/1。",
+      "evidence": [
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/0c6a9cba06a6caa8e1c91218/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 3082,
+          "module_sha256": "0c6a9cba06a6caa8e1c91218f5e568d0b67ad43d4fa06732bb57d150deb3d14c",
+          "module_offset": 66448,
+          "form_id": 28678,
+          "question_id": 413,
+          "store_id": 20480,
+          "selector_raw": 454,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/00d1a0f4b131461c54c724a1/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 6362,
+          "module_sha256": "00d1a0f4b131461c54c724a13f5ffc53d30de2de6404b64c98c2abb46ee45361",
+          "module_offset": 94131,
+          "form_id": 28679,
+          "question_id": 624,
+          "store_id": 20480,
+          "selector_raw": 1049,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 1050,
+          "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+          "module_offset": 206362,
+          "form_id": 260,
+          "question_id": 100,
+          "store_id": 61443,
+          "selector_raw": 149,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 1769,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 310943,
+          "form_id": 11445,
+          "question_id": 11446,
+          "store_id": 40,
+          "selector_raw": 6271,
+          "kind": "String"
+        }
+      ]
+    },
+    {
+      "category": "CPU 电压与供电",
+      "topics": [
+        "cpu.voltage_mode_value",
+        "cpu.vf_curve_co",
+        "cpu.svid_loadline"
+      ],
+      "verified_count": 434,
+      "finding": "ASUS 两路 Core Voltage 为 Auto/Manual/Offset。AOD VDDCR_CPU0/1 数值为 0–2500 mV、步进 5 mV。AOD 两支全核 CO 幅度 0–50、Step=0，ASUS 全核、每核和 CCD 幅度 0–60。CO 整数到毫伏的换算未知。",
+      "evidence": [
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 690,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 304294,
+          "form_id": 10004,
+          "question_id": 40,
+          "store_id": 40,
+          "selector_raw": 227,
+          "kind": "OneOf"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 700,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 304352,
+          "form_id": 10004,
+          "question_id": 11343,
+          "store_id": 40,
+          "selector_raw": 3031,
+          "kind": "String"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 704,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 304374,
+          "form_id": 10004,
+          "question_id": 41,
+          "store_id": 40,
+          "selector_raw": 229,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 113,
+          "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+          "module_offset": 200834,
+          "form_id": 257,
+          "question_id": 17,
+          "store_id": 61443,
+          "selector_raw": 48,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 1217,
+          "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+          "module_offset": 207229,
+          "form_id": 282,
+          "question_id": 113,
+          "store_id": 61443,
+          "selector_raw": 174,
+          "kind": "Numeric"
+        }
+      ]
+    },
+    {
+      "category": "内存频率与分频",
+      "topics": [
+        "memory.frequency",
+        "memory.profile",
+        "memory.gear_uclk_fclk"
+      ],
+      "verified_count": 20,
+      "finding": "ASUS Ai Overclock Tuner 含 Auto/Manual/DOCP/EXPO，后两项受内存配置能力控制。ASUS 内存档位标签为 MHz，AOD Memory Target Speed 标为 MT/s。CBS STP 为 Numeric，SHP 为 OneOf。UCLK、FCLK 均按入口保留原始枚举。",
+      "evidence": [
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 543,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 302921,
+          "form_id": 10004,
+          "question_id": 11606,
+          "store_id": 40,
+          "selector_raw": 1456,
+          "kind": "OneOf"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 463,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 302497,
+          "form_id": 10004,
+          "question_id": 11334,
+          "store_id": 40,
+          "selector_raw": 99,
+          "kind": "OneOf"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 484,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 302607,
+          "form_id": 10004,
+          "question_id": 11335,
+          "store_id": 40,
+          "selector_raw": 102,
+          "kind": "OneOf"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/0c6a9cba06a6caa8e1c91218/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 1244,
+          "module_sha256": "0c6a9cba06a6caa8e1c91218f5e568d0b67ad43d4fa06732bb57d150deb3d14c",
+          "module_offset": 55260,
+          "form_id": 28712,
+          "question_id": 172,
+          "store_id": 20480,
+          "selector_raw": 205,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/00d1a0f4b131461c54c724a1/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 3465,
+          "module_sha256": "00d1a0f4b131461c54c724a13f5ffc53d30de2de6404b64c98c2abb46ee45361",
+          "module_offset": 77330,
+          "form_id": 28877,
+          "question_id": 284,
+          "store_id": 20480,
+          "selector_raw": 677,
+          "kind": "OneOf"
+        }
+      ]
+    },
+    {
+      "category": "内存及 IMC 电压",
+      "topics": [
+        "memory.dimm_voltage",
+        "memory.imc_soc_voltage"
+      ],
+      "verified_count": 105,
+      "finding": "ASUS 支持同步或逐 PMIC 的 VDD/VDDQ/VPP，八组表单槽与实际四条 DIMM 插槽的对应关系待测。AOD VDD 与 VDDQ 为 800–1430 mV、步进 10。VPP 数值上界 2130 mV，帮助另记 2135 mV。SoC 的 LN2 两组上界为 1300/2500 mV，步进 5。",
+      "evidence": [
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 1182,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 307254,
+          "form_id": 11380,
+          "question_id": 11381,
+          "store_id": 40,
+          "selector_raw": 271,
+          "kind": "OneOf"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/22a27b161fe2a26eecef0d0c/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 1459,
+          "module_sha256": "22a27b161fe2a26eecef0d0c390a5c511d6c86f9dc6571eaf6ebcf19bead33ef",
+          "module_offset": 150161,
+          "form_id": 300,
+          "question_id": 132,
+          "store_id": 61443,
+          "selector_raw": 543,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/39db33a8fb8f702848279dc8/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 2013,
+          "module_sha256": "39db33a8fb8f702848279dc8710502923afaaf45d439777cc6010af75783faf8",
+          "module_offset": 120553,
+          "form_id": 264,
+          "question_id": 181,
+          "store_id": 61446,
+          "selector_raw": 521,
+          "kind": "Numeric"
+        }
+      ]
+    },
+    {
+      "category": "内存时序",
+      "topics": [
+        "timing.tcl",
+        "timing.trcd_trp",
+        "timing.tras",
+        "timing.trc",
+        "timing.trfc",
+        "timing.trefi",
+        "timing.command_rate",
+        "timing.secondary_tertiary"
+      ],
+      "verified_count": 268,
+      "finding": "CBS 的 Tcl 范围 22–64、Step=0，帮助写步进 2。AOD 的 Tcl 范围 22–62、Step=2。AOD STP 的 Trcd 共用一项、Step=0，SHP 分成读/写、Step=2。SPD 与 Non-SPD 入口和每项 Ctrl 分别门控。自由 Refresh Interval 的单位以及 1T/2T 命令率映射未知。",
+      "evidence": [
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/0c6a9cba06a6caa8e1c91218/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 1283,
+          "module_sha256": "0c6a9cba06a6caa8e1c91218f5e568d0b67ad43d4fa06732bb57d150deb3d14c",
+          "module_offset": 55459,
+          "form_id": 28713,
+          "question_id": 28716,
+          "store_id": 20480,
+          "selector_raw": 208,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 289,
+          "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+          "module_offset": 201988,
+          "form_id": 278,
+          "question_id": 33,
+          "store_id": 61443,
+          "selector_raw": 60,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 309,
+          "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+          "module_offset": 202088,
+          "form_id": 278,
+          "question_id": 35,
+          "store_id": 61443,
+          "selector_raw": 63,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.1.1.en-US.uefi.ifr.txt",
+          "line": 309,
+          "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+          "module_offset": 242008,
+          "form_id": 278,
+          "question_id": 35,
+          "store_id": 61446,
+          "selector_raw": 671,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.1.1.en-US.uefi.ifr.txt",
+          "line": 320,
+          "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+          "module_offset": 242061,
+          "form_id": 278,
+          "question_id": 36,
+          "store_id": 61446,
+          "selector_raw": 673,
+          "kind": "Numeric"
+        }
+      ]
+    },
+    {
+      "category": "Fabric 与 SoC",
+      "topics": [
+        "uncore.fabric",
+        "uncore.ring_cache",
+        "uncore.mesh"
+      ],
+      "verified_count": 32,
+      "finding": "2000 MHz FCLK 在 ASUS 的编码为 2000、Auto=0。CBS STP 的编码为 48、Auto=255。AOD STP/SHP 编码为 2000、Auto=65535。VDDG 和 SoC 保留各自控件。实测时钟、电压及逐 CCD 动态字段待证。",
+      "evidence": [
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 594,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 303429,
+          "form_id": 10004,
+          "question_id": 11607,
+          "store_id": 40,
+          "selector_raw": 1460,
+          "kind": "OneOf"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/0c6a9cba06a6caa8e1c91218/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 3214,
+          "module_sha256": "0c6a9cba06a6caa8e1c91218f5e568d0b67ad43d4fa06732bb57d150deb3d14c",
+          "module_offset": 67319,
+          "form_id": 28678,
+          "question_id": 427,
+          "store_id": 20480,
+          "selector_raw": 482,
+          "kind": "OneOf"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/39db33a8fb8f702848279dc8/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 1010,
+          "module_sha256": "39db33a8fb8f702848279dc8710502923afaaf45d439777cc6010af75783faf8",
+          "module_offset": 114286,
+          "form_id": 274,
+          "question_id": 105,
+          "store_id": 61446,
+          "selector_raw": 144,
+          "kind": "OneOf"
+        }
+      ]
+    },
+    {
+      "category": "VRM 与防掉压",
+      "topics": [
+        "vrm.llc",
+        "vrm.switch_current_phase"
+      ],
+      "verified_count": 66,
+      "finding": "CPU Rail0/1 各有 Level 1–8 的 LLC。各自的 Segment2 控制另有 1–1023 A 门槛。固定开关频率 300–1000 kHz，步进 50。LLC 的毫欧值、实际相数、OCP/OTP 物理触发阈值均待证。",
+      "evidence": [
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 5038,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 332799,
+          "form_id": 11586,
+          "question_id": 636,
+          "store_id": 40,
+          "selector_raw": 116,
+          "kind": "Numeric"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 5059,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 332938,
+          "form_id": 11586,
+          "question_id": 639,
+          "store_id": 40,
+          "selector_raw": 122,
+          "kind": "Numeric"
+        }
+      ]
+    },
+    {
+      "category": "VCCIN / FIVR",
+      "topics": [
+        "cpu.vccin_fivr"
+      ],
+      "verified_count": 0,
+      "finding": "此 AMD TRX50 版本在已绑定英文表单内没有确证的 Intel VCCIN、VCCIN_AUX 或 FIVR 控件。VDDCR_CPU、SoC、VDDIO 以各自的 AMD 名称和证据记录。",
+      "evidence": []
+    },
+    {
+      "category": "平台功能",
+      "topics": [
+        "function.virtualization",
+        "function.pcie_resources",
+        "function.pcie_link",
+        "function.core_idle",
+        "function.fan",
+        "function.ac_loss_f1",
+        "function.serial_bmc",
+        "function.boot"
+      ],
+      "verified_count": 118,
+      "finding": "含 SVM/IOMMU、SMT、PCIe 拆分/速率、Above 4G、Resize BAR、SR-IOV、Q-Fan、来电恢复、F1、串口与可选 IPMI 卡、CSM 和 Secure Boot 选项。Above 4G 的外层 SuppressIf 恒真。PCIEX16(G4) 的 GEN5 选项同样被隐藏。",
+      "evidence": [
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/00d1a0f4b131461c54c724a1/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 471,
+          "module_sha256": "00d1a0f4b131461c54c724a13f5ffc53d30de2de6404b64c98c2abb46ee45361",
+          "module_offset": 59669,
+          "form_id": 28673,
+          "question_id": 55,
+          "store_id": 20480,
+          "selector_raw": 78,
+          "kind": "OneOf"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 8746,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 354191,
+          "form_id": 10775,
+          "question_id": 922,
+          "store_id": 61697,
+          "selector_raw": 250,
+          "kind": "OneOf"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 8760,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 354264,
+          "form_id": 10775,
+          "question_id": 923,
+          "store_id": 61697,
+          "selector_raw": 251,
+          "kind": "OneOf"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 10119,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 361350,
+          "form_id": 11299,
+          "question_id": 11318,
+          "store_id": 61697,
+          "selector_raw": 420,
+          "kind": "OneOf"
+        },
+        {
+          "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+          "line": 22620,
+          "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a",
+          "module_offset": 421920,
+          "form_id": 11309,
+          "question_id": 1089,
+          "store_id": 61697,
+          "selector_raw": 310,
+          "kind": "OneOf"
+        }
+      ]
+    }
+  ],
+  "security_checks": {
+    "capsule": {
+      "header_bytes": 4096,
+      "payload_bytes": 33554432,
+      "certificate_type": "EFI_CERT_TYPE_RSA2048_SHA256_GUID",
+      "oem_payload_signature_verified_with_embedded_key": true,
+      "oem_certificate_signature_verified_with_embedded_key": true,
+      "target_trust_root": null,
+      "board_antirollback_policy": null,
+      "modified_image_acceptance": null
+    },
+    "firmware_volumes": 12,
+    "amd_directory_count": 11,
+    "amd_directory_cookies": {
+      "$BL2": 4,
+      "$PL2": 4,
+      "$PSP": 2,
+      "2PSP": 1
+    },
+    "top_level_BHD_cookie_occurrences": 0,
+    "apcb_records": 18,
+    "apcb_distinct_digests": 6,
+    "apcb_declared_block_checksums_verified": true,
+    "hardware_psb_fuse_state": null
+  },
+  "factory_defaults": {
+    "ifr_default_classes": {
+      "0": "UEFI Standard",
+      "1": "UEFI Manufacturing"
+    },
+    "stddefaults_record_bytes": 20214,
+    "stddefaults_direct_cap_offset": 29233296,
+    "stddefaults_copies": 6,
+    "stddefaults_sha256": "1c2bce379152957fa1a40c76f95a2f89b0cc612fd350489aaedce6002d3e8e44",
+    "named_child_variables": 24,
+    "mfgdefaults_independent_payload": null,
+    "size_examples": {
+      "Setup": {
+        "nvar_payload_bytes": 439,
+        "ifr_sizes": [
+          439
+        ]
+      },
+      "PlatformLang": {
+        "nvar_payload_bytes": 6,
+        "ifr_sizes": [
+          2
+        ]
+      },
+      "VARSTORE_OCMR_SETTINGS_NAME": {
+        "nvar_payload_bytes": 13271,
+        "ifr_sizes": [
+          13271
+        ]
+      },
+      "AmdSetupSHP": {
+        "nvar_payload_bytes": 2438,
+        "ifr_sizes": [
+          2438
+        ]
+      },
+      "AmdSetupSTP": {
+        "nvar_payload_bytes": 1771,
+        "ifr_sizes": [
+          1771
+        ]
+      }
+    },
+    "platformlang_payload": "en-US plus NUL",
+    "source": "work/asus-pro-ws-trx50-sage-wifi/unpacked/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP.report.txt",
+    "line": 2843,
+    "manufacturing_note": "DefaultId 1 和 AMITSE 对 MfgDefaults 的请求有原始字节证据。独立 MfgDefaults NVAR 块未定位。"
+  },
+  "user_profile": {
+    "selector_store": "Setup",
+    "selector_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+    "form_id": 11284,
+    "slot_range": [
+      1,
+      8
+    ],
+    "factory_slot_contents": null,
+    "descriptor_table_count": 19,
+    "persistent_slot_layout": null,
+    "complete_export_format": null,
+    "checksum_algorithm": null,
+    "physical_save_load_roundtrip": null,
+    "sources": [
+      {
+        "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 22743,
+        "module_path": "work/asus-pro-ws-trx50-sage-wifi/unpacked/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP.dump/0 AMD image/27 4F1C52D3-D824-4D2A-A2F0-EC40C23C5916/4 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792/0 EE4E5898-3914-4259-9D6E-DC7BD79403CF/1 Volume image section/0 5C60F367-A505-419A-859E-2A4FF6CA6FE5/119 899407D7-99FE-43D8-9A21-79EC328CAC21/1 PE32 image section/body.bin",
+        "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a"
+      },
+      {
+        "source": "work/asus-pro-ws-trx50-sage-wifi/unpacked/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP.report.txt",
+        "line": 1722,
+        "module_path": "work/asus-pro-ws-trx50-sage-wifi/unpacked/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP.dump/0 AMD image/27 4F1C52D3-D824-4D2A-A2F0-EC40C23C5916/4 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792/0 EE4E5898-3914-4259-9D6E-DC7BD79403CF/1 Volume image section/0 5C60F367-A505-419A-859E-2A4FF6CA6FE5/197 845B5427-97D9-4959-8BB2-8B364FE0AD4F/1 PE32 image section/body.bin",
+        "module_sha256": "d3c71c2cd7045a29b0bf55aad1b203049b4b4925924a6946e9161d74a012fa16"
+      }
+    ]
+  },
+  "dual_entry": {
+    "examples": [
+      {
+        "prompt": "Power Down Enable",
+        "cbs_stp": {
+          "line": 624,
+          "store": "AmdSetupSTP",
+          "qid": 94,
+          "byte_offset": 118,
+          "callback": false
+        },
+        "cbs_shp": {
+          "line": 2498,
+          "store": "AmdSetupSHP",
+          "qid": 188,
+          "byte_offset": 551,
+          "callback": false
+        },
+        "ai_tweaker": {
+          "source": "ai_tweaker_dram",
+          "line": 6409,
+          "store": "VARSTORE_OCMR_SETTINGS_NAME",
+          "qid": 788,
+          "byte_offset": 1533,
+          "callback": false
+        }
+      },
+      {
+        "prompt": "Memory Context Restore",
+        "cbs_stp": {
+          "line": 1885,
+          "store": "AmdSetupSTP",
+          "qid": 233,
+          "byte_offset": 290,
+          "callback": false
+        },
+        "cbs_shp": {
+          "line": 2487,
+          "store": "AmdSetupSHP",
+          "qid": 187,
+          "byte_offset": 550,
+          "callback": false
+        },
+        "ai_tweaker": {
+          "source": "ai_tweaker_dram",
+          "line": 6414,
+          "store": "VARSTORE_OCMR_SETTINGS_NAME",
+          "qid": 11636,
+          "byte_offset": 1534,
+          "callback": true
+        }
+      }
+    ],
+    "stp_shp_selected_on_this_machine": null,
+    "winner_on_conflict": null,
+    "persistence_after_cold_boot": null,
+    "evidence": [
+      {
+        "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/ce88591c30fee7ca8e739378/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 425,
+        "module_path": "work/asus-pro-ws-trx50-sage-wifi/unpacked/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP.dump/0 AMD image/27 4F1C52D3-D824-4D2A-A2F0-EC40C23C5916/4 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792/0 EE4E5898-3914-4259-9D6E-DC7BD79403CF/1 Volume image section/0 5C60F367-A505-419A-859E-2A4FF6CA6FE5/119 899407D7-99FE-43D8-9A21-79EC328CAC21/1 PE32 image section/body.bin",
+        "module_sha256": "ce88591c30fee7ca8e7393786dd6afb6509b931825fb7b07adefbc65e83ab76a"
+      },
+      {
+        "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/0c6a9cba06a6caa8e1c91218/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 5,
+        "module_path": "work/asus-pro-ws-trx50-sage-wifi/unpacked/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP.dump/0 AMD image/27 4F1C52D3-D824-4D2A-A2F0-EC40C23C5916/4 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792/0 EE4E5898-3914-4259-9D6E-DC7BD79403CF/1 Volume image section/0 5C60F367-A505-419A-859E-2A4FF6CA6FE5/74 2E1B8E61-9D16-466B-A802-3B1E92EA95EC/1 PE32 image section/body.bin",
+        "module_sha256": "0c6a9cba06a6caa8e1c91218f5e568d0b67ad43d4fa06732bb57d150deb3d14c"
+      },
+      {
+        "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/00d1a0f4b131461c54c724a1/body.bin.0.0.en-US.uefi.ifr.txt",
+        "line": 5,
+        "module_path": "work/asus-pro-ws-trx50-sage-wifi/unpacked/Pro-WS-TRX50-SAGE-WIFI-ASUS-1405.CAP.dump/0 AMD image/27 4F1C52D3-D824-4D2A-A2F0-EC40C23C5916/4 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792/0 EE4E5898-3914-4259-9D6E-DC7BD79403CF/1 Volume image section/0 5C60F367-A505-419A-859E-2A4FF6CA6FE5/75 E369E9DE-DC16-4F58-AC7B-088EA6DD5566/1 PE32 image section/body.bin",
+        "module_sha256": "00d1a0f4b131461c54c724a13f5ffc53d30de2de6404b64c98c2abb46ee45361"
+      }
+    ],
+    "safe_boot": {
+      "flexkey_safe_boot_option_value": 3,
+      "factory_reset_default": 0,
+      "failed_post_threshold": null,
+      "recovery_write_set": null
+    }
+  },
+  "guided_label_review": {
+    "tool_rendering": "IFRExtractor-RS v1.6.1",
+    "distinct_labels_in_original_forms": 158,
+    "rendered_label_observations": 206,
+    "read_numbers_from_raw_le16": true,
+    "corrected_report_fields": 10,
+    "aod_dynamic_slots": [
+      {
+        "branch": "STP",
+        "topic": "Curve Optimizer / Per Core",
+        "form_id": 282,
+        "raw_label_numbers": [
+          8477,
+          8478
+        ],
+        "label_guid": "0F0B1735-87A0-4193-B266-538C38AF48CE",
+        "label_opcodes": [
+          "5f1535170b0fa0879341b266538c38af48ce001d21",
+          "5f1535170b0fa0879341b266538c38af48ce001e21"
+        ],
+        "local_guard_with_expression_hex": "0a82128662000200170212066f000200170216022902",
+        "sources": [
+          {
+            "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.0.0.en-US.uefi.ifr.txt",
+            "source_sha256": "a13fbf5834fbe919b9ddd0defefeb20cfe71795ecf3f28db69e74af0145c4523",
+            "module_offsets": [
+              207282,
+              207303
+            ],
+            "lines": [
+              1228,
+              1229
+            ]
+          },
+          {
+            "module_sha256": "22a27b161fe2a26eecef0d0c390a5c511d6c86f9dc6571eaf6ebcf19bead33ef",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/22a27b161fe2a26eecef0d0c/body.bin.0.0.en-US.uefi.ifr.txt",
+            "source_sha256": "83ad4b682b174ad8ad24c37ef6ba924fa3914e570e2add823c33693ae1b7c4b2",
+            "module_offsets": [
+              148738,
+              148759
+            ],
+            "lines": [
+              1228,
+              1229
+            ]
+          }
+        ],
+        "dynamic_question_ids": null,
+        "dynamic_varstore_offsets": null,
+        "dynamic_bounds_defaults": null
+      },
+      {
+        "branch": "STP",
+        "topic": "Curve Optimizer / Per CCD",
+        "form_id": 282,
+        "raw_label_numbers": [
+          8487,
+          8488
+        ],
+        "label_guid": "0F0B1735-87A0-4193-B266-538C38AF48CE",
+        "label_opcodes": [
+          "5f1535170b0fa0879341b266538c38af48ce002721",
+          "5f1535170b0fa0879341b266538c38af48ce002821"
+        ],
+        "local_guard_with_expression_hex": "0a82128662000200170212066f000300170216022902",
+        "sources": [
+          {
+            "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.0.0.en-US.uefi.ifr.txt",
+            "source_sha256": "a13fbf5834fbe919b9ddd0defefeb20cfe71795ecf3f28db69e74af0145c4523",
+            "module_offsets": [
+              207348,
+              207369
+            ],
+            "lines": [
+              1238,
+              1239
+            ]
+          },
+          {
+            "module_sha256": "22a27b161fe2a26eecef0d0c390a5c511d6c86f9dc6571eaf6ebcf19bead33ef",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/22a27b161fe2a26eecef0d0c/body.bin.0.0.en-US.uefi.ifr.txt",
+            "source_sha256": "83ad4b682b174ad8ad24c37ef6ba924fa3914e570e2add823c33693ae1b7c4b2",
+            "module_offsets": [
+              148804,
+              148825
+            ],
+            "lines": [
+              1238,
+              1239
+            ]
+          }
+        ],
+        "dynamic_question_ids": null,
+        "dynamic_varstore_offsets": null,
+        "dynamic_bounds_defaults": null
+      },
+      {
+        "branch": "STP",
+        "topic": "VDDG Voltage Control / Per-CCD",
+        "form_id": 261,
+        "raw_label_numbers": [
+          8481,
+          8482
+        ],
+        "label_guid": "0F0B1735-87A0-4193-B266-538C38AF48CE",
+        "label_opcodes": [
+          "5f1535170b0fa0879341b266538c38af48ce002121",
+          "5f1535170b0fa0879341b266538c38af48ce002221"
+        ],
+        "local_guard_with_expression_hex": "0a8212867200020017022902",
+        "sources": [
+          {
+            "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.0.0.en-US.uefi.ifr.txt",
+            "source_sha256": "a13fbf5834fbe919b9ddd0defefeb20cfe71795ecf3f28db69e74af0145c4523",
+            "module_offsets": [
+              207598,
+              207619
+            ],
+            "lines": [
+              1274,
+              1275
+            ]
+          },
+          {
+            "module_sha256": "22a27b161fe2a26eecef0d0c390a5c511d6c86f9dc6571eaf6ebcf19bead33ef",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/22a27b161fe2a26eecef0d0c/body.bin.0.0.en-US.uefi.ifr.txt",
+            "source_sha256": "83ad4b682b174ad8ad24c37ef6ba924fa3914e570e2add823c33693ae1b7c4b2",
+            "module_offsets": [
+              149054,
+              149075
+            ],
+            "lines": [
+              1274,
+              1275
+            ]
+          }
+        ],
+        "dynamic_question_ids": null,
+        "dynamic_varstore_offsets": null,
+        "dynamic_bounds_defaults": null
+      },
+      {
+        "branch": "SHP",
+        "topic": "Curve Optimizer / Per Core",
+        "form_id": 282,
+        "raw_label_numbers": [
+          8477,
+          8478
+        ],
+        "label_guid": "0F0B1735-87A0-4193-B266-538C38AF48CE",
+        "label_opcodes": [
+          "5f1535170b0fa0879341b266538c38af48ce001d21",
+          "5f1535170b0fa0879341b266538c38af48ce001e21"
+        ],
+        "local_guard_with_expression_hex": "0a8212866c000200170212067f000200170216022902",
+        "sources": [
+          {
+            "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.1.1.en-US.uefi.ifr.txt",
+            "source_sha256": "b223bb1902b085a61c0152de36ccf81101ca8664db02c47e40aa67489ca70887",
+            "module_offsets": [
+              248096,
+              248117
+            ],
+            "lines": [
+              1381,
+              1382
+            ]
+          },
+          {
+            "module_sha256": "39db33a8fb8f702848279dc8710502923afaaf45d439777cc6010af75783faf8",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/39db33a8fb8f702848279dc8/body.bin.0.0.en-US.uefi.ifr.txt",
+            "source_sha256": "776866f6e5362b4c193842580019b8e5e9471ad1beb266d006cf1ab70e374198",
+            "module_offsets": [
+              116432,
+              116453
+            ],
+            "lines": [
+              1381,
+              1382
+            ]
+          }
+        ],
+        "dynamic_question_ids": null,
+        "dynamic_varstore_offsets": null,
+        "dynamic_bounds_defaults": null
+      },
+      {
+        "branch": "SHP",
+        "topic": "Curve Optimizer / Per CCD",
+        "form_id": 282,
+        "raw_label_numbers": [
+          8487,
+          8488
+        ],
+        "label_guid": "0F0B1735-87A0-4193-B266-538C38AF48CE",
+        "label_opcodes": [
+          "5f1535170b0fa0879341b266538c38af48ce002721",
+          "5f1535170b0fa0879341b266538c38af48ce002821"
+        ],
+        "local_guard_with_expression_hex": "0a8212866c000200170212067f000300170216022902",
+        "sources": [
+          {
+            "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.1.1.en-US.uefi.ifr.txt",
+            "source_sha256": "b223bb1902b085a61c0152de36ccf81101ca8664db02c47e40aa67489ca70887",
+            "module_offsets": [
+              248162,
+              248183
+            ],
+            "lines": [
+              1391,
+              1392
+            ]
+          },
+          {
+            "module_sha256": "39db33a8fb8f702848279dc8710502923afaaf45d439777cc6010af75783faf8",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/39db33a8fb8f702848279dc8/body.bin.0.0.en-US.uefi.ifr.txt",
+            "source_sha256": "776866f6e5362b4c193842580019b8e5e9471ad1beb266d006cf1ab70e374198",
+            "module_offsets": [
+              116498,
+              116519
+            ],
+            "lines": [
+              1391,
+              1392
+            ]
+          }
+        ],
+        "dynamic_question_ids": null,
+        "dynamic_varstore_offsets": null,
+        "dynamic_bounds_defaults": null
+      },
+      {
+        "branch": "SHP",
+        "topic": "VDDG Voltage Control / Per-CCD",
+        "form_id": 261,
+        "raw_label_numbers": [
+          8481,
+          8482
+        ],
+        "label_guid": "0F0B1735-87A0-4193-B266-538C38AF48CE",
+        "label_opcodes": [
+          "5f1535170b0fa0879341b266538c38af48ce002121",
+          "5f1535170b0fa0879341b266538c38af48ce002221"
+        ],
+        "local_guard_with_expression_hex": "0a821286af00020017022902",
+        "sources": [
+          {
+            "module_sha256": "008fb11029fd1ada3cae4907464ba6f437b50d7a5407afa12d8ccc5c94266808",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/008fb11029fd1ada3cae4907/body.bin.1.1.en-US.uefi.ifr.txt",
+            "source_sha256": "b223bb1902b085a61c0152de36ccf81101ca8664db02c47e40aa67489ca70887",
+            "module_offsets": [
+              251946,
+              251967
+            ],
+            "lines": [
+              1965,
+              1966
+            ]
+          },
+          {
+            "module_sha256": "39db33a8fb8f702848279dc8710502923afaaf45d439777cc6010af75783faf8",
+            "source": "work/asus-pro-ws-trx50-sage-wifi/ifr/c290bbf72f264534-djpdot91/39db33a8fb8f702848279dc8/body.bin.0.0.en-US.uefi.ifr.txt",
+            "source_sha256": "776866f6e5362b4c193842580019b8e5e9471ad1beb266d006cf1ab70e374198",
+            "module_offsets": [
+              120282,
+              120303
+            ],
+            "lines": [
+              1965,
+              1966
+            ]
+          }
+        ],
+        "dynamic_question_ids": null,
+        "dynamic_varstore_offsets": null,
+        "dynamic_bounds_defaults": null
+      }
+    ],
+    "hardware_population": null,
+    "evidence": {
+      "path": "work/asus-pro-ws-trx50-sage-wifi/reports/R01.json",
+      "sha256": "58eb3ef662dbb1117163658576777be8e088abbaff06f4554dda227f914ba382"
+    }
+  },
+  "public_map": "maps/verified.json",
+  "capsule_verification": {
+    "cap_sha256": "c290bbf72f26453459159fb78f58c1c848c4cf3e54628ce757a3f05b9c56c932",
+    "payload_signature": {
+      "verified": true,
+      "message_kind": "selected_payload_segments_plus_layout",
+      "signed_object": "按原厂布局表顺序拼接九段指定载荷，再附上含终止记录的完整布局表。",
+      "selected_record_count": 9,
+      "message_sha256": "c64a48c071893adb02b6450f7f84a4e4beaa1b44d4ba532b3be0f3ee58da68b1"
+    },
+    "secondary_signature": {
+      "verified": true,
+      "message_kind": "first_certificate_record",
+      "signed_object": "第一份证书记录，共 552 字节。",
+      "message_sha256": "256be95122458a4ea6e4487f2005df7d31c0bb9112323bfbcd034b15f44dae5d"
+    },
+    "hardware": "UNVERIFIED_ON_HW",
+    "evidence": "docs/CAPSULE_SIGNATURES.json"
+  }
+}

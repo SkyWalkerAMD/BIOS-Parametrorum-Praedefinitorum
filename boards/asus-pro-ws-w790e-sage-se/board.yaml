@@ -1,0 +1,571 @@
+{
+  "board_slug": "asus-pro-ws-w790e-sage-se",
+  "model": "Pro WS W790E-SAGE SE",
+  "prefix": "ASUS-W790E-SAGE-SE",
+  "chipset": "Intel W790",
+  "socket": "LGA4677",
+  "support_url": "https://www.asus.com/supportonly/pro%20ws%20w790e-sage%20se/helpdesk_bios/",
+  "baseline": {
+    "version": "2003",
+    "date": "2026-08-10",
+    "is_beta": false,
+    "download_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-W790E-SAGE-SE-ASUS-2003.zip?model=Pro%20WS%20W790E-SAGE%20SE",
+    "zip_path": "bios_raw/asus-pro-ws-w790e-sage-se/Pro-WS-W790E-SAGE-SE-ASUS-2003.zip",
+    "cap_path": "bios_raw/asus-pro-ws-w790e-sage-se/Pro-WS-W790E-SAGE-SE-ASUS-2003.CAP",
+    "zip_sha256": "d093fb2a045633eb7285a45606ea1548d9250982e266f7480193296ed8231845",
+    "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+    "vendor_sha256": "d093fb2a045633eb7285a45606ea1548d9250982e266f7480193296ed8231845",
+    "vendor_sha256_object": "zip"
+  },
+  "flashback_name": "PWW790SG.CAP",
+  "automatic_flashback_rename_allowed": true,
+  "flashback_conflict": null,
+  "channels": [
+    {
+      "channel": "ASUS EzFlash Utility",
+      "status": "OEM_DOCUMENTED",
+      "scope": "UEFI Tool 菜单内的主机 BIOS 更新",
+      "official_sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790E-SAGE_SE/E22125_Pro_WS_W790E_SAGE_SE_UM_V2_WEB.pdf?model=Pro+WS+W790E-SAGE+SE#page=79"
+      ],
+      "accepted_by_tested_hardware": null,
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "channel": "USB BIOS FlashBack",
+      "status": "OEM_DOCUMENTED",
+      "scope": "后面板专用 USB 端口与按钮；本版短名 PWW790SG.CAP",
+      "official_sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790E-SAGE_SE/E22125_Pro_WS_W790E_SAGE_SE_UM_V2_WEB.pdf?model=Pro+WS+W790E-SAGE+SE#page=69",
+        "https://www.asus.com/supportonly/pro%20ws%20w790e-sage%20se/helpdesk_bios/",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790e-sage-se/techspec/"
+      ],
+      "accepted_by_tested_hardware": null,
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "channel": "BMC / IPMI web UI (host BIOS OOB update)",
+      "status": "OEM_DOCUMENTED",
+      "scope": "板载 AST2600 的主机 BIOS 带外更新；BMC 自身固件单独发布",
+      "official_sources": [
+        "https://press.asus.com/news/press-releases/3384/",
+        "https://www.asus.com/supportonly/pro%20ws%20w790e-sage%20se/helpdesk_bios/",
+        "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790e-sage-se/techspec/"
+      ],
+      "accepted_by_tested_hardware": null,
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "channel": "ASUS CrashFree BIOS 3",
+      "status": "OEM_DOCUMENTED_RECOVERY",
+      "scope": "主机 BIOS 损坏且恢复程序能够运行时的 USB 恢复",
+      "official_sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790E-SAGE_SE/E22125_Pro_WS_W790E_SAGE_SE_UM_V2_WEB.pdf?model=Pro+WS+W790E-SAGE+SE#page=80"
+      ],
+      "accepted_by_tested_hardware": null,
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "channel": "AMI AFU",
+      "status": "BOARD_SPECIFIC_SUPPORT_UNESTABLISHED",
+      "scope": "板级 AFU 更新流程待证",
+      "official_sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790E-SAGE_SE/E22125_Pro_WS_W790E_SAGE_SE_UM_V2_WEB.pdf?model=Pro+WS+W790E-SAGE+SE#page=79",
+        "https://www.asus.com/supportonly/pro%20ws%20w790e-sage%20se/helpdesk_bios/"
+      ],
+      "accepted_by_tested_hardware": null,
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "channel": "Intel FPT",
+      "status": "BOARD_SPECIFIC_SUPPORT_UNESTABLISHED",
+      "scope": "板级 FPT 流程与运行时 SPI 权限待证",
+      "official_sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790E-SAGE_SE/E22125_Pro_WS_W790E_SAGE_SE_UM_V2_WEB.pdf?model=Pro+WS+W790E-SAGE+SE#page=79",
+        "https://www.asus.com/supportonly/pro%20ws%20w790e-sage%20se/helpdesk_bios/"
+      ],
+      "accepted_by_tested_hardware": null,
+      "hardware_status": "UNVERIFIED_ON_HW"
+    },
+    {
+      "channel": "External SPI programmer",
+      "status": "BOARD_SPECIFIC_SUPPORT_UNESTABLISHED",
+      "scope": "板级编程器恢复流程与原件回读待证",
+      "official_sources": [
+        "https://dlcdnets.asus.com/pub/ASUS/mb/LGA4677/Pro_WS_W790E-SAGE_SE/E22125_Pro_WS_W790E_SAGE_SE_UM_V2_WEB.pdf?model=Pro+WS+W790E-SAGE+SE#page=69"
+      ],
+      "accepted_by_tested_hardware": null,
+      "hardware_status": "UNVERIFIED_ON_HW"
+    }
+  ],
+  "security_summary": [
+    "原厂 BIOS 2003 的两条内嵌 RSA-2048-PSS/SHA-256 签名均已离线验证。第一条覆盖布局表选择的 10 段载荷及含终止记录的布局表，第二条覆盖首证书记录。独立 OEM 信任锚、私钥归属及实板更新接受策略待验证。",
+    "64 MiB SPI 载荷的描述符列出 IFD、Intel ME、BIOS 和额外的 FLREG9。GbE 槽未分配。FLREG9 的实际组件归属与运行时 SPI 锁未知。",
+    "由末端指针定位的 FIT 有一个头和两个微码记录。该表没有启动 ACM、KM 或 BPM 条目，Boot Guard 熔丝、Verified Boot、Measured Boot 与 IBB 范围均为未知。",
+    "BIOS Guard 的支持与策略题项可从 PE 回查。该原包和已解码叶节点未检出经结构确认的 AMI PFAT 容器，受保护区域与实板执行策略未知。",
+    "华硕列出的 BIOS 2003 会将 ME 更新到 16.11.25.2028，回退旧 BIOS 后 ME 保持更新后的版本。"
+  ],
+  "evidence": [
+    {
+      "path": "bios_raw/asus-pro-ws-w790e-sage-se/Pro-WS-W790E-SAGE-SE-ASUS-2003.CAP",
+      "sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+      "coordinates": "原厂 CAP 自文件头起算。",
+      "offsets": [
+        "0x0",
+        "0x10",
+        "0x28",
+        "0x1000",
+        "0x1040",
+        "0x3850100",
+        "0x3ECDE15",
+        "0x4000FC0"
+      ]
+    },
+    {
+      "path": "bios_raw/asus-pro-ws-w790e-sage-se/GetPDBIOS-global.json",
+      "sha256": "71a59755a28bfc401634a80197f42627c96e180b3ad41a43d6dbab97af836793",
+      "pointer": "/Result/Obj/0/Files/0",
+      "url": "https://www.asus.com/supportonly/pro%20ws%20w790e-sage%20se/helpdesk_bios/"
+    },
+    {
+      "path": "work/asus-pro-ws-w790e-sage-se/unpacked/Pro-WS-W790E-SAGE-SE-ASUS-2003.CAP.report.txt",
+      "sha256": "0b2192cfa42314e55928b7a0945aa37a2b7a7f1a49efdbba27a55f8b2fba736e",
+      "stock_stddefaults_lines": [
+        323,
+        1740,
+        2725
+      ],
+      "physical_platformlang_lines": [
+        325,
+        1742,
+        2727
+      ]
+    },
+    {
+      "path": "work/asus-pro-ws-w790e-sage-se/ifr/index.json",
+      "sha256": "20e1405a30f768f804759b8515a084e950851f93dbe193ad681330e8c06e8efe",
+      "forms": 479,
+      "varstore_declarations": 114
+    },
+    {
+      "module_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+      "source": "work/asus-pro-ws-w790e-sage-se/ifr/a3af82847942227c-03nmx5j4/7bd6744310d554bbaea2f07e/body.bin.0.0.en-US.uefi.ifr.txt",
+      "source_sha256": "f25eaed336a6f1f885acc28d0f4618962ac9357f08e521ab7ed5e4e20bf94135",
+      "lines": [
+        472,
+        630,
+        652,
+        694,
+        8394,
+        8626,
+        8633
+      ],
+      "module_offsets": [
+        338673,
+        339427,
+        339526,
+        339748,
+        372059,
+        373298,
+        373320
+      ],
+      "finding": "调校模式及选项级门控、LLC 和两种 PL1 控件。"
+    },
+    {
+      "module_sha256": "711c85bfc49c6637a47c7dd6f14b76f100295d0ab02e7f49409800b645af5f36",
+      "source": "work/asus-pro-ws-w790e-sage-se/ifr/a3af82847942227c-03nmx5j4/711c85bfc49c6637a47c7dd6/body.bin.0.0.en-US.uefi.ifr.txt",
+      "source_sha256": "cc093519b195ba10fdb688050fba359a18647806a995502cee9d9cc110d8b31c",
+      "lines": [
+        30803,
+        31098,
+        31102,
+        31106,
+        31110,
+        31118,
+        32537,
+        34651
+      ],
+      "module_offsets": [
+        295822,
+        297675,
+        297711,
+        297747,
+        297783,
+        297831,
+        306771,
+        319078
+      ],
+      "finding": "Socket 配置菜单引用、IMC 与 PMIC、内存频率、VMX 和 PL1。"
+    },
+    {
+      "module_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+      "source": "work/asus-pro-ws-w790e-sage-se/ifr/a3af82847942227c-03nmx5j4/7bd6744310d554bbaea2f07e/body.bin.0.0.en-US.uefi.ifr.txt",
+      "source_sha256": "f25eaed336a6f1f885acc28d0f4618962ac9357f08e521ab7ed5e4e20bf94135",
+      "lines": [
+        1883,
+        9808,
+        9812,
+        9915,
+        9919
+      ],
+      "module_offsets": [
+        343509,
+        379702,
+        379724,
+        380368,
+        380390
+      ],
+      "finding": "DRAM 时序菜单引用，tRCD 与 tRC 的标题、帮助及两组 String/Numeric 原字节。"
+    },
+    {
+      "module_sha256": "8b4930cc04859da539713d1cfd65368f60d6a18ccec09150152b6d1aa6cc9182",
+      "source": "work/asus-pro-ws-w790e-sage-se/ifr/a3af82847942227c-03nmx5j4/8b4930cc04859da539713d1c/body.bin.0.0.en-US.uefi.ifr.txt",
+      "source_sha256": "ae05017005655cd8b554ed4e240d175ca49a40f5dc2be00a7292aed64104c73f",
+      "lines": [
+        52,
+        65,
+        171,
+        21886,
+        21890,
+        21894,
+        21900,
+        22035,
+        22042
+      ],
+      "module_offsets": [
+        133348,
+        133427,
+        134077,
+        280332,
+        280363,
+        280394,
+        280435,
+        281388,
+        281434
+      ],
+      "finding": "BIOS Guard 声明、上层 OC 菜单引用、Mesh/Ring 倍频与不同 SVID 前提的 VCCIN。"
+    },
+    {
+      "module_sha256": "a38a0aa1e7d48a77e8e94f687cf492c1c75ba7272609d0531027a7d2f748d025",
+      "source": "work/asus-pro-ws-w790e-sage-se/ifr/a3af82847942227c-03nmx5j4/a38a0aa1e7d48a77e8e94f68/body.bin.0.0.en-US.uefi.ifr.txt",
+      "source_sha256": "d82d50836988de76a530b37c742f8c6c10cea7e9f46718b4e1c163b2d9a4567f",
+      "lines": [
+        8,
+        20,
+        24,
+        119,
+        121,
+        327,
+        369,
+        697,
+        713,
+        747
+      ],
+      "module_offsets": [
+        93560,
+        93693,
+        93705,
+        94190,
+        94194,
+        95236,
+        95514,
+        97216,
+        97283,
+        97481
+      ],
+      "finding": "ServerSetup、BMC 接口隐藏条件、两个 IPv4 来源及受抑制的 VLAN 控件。"
+    },
+    {
+      "module_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+      "source": "work/asus-pro-ws-w790e-sage-se/ifr/a3af82847942227c-03nmx5j4/7bd6744310d554bbaea2f07e/body.bin.0.0.en-US.uefi.ifr.txt",
+      "source_sha256": "f25eaed336a6f1f885acc28d0f4618962ac9357f08e521ab7ed5e4e20bf94135",
+      "lines": [
+        8,
+        206,
+        207,
+        208,
+        211,
+        212
+      ],
+      "module_offsets": [
+        334257,
+        337380,
+        337382,
+        337388,
+        337424,
+        337431
+      ],
+      "finding": "PlatformLang 的缓冲声明、界面语言选择器与两个默认类别。"
+    },
+    {
+      "url": "https://press.asus.com/news/press-releases/3384/",
+      "section": "Server-grade remote management",
+      "finding": "华硕分型号说明 W790E-SAGE SE 板载 AST2600 与 IPMI 网页主机 BIOS 更新。"
+    }
+  ],
+  "limitations": [
+    "静态控件、条件、默认类与原厂预设字节已回放。CPU 型号、可见界面、内存训练结果、测得频率/电压、冷启动持久性和更新通道验收均为 UNVERIFIED_ON_HW。",
+    "只有同一已声明 HII package list 内唯一的英文字符串包进入映射。上级菜单、选项和问题的条件分别生效；运行时追加入口、跨模块回调和最终覆盖顺序仍未知。",
+    "Ai Tweaker 同名 String 与 Numeric 各有问题号和选择器；String 的数值位宽和到隐藏 Numeric 的换算未证。PlatformLang 的选择器为 2 字节，原厂默认载荷含终止符共 6 字节。",
+    "本版没有可核实的 Gear 或 UCLK:MCLK/FCLK 分频控制。EXPO、VDD2、VCCSA、TX VDDQ 与现有选项的对应关系未知。2003 的 BMC 配置回读与风扇控制优先级待验证。"
+  ],
+  "hardware": "UNVERIFIED_ON_HW",
+  "custom_image_release": "HOLD",
+  "platform_features": {
+    "processor_family": "Intel Xeon W",
+    "management_controller": "ASPEED AST2600",
+    "management_interface": "板载控制器及专用千兆管理网口；华硕记录了网页端主机 BIOS OOB 更新。",
+    "board_spec": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w790e-sage-se/techspec/"
+  },
+  "security_gates": {
+    "capsule": {
+      "format": "AMI Aptio signed capsule",
+      "header_bytes": 4096,
+      "payload_bytes": 67108864,
+      "certificate_type_guid": "A7717414-C616-4977-9420-844712A735BF",
+      "outer_certificate_type": "EFI_CERT_TYPE_RSA2048_SHA256_GUID",
+      "oem_signature_cryptographically_verified": true,
+      "trusted_publisher_root": null,
+      "verified_scope": "固定 2003 CAP 内两条签名与 capsule_verification 列出的消息；签发者独立身份及硬件接受策略待证。"
+    },
+    "spi": {
+      "payload_sha256": "934724f1398003b5b142e28bc4ac4d2e994713d93081d1f996c61f152a9e198e",
+      "allocated_descriptor_slots": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "gbe_descriptor_slot_allocated": false,
+      "slot9_component_identity": null,
+      "runtime_spi_locks": null,
+      "firmware_volumes": 16,
+      "top_level_volumes": 14,
+      "decoded_nested_volumes": 2
+    },
+    "intel_boot_guard": {
+      "fit_pointer_cap_offset": "0x4000FC0",
+      "fit_cap_offset": "0x3850100",
+      "fit_types": [
+        0,
+        1,
+        1
+      ],
+      "startup_acm_in_this_fit": false,
+      "km_in_this_fit": false,
+      "bpm_in_this_fit": false,
+      "verified_boot": null,
+      "measured_boot": null,
+      "ibb_coverage": null,
+      "fuse_policy": null
+    },
+    "intel_bios_guard": {
+      "pfat_container_observed_in_scanned_data": false,
+      "platform_support_at_boot": null,
+      "protected_ranges": null,
+      "enforced": null,
+      "ifr_support_and_policy_lines": [
+        52,
+        171
+      ],
+      "ifr_module_sha256": "8b4930cc04859da539713d1cfd65368f60d6a18ccec09150152b6d1aa6cc9182"
+    },
+    "amd_psb_apcb": {
+      "platform_applicability": "NOT_APPLICABLE_INTEL_W790"
+    },
+    "oem_2003_update": {
+      "intel_me": "16.11.25.2028",
+      "me_remains_updated_after_host_bios_downgrade": "华硕原厂说明",
+      "hardware_acceptance": null
+    }
+  },
+  "default_sources": {
+    "ifr_default_ids": [
+      0,
+      1
+    ],
+    "form_package_count": 17,
+    "stddefaults": {
+      "copies": 3,
+      "record_bytes": 46901,
+      "header_bytes": 23,
+      "payload_bytes": 46878,
+      "record_sha256": "c88fa7d3486fd6ef04d5eccf3962051158f98730b5193d505c4e905f4b05f24f",
+      "report_lines": [
+        323,
+        1740,
+        2725
+      ],
+      "direct_cap_offsets": [
+        50401424,
+        66000388
+      ],
+      "other_copy": "两层 LZMA 内的 RAW；解包报告行 387、1738、1740。"
+    },
+    "mfgdefaults": {
+      "named_nvar_records_in_this_extraction": 0,
+      "physical_record_location": null,
+      "selection_at_boot": null
+    },
+    "PlatformLang": {
+      "guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+      "ifr_store_id": 61449,
+      "ifr_declared_bytes": 2,
+      "selector_width_bits": 16,
+      "standard_selector_default": 0,
+      "manufacturing_selector_default": 0,
+      "stock_nvar_total_bytes": 30,
+      "stock_nvar_header_bytes": 24,
+      "stock_value_bytes": 6,
+      "stock_value_hex": "656e2d555300",
+      "record_offset_from_outer_nvar_start": 644,
+      "value_offset_from_outer_nvar_start": 668,
+      "stock_value_sha256": "8f180e8eb56eb34fc37481110a73f7205f34abe32ea1249ead41d5dd22fa6195",
+      "uefiextract_report_lines": [
+        325,
+        1742,
+        2727
+      ],
+      "setup_ifr_lines": [
+        8,
+        208,
+        211,
+        212
+      ],
+      "index_to_locale_conversion": null
+    },
+    "Setup": {
+      "ifr_declared_bytes": 604,
+      "stock_value_bytes": 604
+    },
+    "SocketPowerManagementConfig": {
+      "ifr_declared_bytes": 356,
+      "stock_value_bytes": 356
+    },
+    "oc_profile": {
+      "slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "name_template": "ProfileName%d",
+      "name_metadata_guid": "4B5B31AE-024A-412B-B2F4-5C70632605C7",
+      "observed_name_metadata_write_bytes": 28,
+      "full_slot_payload_layout": null,
+      "checksum": null,
+      "cross_version_acceptance": null
+    },
+    "startup_event_priority": null
+  },
+  "hardware_acceptance": {
+    "status": "UNVERIFIED_ON_HW",
+    "menu_visibility": null,
+    "callback_writeback": null,
+    "bmc_network_readback": null,
+    "cold_boot_persistence": null,
+    "flashback_acceptance": null,
+    "bmc_oob_host_update_acceptance": null,
+    "safe_boot_and_retry": null,
+    "fan_authority": null,
+    "memory_training": null
+  },
+  "review_scope": {
+    "selected_role_entries": 521,
+    "unique_question_opcodes": 515,
+    "mapped_topics": 34,
+    "reviewed_modules": 4,
+    "unmapped_topics": {
+      "memory.gear_uclk_fclk": "英文控件中没有已证实的 Gear 或 UCLK:MCLK/FCLK 分频；DRAM CLK Period 与 RCD PLL 选择各有不同作用。"
+    },
+    "negative_rail_mappings": {
+      "VCCSA": null,
+      "VDD2": null,
+      "TX VDDQ": null,
+      "AMD SoC": null
+    },
+    "native_instruction_sites_reread": 180
+  },
+  "mapped_module_cap_provenance": [
+    {
+      "ffs_guid": "6B6FD380-2C55-42C6-98BF-CBBC5A9AA666",
+      "guid_defined_section_cap_offset": 51908752,
+      "compression_payload_cap_offset": 51908776,
+      "compression_payload_size": 3539381,
+      "decoded_sha256": "297b5675ef4d5d2ac38d634a364239c6b9f96a10ee46f85bd2b3f4d325be5dea",
+      "module_offset_in_decoded_stream": 1902396,
+      "module_size": 841568,
+      "module_sha256": "711c85bfc49c6637a47c7dd6f14b76f100295d0ab02e7f49409800b645af5f36"
+    },
+    {
+      "ffs_guid": "899407D7-99FE-43D8-9A21-79EC328CAC21",
+      "guid_defined_section_cap_offset": 51908752,
+      "compression_payload_cap_offset": 51908776,
+      "compression_payload_size": 3539381,
+      "decoded_sha256": "297b5675ef4d5d2ac38d634a364239c6b9f96a10ee46f85bd2b3f4d325be5dea",
+      "module_offset_in_decoded_stream": 4024028,
+      "module_size": 1727776,
+      "module_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1"
+    },
+    {
+      "ffs_guid": "ABBCE13D-E25A-4D9F-A1F9-2F7710786892",
+      "guid_defined_section_cap_offset": 51908752,
+      "compression_payload_cap_offset": 51908776,
+      "compression_payload_size": 3539381,
+      "decoded_sha256": "297b5675ef4d5d2ac38d634a364239c6b9f96a10ee46f85bd2b3f4d325be5dea",
+      "module_offset_in_decoded_stream": 1234604,
+      "module_size": 621536,
+      "module_sha256": "8b4930cc04859da539713d1cfd65368f60d6a18ccec09150152b6d1aa6cc9182"
+    },
+    {
+      "ffs_guid": "1B08A1DB-F91A-4FA1-A911-255C417F1CF7",
+      "guid_defined_section_cap_offset": 51908752,
+      "compression_payload_cap_offset": 51908776,
+      "compression_payload_size": 3539381,
+      "decoded_sha256": "297b5675ef4d5d2ac38d634a364239c6b9f96a10ee46f85bd2b3f4d325be5dea",
+      "module_offset_in_decoded_stream": 5787968,
+      "module_size": 121888,
+      "module_sha256": "a38a0aa1e7d48a77e8e94f687cf492c1c75ba7272609d0531027a7d2f748d025"
+    }
+  ],
+  "capsule_verification": {
+    "version": "2003",
+    "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+    "algorithm": "RSASSA-PSS, RSA-2048, SHA-256, MGF1-SHA-256, 8-byte salt",
+    "payload_signature": {
+      "verified": true,
+      "status": "VERIFIED_OFFLINE",
+      "message_kind": "selected_payload_and_terminated_layout",
+      "signed_object": "布局表记录按原顺序选中的载荷分段，随后拼接包含全零终止记录的布局表。",
+      "selected_record_count": 10,
+      "selected_payload_bytes": 12709839,
+      "payload_bytes_outside_this_message": 54399025,
+      "layout_cap_range_including_terminator": [
+        1112,
+        1664
+      ],
+      "message_bytes": 12710391,
+      "message_sha256": "964474f4e1f4e25788c4ac437c6fca989023b464eaf54cb9fc7afaa3caa219e0"
+    },
+    "secondary_signature": {
+      "verified": true,
+      "status": "VERIFIED_OFFLINE",
+      "message_kind": "first_certificate_record",
+      "signed_object": "首个 WIN_CERTIFICATE 记录。",
+      "message_cap_range": [
+        32,
+        584
+      ],
+      "message_bytes": 552,
+      "message_sha256": "753993ac650668e3d928a360e735f83b68f548de70899f584a31e0bd12e900cb"
+    },
+    "independent_oem_trust_anchor": null,
+    "private_key_custody": null,
+    "hardware": "UNVERIFIED_ON_HW",
+    "evidence": "docs/CAPSULE_SIGNATURES.json"
+  }
+}

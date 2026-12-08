@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "board_slug": "asus-pro-ws-w890e-sage-se",
+  "bios_version": "0603",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "profile": "OEM-Review",
+  "mode": "review-only",
+  "settings": []
+}

@@ -1,0 +1,2743 @@
+{
+  "board_slug": "asus-rog-maximus-z790-hero",
+  "model": "ROG MAXIMUS Z790 HERO",
+  "prefix": "ASUS-Z790-HERO",
+  "chipset": "Intel Z790",
+  "socket": "LGA1700",
+  "support_url": "https://rog.asus.com/motherboards/rog-maximus/rog-maximus-z790-hero-model/helpdesk_bios/",
+  "baseline": {
+    "version": "3301",
+    "date": "2026-11-06",
+    "is_beta": false,
+    "download_url": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/ROG-MAXIMUS-Z790-HERO-ASUS-3301.zip?model=ROG%20MAXIMUS%20Z790%20HERO",
+    "zip_path": "bios_raw/asus-rog-maximus-z790-hero/ROG-MAXIMUS-Z790-HERO-ASUS-3301.zip",
+    "cap_path": "bios_raw/asus-rog-maximus-z790-hero/ROG-MAXIMUS-Z790-HERO-ASUS-3301.CAP",
+    "zip_sha256": "f02719e079535224e9c2589a76ee827a26efe49e83a1990c61307e1ae667ff3f",
+    "cap_sha256": "c93788ae4d460be219ba8d2c3fd13b39ac997252c3d2fb7ffbc3b96b656f6f96",
+    "vendor_sha256": "f02719e079535224e9c2589a76ee827a26efe49e83a1990c61307e1ae667ff3f",
+    "vendor_sha256_object": "zip"
+  },
+  "flashback_name": "MZ790H.CAP",
+  "automatic_flashback_rename_allowed": true,
+  "flashback_conflict": null,
+  "channels": [
+    {
+      "name": "ASUS EZ Flash 3",
+      "documented": true,
+      "role": "UEFI Advanced Mode 的 Tool 菜单可对本板原厂 CAP 执行常规更新。手册列出单分区 FAT16/FAT32 介质。",
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21512_ROG_MAXIMUS_Z790_HERO_UM_V3_WEB.pdf#page=79",
+      "manual_section": "3.3, printed page 3-3",
+      "stock_image_hardware_acceptance": null,
+      "modified_image_acceptance": null,
+      "hardware": "UNVERIFIED_ON_HW"
+    },
+    {
+      "name": "USB BIOS FlashBack",
+      "documented": true,
+      "role": "后置专用 USB 端口与 FlashBack 按钮，手册、本版官网说明及 CAP 中的名称一致。",
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21512_ROG_MAXIMUS_Z790_HERO_UM_V3_WEB.pdf#page=70",
+      "manual_section": "2.2, printed page 2-28",
+      "stock_image_hardware_acceptance": null,
+      "modified_image_acceptance": null,
+      "hardware": "UNVERIFIED_ON_HW"
+    },
+    {
+      "name": "ASUS CrashFree BIOS 3",
+      "documented": true,
+      "role": "手册记录在固件恢复时通过 USB 寻找 ASUS.CAP 或 MZ790H.CAP，继而转入 EZ Flash 3。这里的 ASUS.CAP 属于 CrashFree 恢复语境。",
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21512_ROG_MAXIMUS_Z790_HERO_UM_V3_WEB.pdf#page=80",
+      "manual_section": "3.4, printed page 3-4",
+      "stock_image_hardware_acceptance": null,
+      "modified_image_acceptance": null,
+      "hardware": "UNVERIFIED_ON_HW"
+    },
+    {
+      "name": "BMC/IPMI BIOS update",
+      "documented": null,
+      "role": "本型号手册与 3301 版本说明未提供 BMC/IPMI 主机 BIOS 更新入口。实体接口及通道验收留空。",
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21512_ROG_MAXIMUS_Z790_HERO_UM_V3_WEB.pdf",
+      "manual_section": null,
+      "stock_image_hardware_acceptance": null,
+      "modified_image_acceptance": null,
+      "hardware": "UNVERIFIED_ON_HW"
+    },
+    {
+      "name": "AMI AFU",
+      "documented": null,
+      "role": "本型号官方资料未确认 AFU 主机 BIOS 为受支持的用户更新通道。",
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21512_ROG_MAXIMUS_Z790_HERO_UM_V3_WEB.pdf",
+      "manual_section": null,
+      "stock_image_hardware_acceptance": null,
+      "modified_image_acceptance": null,
+      "hardware": "UNVERIFIED_ON_HW"
+    },
+    {
+      "name": "Intel FPT",
+      "documented": null,
+      "role": "本型号官方资料未确认 Intel FPT 为受支持的用户更新通道，描述符与硬件写权限有待分别核验。",
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21512_ROG_MAXIMUS_Z790_HERO_UM_V3_WEB.pdf",
+      "manual_section": null,
+      "stock_image_hardware_acceptance": null,
+      "modified_image_acceptance": null,
+      "hardware": "UNVERIFIED_ON_HW"
+    },
+    {
+      "name": "External SPI programmer",
+      "documented": null,
+      "role": "本型号手册未提供外置 SPI 编程器的用户更新流程。样板、电气参数及恢复验收留空。",
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21512_ROG_MAXIMUS_Z790_HERO_UM_V3_WEB.pdf",
+      "manual_section": null,
+      "stock_image_hardware_acceptance": null,
+      "modified_image_acceptance": null,
+      "hardware": "UNVERIFIED_ON_HW"
+    }
+  ],
+  "security_summary": [
+    "3301 的 4 KiB AMI Aptio 胶囊头声明 RSA-2048/SHA-256。外层类型来自 CAP 0x28 的证书 GUID，载荷内的 SignedData OID 属于其他对象。官方摘要覆盖 ZIP，CAP 有独立 SHA-256。 用原厂 CAP 内的两把公钥离线复核，两条 RSASSA-PSS 签名均成立。第一条消息包括 9 个载荷片段和布局表，第二条消息是第一条完整证书记录。",
+    "顶端指针指向 CAP 0x1091100 的 FIT，共 8 项，包含 6 个微码条目与 TXT Policy。该表未列启动 ACM、KM 或 BPM。IBB 覆盖、Boot Guard 熔丝及实机执行状态留空。",
+    "CAP 与 48 个解压数据块中未检出 AMI PFAT 标记。已定位 BIOS Guard 诊断文字，运行策略和保护范围留空。",
+    "ASUS 3301 版本说明标明同步更新 Intel ME 至 16.1.40.2765，回退 BIOS 后 ME 仍保留。"
+  ],
+  "evidence": [
+    {
+      "path": "bios_raw/asus-rog-maximus-z790-hero/GetPDBIOS.json",
+      "pointer": "/Result/Obj/0/Files/0",
+      "claim": "版本 3301、官网 ZIP SHA-256、USB FlashBack 名称与 ME 回退说明"
+    },
+    {
+      "path": "bios_raw/asus-rog-maximus-z790-hero/ROG-MAXIMUS-Z790-HERO-ASUS-3301.CAP",
+      "cap_offsets_hex": [
+        "0x0",
+        "0x20",
+        "0x28",
+        "0x38",
+        "0x1010",
+        "0x1040",
+        "0x1091100",
+        "0x2000FC0",
+        "0x1F8BB35"
+      ],
+      "claim": "厂商胶囊、IFD、FIT 与 OEM 短名"
+    },
+    {
+      "path": "work/asus-rog-maximus-z790-hero/ifr/c93788ae4d460be2-e0wlwv2b/1afc65a1d5209b6e6baca466/body.bin.0.0.en-US.uefi.ifr.txt",
+      "sha256": "1b9e43658b2834e03dc9d76e5fae882be6e920c19706c1bffc8d0b6fe561d931",
+      "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+      "sample_lines": [
+        7,
+        8,
+        23,
+        26,
+        73,
+        505,
+        747,
+        2303,
+        4376,
+        6746,
+        15186,
+        38049,
+        38063,
+        41403,
+        53897
+      ],
+      "claim": "Setup、主要字段、入口及有条件选项的物理行号"
+    },
+    {
+      "path": "work/asus-rog-maximus-z790-hero/unpacked/ROG-MAXIMUS-Z790-HERO-ASUS-3301.CAP.report.txt",
+      "lines": [
+        319,
+        321,
+        393,
+        2190,
+        2193,
+        2915
+      ],
+      "claim": "标准模板及两层压缩副本"
+    },
+    {
+      "official_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z790_HERO/E21512_ROG_MAXIMUS_Z790_HERO_UM_V3_WEB.pdf",
+      "model": "ROG MAXIMUS Z790 HERO",
+      "manual": "E21512 v3",
+      "printed_sections": [
+        "2.2 / 2-28",
+        "3.3 / 3-3",
+        "3.4 / 3-4"
+      ],
+      "claim": "FlashBack、EZ Flash 3 和 CrashFree BIOS 3 的型号专属手册"
+    }
+  ],
+  "limitations": [
+    "主 Setup 的英文包与表单已在相同 HII 包列表中核对。ASUS 调校与 Intel 参考菜单存在独立字段、隐藏入口和回调。显示、保存优先级、实际频率、电压和训练结果均待实板。",
+    "三个 StdDefaults 模板内容相同，PlatformLang 的模板体为 6 字节、IFR 声明为 2 字节。默认类、模板中的值与实机 NVRAM 分别记录。",
+    "本版未定位独立 MfgDefaults 记录、用户配置槽的物理位置及槽级校验。Safe Boot/Flexkey 选项与 POST 诊断均有静态证据，自动恢复的触发、次数与结果待核。",
+    "定制镜像发布状态为 HOLD。独立 OEM 信任锚、私钥归属及设备信任配置待证。板上写锁、原厂与定制镜像的各通道接受性、冷启动均为 UNVERIFIED_ON_HW。"
+  ],
+  "hardware": "UNVERIFIED_ON_HW",
+  "custom_image_release": "HOLD",
+  "review_counts": {
+    "form_packages_detected": 7,
+    "formsets_detected": 7,
+    "forms_detected": 318,
+    "varstores_declared": 79,
+    "default_stores_declared": 14,
+    "setup_ifr_opcodes_replayed": 51928,
+    "published_unique_questions": 1091,
+    "published_topics": {
+      "cpu.bclk": 7,
+      "cpu.control_mode": 8,
+      "cpu.power_limits": 31,
+      "cpu.ratio": 147,
+      "cpu.svid_loadline": 10,
+      "cpu.turbo_pbo": 10,
+      "cpu.vccin_fivr": 19,
+      "cpu.vf_curve_co": 64,
+      "cpu.voltage_mode_value": 176,
+      "function.ac_loss_f1": 6,
+      "function.boot": 3,
+      "function.core_idle": 22,
+      "function.fan": 163,
+      "function.pcie_link": 70,
+      "function.pcie_resources": 4,
+      "function.serial_bmc": 10,
+      "function.virtualization": 3,
+      "memory.dimm_voltage": 39,
+      "memory.frequency": 18,
+      "memory.gear_uclk_fclk": 11,
+      "memory.imc_soc_voltage": 17,
+      "memory.profile": 5,
+      "timing.command_rate": 3,
+      "timing.secondary_tertiary": 95,
+      "timing.tcl": 3,
+      "timing.tras": 3,
+      "timing.trcd_trp": 9,
+      "timing.trefi": 3,
+      "timing.trfc": 12,
+      "uncore.ring_cache": 73,
+      "vrm.llc": 2,
+      "vrm.switch_current_phase": 51
+    },
+    "scope": "对当前原厂 CAP 及其解压后的 EFI、IFR、同包英文字符串和静态控制流生效。"
+  },
+  "catalog_without_mapping": {
+    "timing.trc": {
+      "status": "UNRESOLVED",
+      "mapping": null,
+      "reason": "在已配对的主 Setup 英文问题中未定位独立 tRC 或 Row Cycle Time。tRFC、tRCD、tRP 各有单独语义。"
+    },
+    "uncore.mesh": {
+      "status": "NOT_APPLICABLE",
+      "mapping": null,
+      "reason": "该板和本次消费级 Intel 平台分析范围为 Ring/Cache。"
+    },
+    "uncore.fabric": {
+      "status": "NOT_APPLICABLE",
+      "mapping": null,
+      "reason": "Intel early power-on FCLK 属于不同的控制域。AMD Fabric、UCLK/MCLK 不适用于该平台。"
+    }
+  },
+  "unverified_fields": {
+    "hardware_status": "UNVERIFIED_ON_HW",
+    "capsule_signature_valid_against_oem_root": null,
+    "boot_guard_fuses_verified_boot_ibb": null,
+    "bios_guard_effective_enforcement": null,
+    "effective_spi_locks": null,
+    "profile_slot_physical_address_checksum": null,
+    "active_factory_default_copy": null,
+    "on_board_update_and_acceptance": null,
+    "asus_cpu_input_equals_vccin_aux_cpu": null,
+    "runtime_voltage_conversion": null,
+    "sa_setup_and_asus_precedence": null,
+    "physical_pmic_to_dimm": null,
+    "hardware_cold_boot_and_training": null,
+    "onboard_bmc_ipmi_bios_update": null
+  },
+  "update_gate_evidence": {
+    "cap_header_bytes": 4096,
+    "payload_bytes": 33554432,
+    "capsule_guid": "4A3CA68B-7723-48FB-803D-578CC1FEC44D",
+    "win_certificate_cap_offset": 32,
+    "outer_certificate_type_guid": "A7717414-C616-4977-9420-844712A735BF",
+    "outer_hash_guid": "51AA59DE-FDF2-4EA3-BC63-875FB7842EE9",
+    "outer_pkcs7": false,
+    "fit_pointer_cap_offset": 33558464,
+    "fit_cap_offset": 17371392,
+    "fit_types": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      10
+    ],
+    "uefi_volumes": {
+      "total": 14,
+      "top_level": 11,
+      "nested_raw": 1,
+      "nested_decoded": 2
+    },
+    "descriptor_regions": {
+      "Flash Descriptor": [
+        0,
+        4096
+      ],
+      "BIOS": [
+        7340032,
+        33554432
+      ],
+      "Intel CSME": [
+        4096,
+        4034560
+      ]
+    },
+    "spi_ranges": "半开区间，相对 32 MiB SPI 载荷",
+    "scan_scope": {
+      "cap_bytes": 33558528,
+      "expanded_files": 48,
+      "expanded_bytes": 35897528
+    },
+    "me": {
+      "component": "Intel ME",
+      "version": "16.1.40.2765",
+      "persists_across_bios_rollback": true,
+      "source": "bios_raw/asus-rog-maximus-z790-hero/GetPDBIOS.json",
+      "pointer": "/Result/Obj/0/Files/0/Description"
+    },
+    "parser_diagnostics": "保留 CPD 调整、微码校验和及未知 section 等工具诊断。OEM ZIP 与原 CAP 的完整性分别按 SHA-256 复核。",
+    "microcode_whole_object_checksums": {
+      "source": "原厂 CAP 内由 FIT 指向的完整微码对象。按对象头中的长度对小端 32 位字累加，结果按 2^32 取模。",
+      "fit_cap_offset": 17371392,
+      "objects": [
+        {
+          "fit_index": 1,
+          "cap_offset": 17372160,
+          "whole_object_bytes": 227328,
+          "uint32_le_sum_mod_2_32": "0x00000000"
+        },
+        {
+          "fit_index": 2,
+          "cap_offset": 17599488,
+          "whole_object_bytes": 198656,
+          "uint32_le_sum_mod_2_32": "0x00000000"
+        },
+        {
+          "fit_index": 3,
+          "cap_offset": 17798144,
+          "whole_object_bytes": 219136,
+          "uint32_le_sum_mod_2_32": "0x00000000"
+        },
+        {
+          "fit_index": 4,
+          "cap_offset": 18017280,
+          "whole_object_bytes": 197632,
+          "uint32_le_sum_mod_2_32": "0x01E80000"
+        },
+        {
+          "fit_index": 5,
+          "cap_offset": 18214912,
+          "whole_object_bytes": 198656,
+          "uint32_le_sum_mod_2_32": "0x01E80000"
+        },
+        {
+          "fit_index": 6,
+          "cap_offset": 18413568,
+          "whole_object_bytes": 204800,
+          "uint32_le_sum_mod_2_32": "0x01E80000"
+        }
+      ],
+      "scope": "该观测属于微码对象。CPU 实际加载与执行状态待实板验证。"
+    }
+  },
+  "default_and_profile_evidence": {
+    "source": "work/asus-rog-maximus-z790-hero/unpacked/ROG-MAXIMUS-Z790-HERO-ASUS-3301.CAP.report.txt",
+    "setup_ifr": "work/asus-rog-maximus-z790-hero/ifr/c93788ae4d460be2-e0wlwv2b/1afc65a1d5209b6e6baca466/body.bin.0.0.en-US.uefi.ifr.txt",
+    "stddefaults": [
+      {
+        "report_line": 319,
+        "cap_record_offset": 16781456,
+        "size": 26521,
+        "sha256": "1a3b5c87356968d64fe6973fc65deb4229d313730a2a570464c0c40fe0957b6d",
+        "named_children": 29
+      },
+      {
+        "report_line": 2193,
+        "cap_record_offset": null,
+        "size": 26521,
+        "sha256": "1a3b5c87356968d64fe6973fc65deb4229d313730a2a570464c0c40fe0957b6d",
+        "named_children": 29
+      },
+      {
+        "report_line": 2915,
+        "cap_record_offset": 33192364,
+        "size": 26521,
+        "sha256": "1a3b5c87356968d64fe6973fc65deb4229d313730a2a570464c0c40fe0957b6d",
+        "named_children": 29
+      }
+    ],
+    "matched_nested_variables_per_copy": 29,
+    "matching_sizes": 28,
+    "size_exceptions": [
+      {
+        "name": "PlatformLang",
+        "guid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+        "ifr_line": 8,
+        "declaration_module_offset": 508113,
+        "ifr_size": 2,
+        "nvar_body_bytes": 6,
+        "report_line": 321,
+        "cap_body_offset": 16784920,
+        "observed_body_hex": "656e2d555300"
+      }
+    ],
+    "manufacturing_default_ifr_id": 1,
+    "manufacturing_nvar_record": null,
+    "named_mfgdefault_found_in_index": false,
+    "oc_profile_ui_slot_count": 8,
+    "oc_profile_slot_label_lines": [
+      53897,
+      53904
+    ],
+    "load_save_and_label_lines": [
+      53917,
+      53923,
+      53925
+    ],
+    "native_variable_example": "ProfileName%d",
+    "setup_selector_and_default_source": "Setup Animator 的标准值为 1，制造值为 0。三个模板中的对应字节均为 1。实际选择的模板与启动状态留空。",
+    "runtime_consumer_examples": {
+      "named_default_reads": true,
+      "typed_pei_reads": {
+        "CpuSetup": 962,
+        "SaSetup": 1434
+      },
+      "conditional_dxe_ocmr_store_bytes": 16228,
+      "profile_decompression_confirmed": true,
+      "per_slot_nv_storage_offset": null
+    },
+    "fallback": "Flexkey 的 Safe Boot 选择与条件式 POST 诊断分别定位，失败次数、触发源、恢复目标及持久性留空。"
+  },
+  "documented_unit_examples": {
+    "scope": "每条证据给出所在问题的题名、帮助 token、行和 PE 偏移。每计数换算仅在证据明确时填写。标注的单位是固件声明，实物读数留空。",
+    "records": [
+      {
+        "line": 635,
+        "module_offset": 513594,
+        "prompt": "  BCLK Frequency",
+        "prompt_token": 10255,
+        "help_token": 10256,
+        "help_string_module_offset": 1473815,
+        "declared_unit": null,
+        "unit_per_count": null,
+        "basis": "原帮助仅将 100 描述为默认 BCLK，未给出 OCMR 整数码到频率的比例。"
+      },
+      {
+        "line": 37052,
+        "module_offset": 736793,
+        "prompt": "CPU BCLK OC Frequency",
+        "prompt_token": 7689,
+        "help_token": 7690,
+        "help_string_module_offset": 1297471,
+        "declared_unit": "Hz",
+        "unit_per_count": 10000,
+        "basis": "Intel 帮助明确给出每计数 10 kHz。"
+      },
+      {
+        "line": 38752,
+        "module_offset": 746811,
+        "prompt": "Discrete CPU Bclk Frequency",
+        "prompt_token": 7859,
+        "help_token": 7860,
+        "help_string_module_offset": 1310461,
+        "declared_unit": "MHz",
+        "unit_per_count": 1,
+        "basis": "Discrete CPU Bclk 的帮助直接给出 MHz。"
+      },
+      {
+        "line": 4889,
+        "module_offset": 532759,
+        "prompt": "Long Duration Package Power Limit",
+        "prompt_token": 10320,
+        "help_token": 10321,
+        "help_string_module_offset": 1480756,
+        "declared_unit": "W",
+        "unit_per_count": 1,
+        "basis": "ASUS PL1 数值的问题帮助明确标注瓦特。"
+      },
+      {
+        "line": 4940,
+        "module_offset": 533106,
+        "prompt": "Short Duration Package Power Limit",
+        "prompt_token": 10335,
+        "help_token": 10336,
+        "help_string_module_offset": 1482015,
+        "declared_unit": "W",
+        "unit_per_count": 1,
+        "basis": "ASUS PL2 的帮助明确标注瓦特。"
+      },
+      {
+        "line": 4897,
+        "module_offset": 532798,
+        "prompt": "Package Power Time Window",
+        "prompt_token": 10324,
+        "help_token": 10325,
+        "help_string_module_offset": 1481438,
+        "declared_unit": "s",
+        "unit_per_count": null,
+        "basis": "Tau 为枚举，0 标为 Auto。非零值取决于实际提供的选项。"
+      },
+      {
+        "line": 13318,
+        "module_offset": 586657,
+        "prompt": "Power Limit 1",
+        "prompt_token": 1323,
+        "help_token": 1327,
+        "help_string_module_offset": 930766,
+        "declared_unit": "mW",
+        "unit_per_count": 1,
+        "basis": "Intel 封装 PL1 的帮助明示毫瓦，示例给出整数编码换算。"
+      },
+      {
+        "line": 13368,
+        "module_offset": 586977,
+        "prompt": "Power Limit 2",
+        "prompt_token": 1335,
+        "help_token": 1339,
+        "help_string_module_offset": 932538,
+        "declared_unit": "mW",
+        "unit_per_count": 1,
+        "basis": "Intel 封装 PL2 的帮助明示毫瓦，示例给出整数编码换算。"
+      },
+      {
+        "line": 13327,
+        "module_offset": 586714,
+        "prompt": "Power Limit 1 Time Window",
+        "prompt_token": 1328,
+        "help_token": 1332,
+        "help_string_module_offset": 931771,
+        "declared_unit": "s",
+        "unit_per_count": null,
+        "basis": "Intel 封装 Tau 为另一份枚举，0 遵循平台默认。"
+      },
+      {
+        "line": 12371,
+        "module_offset": 581042,
+        "prompt": "Platform PL1 Power",
+        "prompt_token": 1307,
+        "help_token": 1308,
+        "help_string_module_offset": 927203,
+        "declared_unit": null,
+        "unit_per_count": null,
+        "basis": "Platform PL1 帮助同时说明 mW 和百分比两种计量，所举百分比编码以千分之一百分点为单位。"
+      },
+      {
+        "line": 12408,
+        "module_offset": 581316,
+        "prompt": "Platform PL2 Power",
+        "prompt_token": 1313,
+        "help_token": 1314,
+        "help_string_module_offset": 928761,
+        "declared_unit": null,
+        "unit_per_count": null,
+        "basis": "Platform PL2 帮助同时给出 mW 和千分之一百分点两种解释。"
+      },
+      {
+        "line": 4567,
+        "module_offset": 531083,
+        "prompt": "  Fixed CPU VRM Switching Frequency(KHz)",
+        "prompt_token": 10823,
+        "help_token": 10824,
+        "help_string_module_offset": 1520581,
+        "declared_unit": "kHz",
+        "unit_per_count": 1,
+        "basis": "题名明确 kHz，固定开关频率的声明和值域适用于该模式。"
+      },
+      {
+        "line": 4617,
+        "module_offset": 531337,
+        "prompt": "CPU Power Thermal Control",
+        "prompt_token": 10842,
+        "help_token": 10843,
+        "help_string_module_offset": 1525440,
+        "declared_unit": "°C",
+        "unit_per_count": 1,
+        "basis": "固件帮助把该门限与摄氏 125 对应，实物测温点与关断阈值待核。"
+      },
+      {
+        "line": 747,
+        "module_offset": 514196,
+        "prompt": "DRAM Frequency",
+        "prompt_token": 10614,
+        "help_token": 10615,
+        "help_string_module_offset": 1513658,
+        "declared_unit": null,
+        "unit_per_count": null,
+        "basis": "169 个非零选项的 en-US token 对应空串，实际 MHz 由固件运行时补齐的方式待核。"
+      },
+      {
+        "line": 14550,
+        "module_offset": 595365,
+        "prompt": "Maximum Memory Frequency",
+        "prompt_token": 2685,
+        "help_token": 2686,
+        "help_string_module_offset": 1034423,
+        "declared_unit": "MHz",
+        "unit_per_count": null,
+        "basis": "SaSetup 的频率上限为有标签的离散枚举，0 代表 Auto。"
+      },
+      {
+        "line": 14715,
+        "module_offset": 596642,
+        "prompt": "First Point Gear",
+        "prompt_token": 2376,
+        "help_token": 2384,
+        "help_string_module_offset": 1016225,
+        "declared_unit": null,
+        "unit_per_count": null,
+        "basis": "帮助给出 Auto/G1/G2/G4 分别为 0/1/2/4。禁止由数值范围反推出 G3。"
+      },
+      {
+        "line": 15511,
+        "module_offset": 602553,
+        "prompt": "Memory Voltage",
+        "prompt_token": 2326,
+        "help_token": 2327,
+        "help_string_module_offset": 1011730,
+        "declared_unit": "mV",
+        "unit_per_count": null,
+        "basis": "同一表单的 profile 显示标签标注 mV。数值到显示的通用比例尚待核。",
+        "additional_display_lines": [
+          15332,
+          15333,
+          15334
+        ]
+      },
+      {
+        "line": 15514,
+        "module_offset": 602582,
+        "prompt": "Memory Voltage VDDQ",
+        "prompt_token": 2328,
+        "help_token": 2329,
+        "help_string_module_offset": 1011892,
+        "declared_unit": "mV",
+        "unit_per_count": null,
+        "basis": "同一表单的 VDDQ 显示标签标注 mV，换算未定。",
+        "additional_display_lines": [
+          15332,
+          15333,
+          15334
+        ]
+      },
+      {
+        "line": 15517,
+        "module_offset": 602611,
+        "prompt": "Memory Voltage VPP",
+        "prompt_token": 2330,
+        "help_token": 2331,
+        "help_string_module_offset": 1012054,
+        "declared_unit": "mV",
+        "unit_per_count": null,
+        "basis": "同一表单的 VPP 显示标签标注 mV，换算未定。",
+        "additional_display_lines": [
+          15332,
+          15333,
+          15334
+        ]
+      },
+      {
+        "line": 37695,
+        "module_offset": 740401,
+        "prompt": "VF Point 14 Offset",
+        "prompt_token": 7750,
+        "help_token": 7543,
+        "help_string_module_offset": 1280022,
+        "declared_unit": "mV",
+        "unit_per_count": 1,
+        "basis": "Intel Processor V/F 幅值帮助使用 mV。符号独立，实机限值待核。"
+      },
+      {
+        "line": 38060,
+        "module_offset": 742672,
+        "prompt": "VF Point 15 Offset",
+        "prompt_token": 7753,
+        "help_token": 7544,
+        "help_string_module_offset": 1280415,
+        "declared_unit": "mV",
+        "unit_per_count": 1,
+        "basis": "Intel Ring V/F 幅值帮助使用 mV。符号独立，固件帮助与可编码范围分别看待。"
+      },
+      {
+        "line": 38216,
+        "module_offset": 743761,
+        "prompt": "  VCCIN AUX CPU",
+        "prompt_token": 7695,
+        "help_token": 7696,
+        "help_string_module_offset": 1298601,
+        "declared_unit": "mV",
+        "unit_per_count": 1,
+        "basis": "VCCIN AUX CPU 帮助明确列出 1620–1900 mV，IFR 步进 10。"
+      },
+      {
+        "line": 44736,
+        "module_offset": 779677,
+        "prompt": "    CPU Fan Point4 Duty Cycle (%)",
+        "prompt_token": 9760,
+        "help_token": 10166,
+        "help_string_module_offset": 1459589,
+        "declared_unit": "%",
+        "unit_per_count": 1,
+        "basis": "CPU 风扇手动点 4 占空比的提示明确用百分比，实际转速留空。"
+      }
+    ]
+  },
+  "form_navigation": {
+    "meaning": "列出已收录表单与其静态上游中指向本 FormSet 内 FormId 的 15 字节 EFI_IFR_REF。每条边及其条件定位于同一 Setup PE。引用声明和自引用均不证明特定机器上菜单可进入。",
+    "source": "work/asus-rog-maximus-z790-hero/ifr/c93788ae4d460be2-e0wlwv2b/1afc65a1d5209b6e6baca466/body.bin.0.0.en-US.uefi.ifr.txt",
+    "source_sha256": "1b9e43658b2834e03dc9d76e5fae882be6e920c19706c1bffc8d0b6fe561d931",
+    "module_sha256": "1afc65a1d5209b6e6baca4669e34ea536175e52929932d67ea941dd18cccd6da",
+    "forms_with_questions": 85,
+    "forms_in_reference_chain": 89,
+    "forms": {
+      "122": {
+        "title": "SerialIo Configuration",
+        "line": 32757
+      },
+      "4148": {
+        "title": "PCI Express Root Port 2",
+        "line": 26500
+      },
+      "4149": {
+        "title": "PCI Express Root Port 3",
+        "line": 26686
+      },
+      "4150": {
+        "title": "PCI Express Root Port 4",
+        "line": 26872
+      },
+      "4151": {
+        "title": "PCI Express Root Port 5",
+        "line": 27058
+      },
+      "4152": {
+        "title": "PCI Express Root Port 6",
+        "line": 27244
+      },
+      "4153": {
+        "title": "PCI Express Root Port 7",
+        "line": 27430
+      },
+      "4154": {
+        "title": "PCI Express Root Port 8",
+        "line": 27616
+      },
+      "4155": {
+        "title": "PCI Express Root Port 9",
+        "line": 27802
+      },
+      "5101": {
+        "title": "PCI Express Root Port 10",
+        "line": 27988
+      },
+      "5102": {
+        "title": "PCI Express Root Port 11",
+        "line": 28174
+      },
+      "5103": {
+        "title": "PCI Express Root Port 12",
+        "line": 28360
+      },
+      "5104": {
+        "title": "PCI Express Root Port 13",
+        "line": 28546
+      },
+      "5105": {
+        "title": "PCI Express Root Port 14",
+        "line": 28732
+      },
+      "5106": {
+        "title": "PCI Express Root Port 15",
+        "line": 28918
+      },
+      "5107": {
+        "title": "PCI Express Root Port 16",
+        "line": 29104
+      },
+      "5108": {
+        "title": "PCI Express Root Port 17",
+        "line": 29290
+      },
+      "5109": {
+        "title": "PCI Express Root Port 18",
+        "line": 29476
+      },
+      "5110": {
+        "title": "PCI Express Root Port 19",
+        "line": 29662
+      },
+      "5111": {
+        "title": "PCI Express Root Port 20",
+        "line": 29848
+      },
+      "5112": {
+        "title": "PCI Express Root Port 21",
+        "line": 30034
+      },
+      "5500": {
+        "title": "PCI Express Root Port 1",
+        "line": 26314
+      },
+      "5501": {
+        "title": "PCI Express Root Port 22",
+        "line": 30220
+      },
+      "5502": {
+        "title": "PCI Express Root Port 23",
+        "line": 30406
+      },
+      "5503": {
+        "title": "PCI Express Root Port 24",
+        "line": 30592
+      },
+      "5511": {
+        "title": "PCI Express Root Port 25",
+        "line": 30778
+      },
+      "5512": {
+        "title": "PCI Express Root Port 26",
+        "line": 30964
+      },
+      "5513": {
+        "title": "PCI Express Root Port 27",
+        "line": 31150
+      },
+      "5514": {
+        "title": "PCI Express Root Port 28",
+        "line": 31336
+      },
+      "10000": {
+        "title": "Setup",
+        "line": 79
+      },
+      "10004": {
+        "title": "Extreme Tweaker",
+        "line": 439
+      },
+      "10005": {
+        "title": "Advanced",
+        "line": 9391
+      },
+      "10006": {
+        "title": "Monitor",
+        "line": 43296
+      },
+      "10008": {
+        "title": "Boot",
+        "line": 53143
+      },
+      "10014": {
+        "title": "Platform Misc Configuration",
+        "line": 9562
+      },
+      "10015": {
+        "title": "RC ACPI Settings",
+        "line": 9640
+      },
+      "10079": {
+        "title": "CPU Configuration",
+        "line": 11353
+      },
+      "10084": {
+        "title": "Power & Performance",
+        "line": 12177
+      },
+      "10085": {
+        "title": "CPU - Power Management Control",
+        "line": 12194
+      },
+      "10087": {
+        "title": "Turbo Ratio Limit Options",
+        "line": 13093
+      },
+      "10088": {
+        "title": "  View/Configure Turbo Options",
+        "line": 13273
+      },
+      "10089": {
+        "title": "CPU VR Settings",
+        "line": 13377
+      },
+      "10091": {
+        "title": "Core/IA VR Settings",
+        "line": 13681
+      },
+      "10094": {
+        "title": "RFI Settings",
+        "line": 14064
+      },
+      "10096": {
+        "title": "  Config TDP Configurations",
+        "line": 14157
+      },
+      "10178": {
+        "title": "Memory Configuration",
+        "line": 14348
+      },
+      "10179": {
+        "title": "Memory Configuration",
+        "line": 14377
+      },
+      "10181": {
+        "title": "System Agent (SA) Configuration",
+        "line": 15171
+      },
+      "10182": {
+        "title": "Memory Overclocking Menu",
+        "line": 15307
+      },
+      "10207": {
+        "title": "PCI Express Configuration",
+        "line": 22545
+      },
+      "10208": {
+        "title": "PCI Express Root Port 1",
+        "line": 22681
+      },
+      "10209": {
+        "title": "PCI Express Root Port 2",
+        "line": 23028
+      },
+      "10210": {
+        "title": "PCI Express Root Port 3",
+        "line": 23375
+      },
+      "10221": {
+        "title": "PCH Configuration",
+        "line": 23722
+      },
+      "10222": {
+        "title": "PCI Express Configuration",
+        "line": 24067
+      },
+      "10299": {
+        "title": "OverClocking Performance Menu",
+        "line": 37013
+      },
+      "10300": {
+        "title": "Processor",
+        "line": 37119
+      },
+      "10302": {
+        "title": "E-core L2 Configurations",
+        "line": 37787
+      },
+      "10303": {
+        "title": "Ring",
+        "line": 37816
+      },
+      "10306": {
+        "title": "Platform Voltage Overrides",
+        "line": 38173
+      },
+      "10307": {
+        "title": "Voltage PLL Trim Controls",
+        "line": 38257
+      },
+      "10319": {
+        "title": "BCLK Configuration",
+        "line": 38740
+      },
+      "10348": {
+        "title": "Debug Settings",
+        "line": 39136
+      },
+      "10457": {
+        "title": "Fan Speed Monitor",
+        "line": 43441
+      },
+      "10462": {
+        "title": "Q-Fan Configuration",
+        "line": 43786
+      },
+      "10601": {
+        "title": "Chassis Fan(s) Configuration",
+        "line": 47689
+      },
+      "10987": {
+        "title": "PCI Subsystem Settings",
+        "line": 41274
+      },
+      "10988": {
+        "title": "PCI Express Settings",
+        "line": 41512
+      },
+      "11000": {
+        "title": "CSM (Compatibility Support Module)",
+        "line": 53340
+      },
+      "11197": {
+        "title": "Secure Boot",
+        "line": 53452
+      },
+      "11551": {
+        "title": "Specific Performance Core",
+        "line": 2843
+      },
+      "11608": {
+        "title": "Specific Efficient Core",
+        "line": 3546
+      },
+      "11637": {
+        "title": "By E-Core Usage",
+        "line": 3897
+      },
+      "11654": {
+        "title": "AVX Related Controls",
+        "line": 4083
+      },
+      "11659": {
+        "title": "V/F Point Offset",
+        "line": 4209
+      },
+      "11671": {
+        "title": "DIGI+ VRM",
+        "line": 4360
+      },
+      "11688": {
+        "title": "Auto Voltage Caps",
+        "line": 4733
+      },
+      "11692": {
+        "title": "Internal CPU Power Management",
+        "line": 4759
+      },
+      "11705": {
+        "title": "Thermal Velocity Boost",
+        "line": 5057
+      },
+      "11730": {
+        "title": "Tweaker’s Paradise",
+        "line": 5630
+      },
+      "11753": {
+        "title": "AI Features",
+        "line": 6013
+      },
+      "11770": {
+        "title": "Advanced Memory Voltages",
+        "line": 6165
+      },
+      "11822": {
+        "title": "Per Core Hyper-Threading",
+        "line": 6641
+      },
+      "12360": {
+        "title": "DRAM Timing Control",
+        "line": 6731
+      },
+      "12366": {
+        "title": "Configure Memory Dynamic Frequency Switching",
+        "line": 7806
+      },
+      "12406": {
+        "title": "APM Configuration",
+        "line": 42937
+      },
+      "12407": {
+        "title": "Onboard Devices Configuration",
+        "line": 43028
+      },
+      "12411": {
+        "title": "ASM1061 Configuration",
+        "line": 43278
+      },
+      "12413": {
+        "title": "Boot Configuration",
+        "line": 53705
+      }
+    },
+    "references": [
+      {
+        "from": 10000,
+        "to": 10004,
+        "line": 82,
+        "module_offset": 510798,
+        "question_id": 3,
+        "caption": "Extreme Tweaker",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10000,
+        "to": 10005,
+        "line": 83,
+        "module_offset": 510813,
+        "question_id": 4,
+        "caption": "Advanced",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10000,
+        "to": 10006,
+        "line": 84,
+        "module_offset": 510828,
+        "question_id": 5,
+        "caption": "Monitor",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10000,
+        "to": 10008,
+        "line": 86,
+        "module_offset": 510858,
+        "question_id": 7,
+        "caption": "Boot",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10004,
+        "to": 11551,
+        "line": 2114,
+        "module_offset": 518760,
+        "question_id": 44,
+        "caption": "Specific Performance Core",
+        "enclosing_condition_lines": [
+          2107,
+          2112
+        ]
+      },
+      {
+        "from": 10004,
+        "to": 11637,
+        "line": 2249,
+        "module_offset": 519488,
+        "question_id": 53,
+        "caption": "By E-Core Usage",
+        "enclosing_condition_lines": [
+          2117,
+          2242,
+          2244
+        ]
+      },
+      {
+        "from": 10004,
+        "to": 11608,
+        "line": 2259,
+        "module_offset": 519541,
+        "question_id": 54,
+        "caption": "Specific Efficient Core",
+        "enclosing_condition_lines": [
+          2117,
+          2252,
+          2257
+        ]
+      },
+      {
+        "from": 10004,
+        "to": 11654,
+        "line": 2263,
+        "module_offset": 519562,
+        "question_id": 55,
+        "caption": "AVX Related Controls",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10004,
+        "to": 12360,
+        "line": 2264,
+        "module_offset": 519577,
+        "question_id": 56,
+        "caption": "DRAM Timing Control",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10004,
+        "to": 11671,
+        "line": 2265,
+        "module_offset": 519592,
+        "question_id": 57,
+        "caption": "DIGI+ VRM",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10004,
+        "to": 11688,
+        "line": 2266,
+        "module_offset": 519607,
+        "question_id": 58,
+        "caption": "Auto Voltage Caps",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10004,
+        "to": 11692,
+        "line": 2267,
+        "module_offset": 519622,
+        "question_id": 59,
+        "caption": "Internal CPU Power Management",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10004,
+        "to": 11705,
+        "line": 2273,
+        "module_offset": 519663,
+        "question_id": 60,
+        "caption": "Thermal Velocity Boost",
+        "enclosing_condition_lines": [
+          2268
+        ]
+      },
+      {
+        "from": 10004,
+        "to": 11659,
+        "line": 2288,
+        "module_offset": 519742,
+        "question_id": 61,
+        "caption": "V/F Point Offset",
+        "enclosing_condition_lines": [
+          2275,
+          2284
+        ]
+      },
+      {
+        "from": 10004,
+        "to": 11730,
+        "line": 2291,
+        "module_offset": 519761,
+        "question_id": 62,
+        "caption": "Tweaker’s Paradise",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10004,
+        "to": 11753,
+        "line": 2296,
+        "module_offset": 519788,
+        "question_id": 63,
+        "caption": "AI Features",
+        "enclosing_condition_lines": [
+          2292
+        ]
+      },
+      {
+        "from": 10004,
+        "to": 11770,
+        "line": 2841,
+        "module_offset": 522231,
+        "question_id": 93,
+        "caption": "Advanced Memory Voltages",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 11753,
+        "to": 11753,
+        "line": 6108,
+        "module_offset": 539582,
+        "question_id": 11762,
+        "caption": "Get MC SP",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 11753,
+        "to": 11753,
+        "line": 6153,
+        "module_offset": 539839,
+        "question_id": 11768,
+        "caption": "Recalibrate Cooler",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 12360,
+        "to": 12366,
+        "line": 7319,
+        "module_offset": 547268,
+        "question_id": 507,
+        "caption": "Configure Memory Dynamic Frequency Switching",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10005,
+        "to": 10014,
+        "line": 9399,
+        "module_offset": 562357,
+        "question_id": 774,
+        "caption": "Platform Misc Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10005,
+        "to": 10015,
+        "line": 9405,
+        "module_offset": 562398,
+        "question_id": 775,
+        "caption": "RC ACPI Settings",
+        "enclosing_condition_lines": [
+          9400
+        ]
+      },
+      {
+        "from": 10005,
+        "to": 10079,
+        "line": 9414,
+        "module_offset": 562458,
+        "question_id": 777,
+        "caption": "CPU Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10005,
+        "to": 10084,
+        "line": 9420,
+        "module_offset": 562499,
+        "question_id": 778,
+        "caption": "Power & Performance",
+        "enclosing_condition_lines": [
+          9415
+        ]
+      },
+      {
+        "from": 10005,
+        "to": 10181,
+        "line": 9422,
+        "module_offset": 562516,
+        "question_id": 779,
+        "caption": "System Agent (SA) Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10005,
+        "to": 10221,
+        "line": 9423,
+        "module_offset": 562531,
+        "question_id": 780,
+        "caption": "PCH Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10005,
+        "to": 10299,
+        "line": 9440,
+        "module_offset": 562675,
+        "question_id": 786,
+        "caption": "OverClocking Performance Menu",
+        "enclosing_condition_lines": [
+          9435
+        ]
+      },
+      {
+        "from": 10005,
+        "to": 10319,
+        "line": 9462,
+        "module_offset": 562785,
+        "question_id": 788,
+        "caption": "BCLK Configuration",
+        "enclosing_condition_lines": [
+          9457
+        ]
+      },
+      {
+        "from": 10005,
+        "to": 10348,
+        "line": 9470,
+        "module_offset": 562843,
+        "question_id": 790,
+        "caption": "Debug Settings",
+        "enclosing_condition_lines": [
+          9465
+        ]
+      },
+      {
+        "from": 10005,
+        "to": 10987,
+        "line": 9541,
+        "module_offset": 563255,
+        "question_id": 800,
+        "caption": "PCI Subsystem Settings",
+        "enclosing_condition_lines": [
+          9532
+        ]
+      },
+      {
+        "from": 10005,
+        "to": 12406,
+        "line": 9551,
+        "module_offset": 563371,
+        "question_id": 806,
+        "caption": "APM Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10005,
+        "to": 12407,
+        "line": 9552,
+        "module_offset": 563386,
+        "question_id": 807,
+        "caption": "Onboard Devices Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10005,
+        "to": 10005,
+        "line": 9557,
+        "module_offset": 563420,
+        "question_id": 808,
+        "caption": "",
+        "enclosing_condition_lines": [
+          9555
+        ]
+      },
+      {
+        "from": 10079,
+        "to": 11822,
+        "line": 11946,
+        "module_offset": 578749,
+        "question_id": 1258,
+        "caption": "Per Core Hyper-Threading",
+        "enclosing_condition_lines": [
+          11926,
+          11928,
+          11936
+        ]
+      },
+      {
+        "from": 10079,
+        "to": 10085,
+        "line": 12111,
+        "module_offset": 579599,
+        "question_id": 1270,
+        "caption": "CPU - Power Management Control",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10085,
+        "to": 10088,
+        "line": 12351,
+        "module_offset": 580901,
+        "question_id": 1286,
+        "caption": "  View/Configure Turbo Options",
+        "enclosing_condition_lines": [
+          12339,
+          12346
+        ]
+      },
+      {
+        "from": 10085,
+        "to": 10096,
+        "line": 12362,
+        "module_offset": 580969,
+        "question_id": 1288,
+        "caption": "  Config TDP Configurations",
+        "enclosing_condition_lines": [
+          12355,
+          12360
+        ]
+      },
+      {
+        "from": 10085,
+        "to": 10089,
+        "line": 12364,
+        "module_offset": 580986,
+        "question_id": 1289,
+        "caption": "CPU VR Settings",
+        "enclosing_condition_lines": [
+          12355
+        ]
+      },
+      {
+        "from": 10088,
+        "to": 10087,
+        "line": 13285,
+        "module_offset": 586479,
+        "question_id": 1388,
+        "caption": "Turbo Ratio Limit Options",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10089,
+        "to": 10091,
+        "line": 13597,
+        "module_offset": 588593,
+        "question_id": 1417,
+        "caption": "Core/IA VR Settings",
+        "enclosing_condition_lines": [
+          13595
+        ]
+      },
+      {
+        "from": 10089,
+        "to": 10094,
+        "line": 13612,
+        "module_offset": 588678,
+        "question_id": 1420,
+        "caption": "RFI Settings",
+        "enclosing_condition_lines": [
+          13610
+        ]
+      },
+      {
+        "from": 10178,
+        "to": 10182,
+        "line": 14358,
+        "module_offset": 594178,
+        "question_id": 1512,
+        "caption": "Memory",
+        "enclosing_condition_lines": [
+          14349,
+          14356
+        ]
+      },
+      {
+        "from": 10178,
+        "to": 10179,
+        "line": 14374,
+        "module_offset": 594274,
+        "question_id": 1514,
+        "caption": "Memory Configuration",
+        "enclosing_condition_lines": [
+          14369
+        ]
+      },
+      {
+        "from": 10181,
+        "to": 10178,
+        "line": 15206,
+        "module_offset": 600455,
+        "question_id": 1628,
+        "caption": "Memory Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10181,
+        "to": 10207,
+        "line": 15229,
+        "module_offset": 600606,
+        "question_id": 1633,
+        "caption": "PCI Express Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10207,
+        "to": 10208,
+        "line": 22647,
+        "module_offset": 651055,
+        "question_id": 2506,
+        "caption": "PCI Express Root Port 1",
+        "enclosing_condition_lines": [
+          22610,
+          22643
+        ]
+      },
+      {
+        "from": 10207,
+        "to": 10209,
+        "line": 22659,
+        "module_offset": 651106,
+        "question_id": 2507,
+        "caption": "PCI Express Root Port 2",
+        "enclosing_condition_lines": [
+          22610,
+          22655
+        ]
+      },
+      {
+        "from": 10207,
+        "to": 10210,
+        "line": 22671,
+        "module_offset": 651157,
+        "question_id": 2508,
+        "caption": "PCI Express Root Port 3",
+        "enclosing_condition_lines": [
+          22610,
+          22667
+        ]
+      },
+      {
+        "from": 10221,
+        "to": 10222,
+        "line": 23733,
+        "module_offset": 658032,
+        "question_id": 2638,
+        "caption": "PCI Express Configuration",
+        "enclosing_condition_lines": [
+          23724
+        ]
+      },
+      {
+        "from": 10221,
+        "to": 122,
+        "line": 23750,
+        "module_offset": 658155,
+        "question_id": 2643,
+        "caption": "SerialIo Configuration",
+        "enclosing_condition_lines": [
+          23735
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5500,
+        "line": 24499,
+        "module_offset": 662851,
+        "question_id": 2726,
+        "caption": "PCI Express Root Port 1",
+        "enclosing_condition_lines": [
+          24464,
+          24495
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 4148,
+        "line": 24523,
+        "module_offset": 662946,
+        "question_id": 2727,
+        "caption": "PCI Express Root Port 2",
+        "enclosing_condition_lines": [
+          24464,
+          24519
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 4149,
+        "line": 24547,
+        "module_offset": 663041,
+        "question_id": 2728,
+        "caption": "PCI Express Root Port 3",
+        "enclosing_condition_lines": [
+          24464,
+          24543
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 4150,
+        "line": 24571,
+        "module_offset": 663136,
+        "question_id": 2729,
+        "caption": "PCI Express Root Port 4",
+        "enclosing_condition_lines": [
+          24464,
+          24567
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 4151,
+        "line": 24595,
+        "module_offset": 663231,
+        "question_id": 2730,
+        "caption": "PCI Express Root Port 5",
+        "enclosing_condition_lines": [
+          24464,
+          24591
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 4152,
+        "line": 24619,
+        "module_offset": 663326,
+        "question_id": 2731,
+        "caption": "PCI Express Root Port 6",
+        "enclosing_condition_lines": [
+          24464,
+          24615
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 4153,
+        "line": 24643,
+        "module_offset": 663421,
+        "question_id": 2732,
+        "caption": "PCI Express Root Port 7",
+        "enclosing_condition_lines": [
+          24464,
+          24639
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 4154,
+        "line": 24667,
+        "module_offset": 663516,
+        "question_id": 2733,
+        "caption": "PCI Express Root Port 8",
+        "enclosing_condition_lines": [
+          24464,
+          24663
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 4155,
+        "line": 24691,
+        "module_offset": 663611,
+        "question_id": 2734,
+        "caption": "PCI Express Root Port 9",
+        "enclosing_condition_lines": [
+          24464,
+          24687
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5101,
+        "line": 24715,
+        "module_offset": 663706,
+        "question_id": 2735,
+        "caption": "PCI Express Root Port 10",
+        "enclosing_condition_lines": [
+          24464,
+          24711
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5102,
+        "line": 24739,
+        "module_offset": 663801,
+        "question_id": 2736,
+        "caption": "PCI Express Root Port 11",
+        "enclosing_condition_lines": [
+          24464,
+          24735
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5103,
+        "line": 24763,
+        "module_offset": 663896,
+        "question_id": 2737,
+        "caption": "PCI Express Root Port 12",
+        "enclosing_condition_lines": [
+          24464,
+          24759
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5104,
+        "line": 24787,
+        "module_offset": 663991,
+        "question_id": 2738,
+        "caption": "PCI Express Root Port 13",
+        "enclosing_condition_lines": [
+          24464,
+          24783
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5105,
+        "line": 24811,
+        "module_offset": 664086,
+        "question_id": 2739,
+        "caption": "PCI Express Root Port 14",
+        "enclosing_condition_lines": [
+          24464,
+          24807
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5106,
+        "line": 24835,
+        "module_offset": 664181,
+        "question_id": 2740,
+        "caption": "PCI Express Root Port 15",
+        "enclosing_condition_lines": [
+          24464,
+          24831
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5107,
+        "line": 24859,
+        "module_offset": 664276,
+        "question_id": 2741,
+        "caption": "PCI Express Root Port 16",
+        "enclosing_condition_lines": [
+          24464,
+          24855
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5108,
+        "line": 24883,
+        "module_offset": 664371,
+        "question_id": 2742,
+        "caption": "PCI Express Root Port 17",
+        "enclosing_condition_lines": [
+          24464,
+          24879
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5109,
+        "line": 24907,
+        "module_offset": 664466,
+        "question_id": 2743,
+        "caption": "PCI Express Root Port 18",
+        "enclosing_condition_lines": [
+          24464,
+          24903
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5110,
+        "line": 24931,
+        "module_offset": 664561,
+        "question_id": 2744,
+        "caption": "PCI Express Root Port 19",
+        "enclosing_condition_lines": [
+          24464,
+          24927
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5111,
+        "line": 24955,
+        "module_offset": 664656,
+        "question_id": 2745,
+        "caption": "PCI Express Root Port 20",
+        "enclosing_condition_lines": [
+          24464,
+          24951
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5112,
+        "line": 24979,
+        "module_offset": 664751,
+        "question_id": 2746,
+        "caption": "PCI Express Root Port 21",
+        "enclosing_condition_lines": [
+          24464,
+          24975
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5501,
+        "line": 25003,
+        "module_offset": 664846,
+        "question_id": 2747,
+        "caption": "PCI Express Root Port 22",
+        "enclosing_condition_lines": [
+          24464,
+          24999
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5502,
+        "line": 25027,
+        "module_offset": 664941,
+        "question_id": 2748,
+        "caption": "PCI Express Root Port 23",
+        "enclosing_condition_lines": [
+          24464,
+          25023
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5503,
+        "line": 25051,
+        "module_offset": 665036,
+        "question_id": 2749,
+        "caption": "PCI Express Root Port 24",
+        "enclosing_condition_lines": [
+          24464,
+          25047
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5511,
+        "line": 25075,
+        "module_offset": 665131,
+        "question_id": 2750,
+        "caption": "PCI Express Root Port 25",
+        "enclosing_condition_lines": [
+          24464,
+          25071
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5512,
+        "line": 25099,
+        "module_offset": 665226,
+        "question_id": 2751,
+        "caption": "PCI Express Root Port 26",
+        "enclosing_condition_lines": [
+          24464,
+          25095
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5513,
+        "line": 25123,
+        "module_offset": 665321,
+        "question_id": 2752,
+        "caption": "PCI Express Root Port 27",
+        "enclosing_condition_lines": [
+          24464,
+          25119
+        ]
+      },
+      {
+        "from": 10222,
+        "to": 5514,
+        "line": 25147,
+        "module_offset": 665416,
+        "question_id": 2753,
+        "caption": "PCI Express Root Port 28",
+        "enclosing_condition_lines": [
+          24464,
+          25143
+        ]
+      },
+      {
+        "from": 10299,
+        "to": 10300,
+        "line": 37090,
+        "module_offset": 737050,
+        "question_id": 4496,
+        "caption": "Processor",
+        "enclosing_condition_lines": [
+          37088
+        ]
+      },
+      {
+        "from": 10299,
+        "to": 10302,
+        "line": 37096,
+        "module_offset": 737083,
+        "question_id": 4497,
+        "caption": "E-core L2 Configurations",
+        "enclosing_condition_lines": [
+          37088,
+          37091
+        ]
+      },
+      {
+        "from": 10299,
+        "to": 10303,
+        "line": 37098,
+        "module_offset": 737100,
+        "question_id": 4498,
+        "caption": "Ring",
+        "enclosing_condition_lines": [
+          37088
+        ]
+      },
+      {
+        "from": 10299,
+        "to": 10307,
+        "line": 37110,
+        "module_offset": 737175,
+        "question_id": 4501,
+        "caption": "Voltage PLL Trim Controls",
+        "enclosing_condition_lines": [
+          37108
+        ]
+      },
+      {
+        "from": 10299,
+        "to": 10306,
+        "line": 37113,
+        "module_offset": 737198,
+        "question_id": 4502,
+        "caption": "Platform Voltage Overrides",
+        "enclosing_condition_lines": [
+          37108,
+          37111
+        ]
+      },
+      {
+        "from": 10987,
+        "to": 10988,
+        "line": 41476,
+        "module_offset": 762583,
+        "question_id": 5004,
+        "caption": "PCI Express Settings",
+        "enclosing_condition_lines": [
+          41427,
+          41464,
+          41469,
+          41474
+        ]
+      },
+      {
+        "from": 12407,
+        "to": 12411,
+        "line": 43255,
+        "module_offset": 772125,
+        "question_id": 5124,
+        "caption": "ASM1061 Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10006,
+        "to": 10457,
+        "line": 43298,
+        "module_offset": 772413,
+        "question_id": 5132,
+        "caption": "Fan Speed Monitor",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10006,
+        "to": 10462,
+        "line": 43300,
+        "module_offset": 772443,
+        "question_id": 5134,
+        "caption": "Q-Fan Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10462,
+        "to": 10462,
+        "line": 43797,
+        "module_offset": 775154,
+        "question_id": 10463,
+        "caption": "Q-Fan Tuning",
+        "enclosing_condition_lines": [
+          43787
+        ]
+      },
+      {
+        "from": 10462,
+        "to": 10601,
+        "line": 44999,
+        "module_offset": 780696,
+        "question_id": 5136,
+        "caption": "Chassis Fan(s) Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10008,
+        "to": 11000,
+        "line": 53157,
+        "module_offset": 818993,
+        "question_id": 5147,
+        "caption": "CSM (Compatibility Support Module)",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10008,
+        "to": 11197,
+        "line": 53160,
+        "module_offset": 819017,
+        "question_id": 11196,
+        "caption": "Secure Boot",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 10008,
+        "to": 12413,
+        "line": 53180,
+        "module_offset": 819115,
+        "question_id": 5149,
+        "caption": "Boot Configuration",
+        "enclosing_condition_lines": []
+      },
+      {
+        "from": 11197,
+        "to": 11197,
+        "line": 53508,
+        "module_offset": 820936,
+        "question_id": 11200,
+        "caption": "Install Default Secure Boot Keys",
+        "enclosing_condition_lines": [
+          53463,
+          53501,
+          53503
+        ]
+      },
+      {
+        "from": 11197,
+        "to": 11197,
+        "line": 53511,
+        "module_offset": 820959,
+        "question_id": 11201,
+        "caption": "Clear Secure Boot Keys",
+        "enclosing_condition_lines": [
+          53463,
+          53501,
+          53503,
+          53509
+        ]
+      }
+    ],
+    "predicate_dictionary": {
+      "2107": {
+        "kind": "SuppressIf",
+        "line": 2107,
+        "predicate_first_line": 2108,
+        "predicate_last_line": 2111,
+        "predicate_hex": "458a0100000000000000450a00000000000000002f022902",
+        "module_offset": 518726
+      },
+      "2112": {
+        "kind": "SuppressIf",
+        "line": 2112,
+        "predicate_first_line": 2113,
+        "predicate_last_line": 2113,
+        "predicate_hex": "1206e92c0300",
+        "module_offset": 518752
+      },
+      "2117": {
+        "kind": "SuppressIf",
+        "line": 2117,
+        "predicate_first_line": 2118,
+        "predicate_last_line": 2121,
+        "predicate_hex": "1286fa1400001206e804000016022902",
+        "module_offset": 518779
+      },
+      "2242": {
+        "kind": "SuppressIf",
+        "line": 2242,
+        "predicate_first_line": 2243,
+        "predicate_last_line": 2243,
+        "predicate_hex": "140ef42c04000000010003000400",
+        "module_offset": 519459
+      },
+      "2244": {
+        "kind": "SuppressIf",
+        "line": 2244,
+        "predicate_first_line": 2245,
+        "predicate_last_line": 2248,
+        "predicate_hex": "4084fa1442030834022902",
+        "module_offset": 519475
+      },
+      "2252": {
+        "kind": "SuppressIf",
+        "line": 2252,
+        "predicate_first_line": 2253,
+        "predicate_last_line": 2256,
+        "predicate_hex": "458a0100000000000000450a00000000000000002f022902",
+        "module_offset": 519507
+      },
+      "2257": {
+        "kind": "SuppressIf",
+        "line": 2257,
+        "predicate_first_line": 2258,
+        "predicate_last_line": 2258,
+        "predicate_hex": "1206f42c0300",
+        "module_offset": 519533
+      },
+      "2268": {
+        "kind": "SuppressIf",
+        "line": 2268,
+        "predicate_first_line": 2269,
+        "predicate_last_line": 2272,
+        "predicate_hex": "458a0100000000000000450a00000000000000002f022902",
+        "module_offset": 519637
+      },
+      "2275": {
+        "kind": "SuppressIf",
+        "line": 2275,
+        "predicate_first_line": 2276,
+        "predicate_last_line": 2283,
+        "predicate_hex": "458a0100000000000000450a00000000000000002f02450a0000000000000000450a00000000000000002f0215022902",
+        "module_offset": 519680
+      },
+      "2284": {
+        "kind": "SuppressIf",
+        "line": 2284,
+        "predicate_first_line": 2285,
+        "predicate_last_line": 2287,
+        "predicate_hex": "12861116070017022902",
+        "module_offset": 519730
+      },
+      "2292": {
+        "kind": "SuppressIf",
+        "line": 2292,
+        "predicate_first_line": 2293,
+        "predicate_last_line": 2295,
+        "predicate_hex": "12861116070017022902",
+        "module_offset": 519776
+      },
+      "9400": {
+        "kind": "SuppressIf",
+        "line": 9400,
+        "predicate_first_line": 9401,
+        "predicate_last_line": 9404,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 562372
+      },
+      "9415": {
+        "kind": "SuppressIf",
+        "line": 9415,
+        "predicate_first_line": 9416,
+        "predicate_last_line": 9419,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 562473
+      },
+      "9435": {
+        "kind": "SuppressIf",
+        "line": 9435,
+        "predicate_first_line": 9436,
+        "predicate_last_line": 9439,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 562649
+      },
+      "9457": {
+        "kind": "SuppressIf",
+        "line": 9457,
+        "predicate_first_line": 9458,
+        "predicate_last_line": 9461,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 562759
+      },
+      "9465": {
+        "kind": "SuppressIf",
+        "line": 9465,
+        "predicate_first_line": 9466,
+        "predicate_last_line": 9469,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 562817
+      },
+      "9532": {
+        "kind": "SuppressIf",
+        "line": 9532,
+        "predicate_first_line": 9533,
+        "predicate_last_line": 9540,
+        "predicate_hex": "458a0000000000000000450a01000000000000002f02450a0000000000000000450a01000000000000002f0216022902",
+        "module_offset": 563205
+      },
+      "9555": {
+        "kind": "SuppressIf",
+        "line": 9555,
+        "predicate_first_line": 9556,
+        "predicate_last_line": 9556,
+        "predicate_hex": "140816160100ffff",
+        "module_offset": 563410
+      },
+      "11926": {
+        "kind": "SuppressIf",
+        "line": 11926,
+        "predicate_first_line": 11927,
+        "predicate_last_line": 11927,
+        "predicate_hex": "12060e160000",
+        "module_offset": 578656
+      },
+      "11928": {
+        "kind": "GrayOutIf",
+        "line": 11928,
+        "predicate_first_line": 11929,
+        "predicate_last_line": 11929,
+        "predicate_hex": "12062b270100",
+        "module_offset": 578664
+      },
+      "11936": {
+        "kind": "SuppressIf",
+        "line": 11936,
+        "predicate_first_line": 11937,
+        "predicate_last_line": 11945,
+        "predicate_hex": "458a0100000000000000450a00000000000000002f021206111607001702160212062a27000016022902",
+        "module_offset": 578705
+      },
+      "12339": {
+        "kind": "SuppressIf",
+        "line": 12339,
+        "predicate_first_line": 12340,
+        "predicate_last_line": 12340,
+        "predicate_hex": "120602160000",
+        "module_offset": 580828
+      },
+      "12346": {
+        "kind": "SuppressIf",
+        "line": 12346,
+        "predicate_first_line": 12347,
+        "predicate_last_line": 12350,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 580875
+      },
+      "12355": {
+        "kind": "SuppressIf",
+        "line": 12355,
+        "predicate_first_line": 12356,
+        "predicate_last_line": 12359,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 580935
+      },
+      "12360": {
+        "kind": "SuppressIf",
+        "line": 12360,
+        "predicate_first_line": 12361,
+        "predicate_last_line": 12361,
+        "predicate_hex": "1206fd150000",
+        "module_offset": 580961
+      },
+      "13595": {
+        "kind": "SuppressIf",
+        "line": 13595,
+        "predicate_first_line": 13596,
+        "predicate_last_line": 13596,
+        "predicate_hex": "1206f9140100",
+        "module_offset": 588585
+      },
+      "13610": {
+        "kind": "SuppressIf",
+        "line": 13610,
+        "predicate_first_line": 13611,
+        "predicate_last_line": 13611,
+        "predicate_hex": "1206f8150000",
+        "module_offset": 588670
+      },
+      "14349": {
+        "kind": "SuppressIf",
+        "line": 14349,
+        "predicate_first_line": 14350,
+        "predicate_last_line": 14353,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 594114
+      },
+      "14356": {
+        "kind": "SuppressIf",
+        "line": 14356,
+        "predicate_first_line": 14357,
+        "predicate_last_line": 14357,
+        "predicate_hex": "120604150100",
+        "module_offset": 594170
+      },
+      "14369": {
+        "kind": "SuppressIf",
+        "line": 14369,
+        "predicate_first_line": 14370,
+        "predicate_last_line": 14373,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 594248
+      },
+      "22610": {
+        "kind": "SuppressIf",
+        "line": 22610,
+        "predicate_first_line": 22611,
+        "predicate_last_line": 22614,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 650807
+      },
+      "22643": {
+        "kind": "SuppressIf",
+        "line": 22643,
+        "predicate_first_line": 22644,
+        "predicate_last_line": 22646,
+        "predicate_hex": "12869c15000017022902",
+        "module_offset": 651043
+      },
+      "22655": {
+        "kind": "SuppressIf",
+        "line": 22655,
+        "predicate_first_line": 22656,
+        "predicate_last_line": 22658,
+        "predicate_hex": "12869b15000017022902",
+        "module_offset": 651094
+      },
+      "22667": {
+        "kind": "SuppressIf",
+        "line": 22667,
+        "predicate_first_line": 22668,
+        "predicate_last_line": 22670,
+        "predicate_hex": "12869a15000017022902",
+        "module_offset": 651145
+      },
+      "23724": {
+        "kind": "SuppressIf",
+        "line": 23724,
+        "predicate_first_line": 23725,
+        "predicate_last_line": 23732,
+        "predicate_hex": "458a0000000000000000450a01000000000000002f02450a0000000000000000450a00000000000000002f0215022902",
+        "module_offset": 657982
+      },
+      "23735": {
+        "kind": "SuppressIf",
+        "line": 23735,
+        "predicate_first_line": 23736,
+        "predicate_last_line": 23739,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 658049
+      },
+      "24464": {
+        "kind": "SuppressIf",
+        "line": 24464,
+        "predicate_first_line": 24465,
+        "predicate_last_line": 24468,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 662615
+      },
+      "24495": {
+        "kind": "SuppressIf",
+        "line": 24495,
+        "predicate_first_line": 24496,
+        "predicate_last_line": 24498,
+        "predicate_hex": "12867015000017022902",
+        "module_offset": 662839
+      },
+      "24519": {
+        "kind": "SuppressIf",
+        "line": 24519,
+        "predicate_first_line": 24520,
+        "predicate_last_line": 24522,
+        "predicate_hex": "12866f15000017022902",
+        "module_offset": 662934
+      },
+      "24543": {
+        "kind": "SuppressIf",
+        "line": 24543,
+        "predicate_first_line": 24544,
+        "predicate_last_line": 24546,
+        "predicate_hex": "12866e15000017022902",
+        "module_offset": 663029
+      },
+      "24567": {
+        "kind": "SuppressIf",
+        "line": 24567,
+        "predicate_first_line": 24568,
+        "predicate_last_line": 24570,
+        "predicate_hex": "12866d15000017022902",
+        "module_offset": 663124
+      },
+      "24591": {
+        "kind": "SuppressIf",
+        "line": 24591,
+        "predicate_first_line": 24592,
+        "predicate_last_line": 24594,
+        "predicate_hex": "12866c15000017022902",
+        "module_offset": 663219
+      },
+      "24615": {
+        "kind": "SuppressIf",
+        "line": 24615,
+        "predicate_first_line": 24616,
+        "predicate_last_line": 24618,
+        "predicate_hex": "12866b15000017022902",
+        "module_offset": 663314
+      },
+      "24639": {
+        "kind": "SuppressIf",
+        "line": 24639,
+        "predicate_first_line": 24640,
+        "predicate_last_line": 24642,
+        "predicate_hex": "12866a15000017022902",
+        "module_offset": 663409
+      },
+      "24663": {
+        "kind": "SuppressIf",
+        "line": 24663,
+        "predicate_first_line": 24664,
+        "predicate_last_line": 24666,
+        "predicate_hex": "12866915000017022902",
+        "module_offset": 663504
+      },
+      "24687": {
+        "kind": "SuppressIf",
+        "line": 24687,
+        "predicate_first_line": 24688,
+        "predicate_last_line": 24690,
+        "predicate_hex": "12866815000017022902",
+        "module_offset": 663599
+      },
+      "24711": {
+        "kind": "SuppressIf",
+        "line": 24711,
+        "predicate_first_line": 24712,
+        "predicate_last_line": 24714,
+        "predicate_hex": "12866715000017022902",
+        "module_offset": 663694
+      },
+      "24735": {
+        "kind": "SuppressIf",
+        "line": 24735,
+        "predicate_first_line": 24736,
+        "predicate_last_line": 24738,
+        "predicate_hex": "12866615000017022902",
+        "module_offset": 663789
+      },
+      "24759": {
+        "kind": "SuppressIf",
+        "line": 24759,
+        "predicate_first_line": 24760,
+        "predicate_last_line": 24762,
+        "predicate_hex": "12866515000017022902",
+        "module_offset": 663884
+      },
+      "24783": {
+        "kind": "SuppressIf",
+        "line": 24783,
+        "predicate_first_line": 24784,
+        "predicate_last_line": 24786,
+        "predicate_hex": "12866415000017022902",
+        "module_offset": 663979
+      },
+      "24807": {
+        "kind": "SuppressIf",
+        "line": 24807,
+        "predicate_first_line": 24808,
+        "predicate_last_line": 24810,
+        "predicate_hex": "12866315000017022902",
+        "module_offset": 664074
+      },
+      "24831": {
+        "kind": "SuppressIf",
+        "line": 24831,
+        "predicate_first_line": 24832,
+        "predicate_last_line": 24834,
+        "predicate_hex": "12866215000017022902",
+        "module_offset": 664169
+      },
+      "24855": {
+        "kind": "SuppressIf",
+        "line": 24855,
+        "predicate_first_line": 24856,
+        "predicate_last_line": 24858,
+        "predicate_hex": "12866115000017022902",
+        "module_offset": 664264
+      },
+      "24879": {
+        "kind": "SuppressIf",
+        "line": 24879,
+        "predicate_first_line": 24880,
+        "predicate_last_line": 24882,
+        "predicate_hex": "12866015000017022902",
+        "module_offset": 664359
+      },
+      "24903": {
+        "kind": "SuppressIf",
+        "line": 24903,
+        "predicate_first_line": 24904,
+        "predicate_last_line": 24906,
+        "predicate_hex": "12865f15000017022902",
+        "module_offset": 664454
+      },
+      "24927": {
+        "kind": "SuppressIf",
+        "line": 24927,
+        "predicate_first_line": 24928,
+        "predicate_last_line": 24930,
+        "predicate_hex": "12865e15000017022902",
+        "module_offset": 664549
+      },
+      "24951": {
+        "kind": "SuppressIf",
+        "line": 24951,
+        "predicate_first_line": 24952,
+        "predicate_last_line": 24954,
+        "predicate_hex": "12865d15000017022902",
+        "module_offset": 664644
+      },
+      "24975": {
+        "kind": "SuppressIf",
+        "line": 24975,
+        "predicate_first_line": 24976,
+        "predicate_last_line": 24978,
+        "predicate_hex": "12865c15000017022902",
+        "module_offset": 664739
+      },
+      "24999": {
+        "kind": "SuppressIf",
+        "line": 24999,
+        "predicate_first_line": 25000,
+        "predicate_last_line": 25002,
+        "predicate_hex": "12865b15000017022902",
+        "module_offset": 664834
+      },
+      "25023": {
+        "kind": "SuppressIf",
+        "line": 25023,
+        "predicate_first_line": 25024,
+        "predicate_last_line": 25026,
+        "predicate_hex": "12865a15000017022902",
+        "module_offset": 664929
+      },
+      "25047": {
+        "kind": "SuppressIf",
+        "line": 25047,
+        "predicate_first_line": 25048,
+        "predicate_last_line": 25050,
+        "predicate_hex": "12865915000017022902",
+        "module_offset": 665024
+      },
+      "25071": {
+        "kind": "SuppressIf",
+        "line": 25071,
+        "predicate_first_line": 25072,
+        "predicate_last_line": 25074,
+        "predicate_hex": "12865815000017022902",
+        "module_offset": 665119
+      },
+      "25095": {
+        "kind": "SuppressIf",
+        "line": 25095,
+        "predicate_first_line": 25096,
+        "predicate_last_line": 25098,
+        "predicate_hex": "12865715000017022902",
+        "module_offset": 665214
+      },
+      "25119": {
+        "kind": "SuppressIf",
+        "line": 25119,
+        "predicate_first_line": 25120,
+        "predicate_last_line": 25122,
+        "predicate_hex": "12865615000017022902",
+        "module_offset": 665309
+      },
+      "25143": {
+        "kind": "SuppressIf",
+        "line": 25143,
+        "predicate_first_line": 25144,
+        "predicate_last_line": 25146,
+        "predicate_hex": "12865515000017022902",
+        "module_offset": 665404
+      },
+      "37088": {
+        "kind": "SuppressIf",
+        "line": 37088,
+        "predicate_first_line": 37089,
+        "predicate_last_line": 37089,
+        "predicate_hex": "120631280000",
+        "module_offset": 737042
+      },
+      "37091": {
+        "kind": "SuppressIf",
+        "line": 37091,
+        "predicate_first_line": 37092,
+        "predicate_last_line": 37095,
+        "predicate_hex": "1286fa1400001206e804000016022902",
+        "module_offset": 737065
+      },
+      "37108": {
+        "kind": "SuppressIf",
+        "line": 37108,
+        "predicate_first_line": 37109,
+        "predicate_last_line": 37109,
+        "predicate_hex": "120631280000",
+        "module_offset": 737167
+      },
+      "37111": {
+        "kind": "SuppressIf",
+        "line": 37111,
+        "predicate_first_line": 37112,
+        "predicate_last_line": 37112,
+        "predicate_hex": "120604150100",
+        "module_offset": 737190
+      },
+      "41427": {
+        "kind": "SuppressIf",
+        "line": 41427,
+        "predicate_first_line": 41428,
+        "predicate_last_line": 41431,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 762322
+      },
+      "41464": {
+        "kind": "SuppressIf",
+        "line": 41464,
+        "predicate_first_line": 41465,
+        "predicate_last_line": 41468,
+        "predicate_hex": "458a0100000000000000450a00000000000000002f022902",
+        "module_offset": 762523
+      },
+      "41469": {
+        "kind": "SuppressIf",
+        "line": 41469,
+        "predicate_first_line": 41470,
+        "predicate_last_line": 41473,
+        "predicate_hex": "458a0100000000000000450a00000000000000002f022902",
+        "module_offset": 762549
+      },
+      "41474": {
+        "kind": "GrayOutIf",
+        "line": 41474,
+        "predicate_first_line": 41475,
+        "predicate_last_line": 41475,
+        "predicate_hex": "12067c140100",
+        "module_offset": 762575
+      },
+      "43787": {
+        "kind": "SuppressIf",
+        "line": 43787,
+        "predicate_first_line": 43788,
+        "predicate_last_line": 43795,
+        "predicate_hex": "458a0100000000000000450a01000000000000002f0240048414420302320215022902",
+        "module_offset": 775109
+      },
+      "53463": {
+        "kind": "GrayOutIf",
+        "line": 53463,
+        "predicate_first_line": 53464,
+        "predicate_last_line": 53467,
+        "predicate_hex": "12867c14010012067b14000016022902",
+        "module_offset": 820725
+      },
+      "53501": {
+        "kind": "GrayOutIf",
+        "line": 53501,
+        "predicate_first_line": 53502,
+        "predicate_last_line": 53502,
+        "predicate_hex": "1206bf2b0000",
+        "module_offset": 820902
+      },
+      "53503": {
+        "kind": "SuppressIf",
+        "line": 53503,
+        "predicate_first_line": 53504,
+        "predicate_last_line": 53507,
+        "predicate_hex": "458a0000000000000000450a00000000000000002f022902",
+        "module_offset": 820910
+      },
+      "53509": {
+        "kind": "GrayOutIf",
+        "line": 53509,
+        "predicate_first_line": 53510,
+        "predicate_last_line": 53510,
+        "predicate_hex": "120678140000",
+        "module_offset": 820951
+      }
+    }
+  },
+  "capsule_verification": {
+    "cap_sha256": "c93788ae4d460be219ba8d2c3fd13b39ac997252c3d2fb7ffbc3b96b656f6f96",
+    "algorithm": "RSASSA-PSS / RSA-2048 / SHA-256 / MGF1-SHA-256 / salt 8 bytes",
+    "payload_signature": {
+      "verified": true,
+      "status": "VERIFIED_OFFLINE",
+      "signed_object": "ROM 布局表指定的 9 个载荷片段按记录顺序拼接，随后拼入含全零终止项的 456 字节布局表。",
+      "selected_record_count": 9,
+      "selected_payload_bytes": 14155727,
+      "layout_cap_range_including_terminator": [
+        1112,
+        1568
+      ],
+      "message_bytes": 14156183,
+      "message_sha256": "f6bf06972a6aed79b22fc9d7a8d77376e2a06d60e223681f6d0ffb2f40e1f941"
+    },
+    "secondary_signature": {
+      "verified": true,
+      "status": "VERIFIED_OFFLINE",
+      "message_kind": "first_certificate_record",
+      "signed_object": "CAP 中第一条完整证书记录，字节范围为 [0x20, 0x248)。",
+      "message_cap_range": [
+        32,
+        584
+      ],
+      "message_bytes": 552,
+      "message_sha256": "808bd55bc9704089a2abfce27642d5f40f5776b03ab0d3657fa9a04dc8073e20"
+    },
+    "independent_oem_trust_anchor": null,
+    "hardware": "UNVERIFIED_ON_HW",
+    "evidence": "docs/CAPSULE_SIGNATURES.json"
+  }
+}
